@@ -1,14 +1,14 @@
 import * as logger from "firebase-functions/logger";
 import { onCall, HttpsError } from "firebase-functions/v2/https";
 import { defineSecret } from "firebase-functions/params";
-import { checkFreeQuota } from "../auth";
-import { executeMutation } from "../dataconnect";
-import { getStorage } from "firebase-admin/storage";
+import { checkFreeQuota, checkGenerationRateLimit } from "../auth";
+import { requireText } from "../storage";
+import { lyriaRealTimeAgent } from "../agents/lyriaRealTimeAgent";
+
+
 import { genkit } from "genkit";
 import { googleAI } from "@genkit-ai/googleai";
-import * as fs from "fs";
 import * as path from "path";
-import * as os from "os";
 
 const GEMINI_API_KEY = defineSecret("GEMINI_API_KEY");
 
@@ -17,94 +17,68 @@ export const generateFullTrack = onCall(
     secrets: [GEMINI_API_KEY],
     enforceAppCheck: true,
     cors: true,
-    timeoutSeconds: 120,
+    timeoutSeconds: 30, // Much shorter timeout since it's just queuing
   },
   async (request) => {
     if (!request.auth) {
       throw new HttpsError("unauthenticated", "The function must be called while authenticated.");
     }
 
-    const { prompt } = request.data;
-    if (!prompt) {
+    let prompt: string;
+    try {
+      prompt = requireText(request.data?.prompt, "prompt");
+    } catch (error) {
       throw new HttpsError("invalid-argument", "Prompt is required");
     }
 
-    const ai = genkit({
-      plugins: [googleAI({ apiKey: GEMINI_API_KEY.value() })],
-      promptDir: path.join(__dirname, "../../prompts")
-    });
+    await checkGenerationRateLimit(request.auth.uid, "full_track");
+    await checkFreeQuota(request.auth.uid);
+
+    logger.info(`[Background Task] Queuing music generation for prompt: ${prompt}`);
 
     try {
-      // 1. Generate song lyrics/metadata
-      const lyricsPrompt = ai.prompt("musicTrack");
-      const metadataResponse = await lyricsPrompt({ prompt });
-      const lyrics = metadataResponse.text || "No lyrics generated.";
+      const { PubSub } = await import("@google-cloud/pubsub");
+      const admin = await import("firebase-admin");
+      const { v4: uuidv4 } = await import("uuid");
 
-      // 2. Generate actual TTS audio to represent the song (No-Mock)
-      const audioPrompt = ai.prompt("musicAudio");
-      const audioResponse = await audioPrompt({ lyrics });
-
-
-      // Wait, standard genkit returns media differently or we can just access .media. 
-      // Actually, genkit returns message content parts. 
-      // Let's use the googleAI specific response if it's not well abstracted, or just the part.data
-      
-      let audioUrl = "";
-      // To be safe with genkit v1.41 data structures for audio:
-      // Typically `audioResponse.media()` might exist, or `audioResponse.message.content.find(p => p.media)`
-      let audioBuffer: Buffer | null = null;
-      let mimeType = "audio/mp3";
-
-      // Look through parts for inline data / media
-      const parts = audioResponse.message?.content || [];
-      for (const part of parts) {
-        if (part.media) {
-          const url = part.media.url; // "data:audio/mp3;base64,..."
-          if (url.startsWith("data:")) {
-            const matches = url.match(/^data:([^;]+);base64,(.+)$/);
-            if (matches) {
-              mimeType = matches[1];
-              audioBuffer = Buffer.from(matches[2], "base64");
-              break;
-            }
-          }
-        }
+      // Ensure admin app is initialized (usually done in index.ts)
+      if (!admin.apps.length) {
+        admin.initializeApp();
       }
 
-      if (audioBuffer) {
-        const filename = `track_${Date.now()}.mp3`;
-        const tempFilePath = path.join(os.tmpdir(), filename);
-        fs.writeFileSync(tempFilePath, audioBuffer);
+      const pubsub = new PubSub();
+      const topicName = "music-interaction-tasks";
 
-        const bucket = getStorage().bucket();
-        const destination = `audio/tracks/${request.auth.uid}/${filename}`;
-        await bucket.upload(tempFilePath, {
-          destination: destination,
-          metadata: { contentType: mimeType }
-        });
+      const taskId = uuidv4();
+      const payload = {
+        taskId,
+        uid: request.auth.uid,
+        prompt,
+        type: "music_generation"
+      };
 
-        const fileRef = bucket.file(destination);
-        await fileRef.makePublic();
-        audioUrl = fileRef.publicUrl();
-      }
-
-      // 3. Create track in DataConnect
-      const res = await executeMutation("CreateTrack", {
-        title: prompt.substring(0, 50),
-        audioUrl: audioUrl,
-        publisher: request.auth.uid,
-        coverUrl: "" // Will be populated by generateVisualMedia call
+      // Set pending state in Firebase Realtime Database
+      const db = admin.database();
+      await db.ref(`tasks/${taskId}`).set({
+        status: "PENDING",
+        uid: request.auth.uid,
+        type: "music_generation",
+        prompt,
+        createdAt: admin.database.ServerValue.TIMESTAMP
       });
+
+      // Publish to Pub/Sub
+      const dataBuffer = Buffer.from(JSON.stringify(payload));
+      await pubsub.topic(topicName).publishMessage({ data: dataBuffer });
 
       return {
         success: true,
-        trackId: res.data?.track_insert?.id || "",
-        audioUrl: audioUrl,
-        lyrics: lyrics
+        taskId,
+        status: "PENDING"
       };
-    } catch (err: any) {
-      logger.error(err);
-      throw new HttpsError("internal", `Failed to generate full track: ${err.message || err}`);
+    } catch (err) {
+      logger.error("Failed to queue music generation:", err);
+      throw new HttpsError("internal", "Unable to queue music generation.");
     }
   }
 );
@@ -119,13 +93,21 @@ export const tweakInstrumentation = onCall(
     if (!request.auth) {
       throw new HttpsError("unauthenticated", "The function must be called while authenticated.");
     }
-    
-    const { trackId, tweakPrompt } = request.data;
-    
-    return {
-      success: true,
-      message: `Successfully applied tweak: ${tweakPrompt} to track ${trackId}`
-    };
+
+    const { trackId, sourcePrompt, tweakPrompt, bpm } = request.data || {};
+    if (typeof trackId !== "string" || typeof sourcePrompt !== "string" || typeof tweakPrompt !== "string" || !tweakPrompt.trim()) {
+      throw new HttpsError("invalid-argument", "trackId, sourcePrompt, and tweakPrompt are required.");
+    }
+    await checkGenerationRateLimit(request.auth.uid, "tweak_instrumentation");
+
+    try {
+      return await lyriaRealTimeAgent(
+        { sourceTrackId: trackId, sourcePrompt, prompt: tweakPrompt, bpm },
+        { context: { apiKey: GEMINI_API_KEY.value(), uid: request.auth.uid } },
+      );
+    } catch {
+      throw new HttpsError("failed-precondition", "Lyria RealTime is not configured.");
+    }
   }
 );
 
@@ -143,24 +125,31 @@ export const generateLyrics = onCall(
 
     await checkFreeQuota(request.auth.uid);
 
-    const { trackId, audioUrl } = request.data;
+    const { trackId, audioUrl } = request.data || {};
+    if (typeof trackId !== "string" || !trackId.trim()) {
+      throw new HttpsError("invalid-argument", "trackId is required.");
+    }
+    if (audioUrl !== undefined && typeof audioUrl !== "string") {
+      throw new HttpsError("invalid-argument", "audioUrl must be a string.");
+    }
+    await checkGenerationRateLimit(request.auth.uid, "lyrics");
     logger.info(`Generating lyrics for track ${trackId}, audioUrl: ${audioUrl}`);
-    
+
     const ai = genkit({
       plugins: [googleAI({ apiKey: GEMINI_API_KEY.value() })],
       promptDir: path.join(__dirname, "../../prompts")
     });
-    
+
     try {
       const lyricPrompt = ai.prompt("lyrics");
       const promptResponse = await lyricPrompt();
-      
+
       return {
         lyrics: promptResponse.text?.trim() || ""
       };
-    } catch (err: any) {
+    } catch (err) {
       logger.error(err);
-      throw new HttpsError("internal", `Failed to generate lyrics: ${err.message || err}`);
+      throw new HttpsError("internal", "Unable to generate lyrics.");
     }
   }
 );

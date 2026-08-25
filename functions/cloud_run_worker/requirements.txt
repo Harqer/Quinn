@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+google-cloud-storage
+redis
+google-cloud-texttospeech
+python-json-logger
+firebase-admin==6.5.0
+google-cloud-aiplatform[agent_engines,adk]>=1.101.0
+google-genai
+websockets

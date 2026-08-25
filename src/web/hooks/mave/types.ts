@@ -12,6 +12,7 @@ export interface MaveMessage {
   coverUrl?: string;
   script?: string;
   audioUrl?: string;
+  sourcePrompt?: string;
   videoUrl?: string;
   reasoning?: string;
   isReasoningComplete?: boolean;

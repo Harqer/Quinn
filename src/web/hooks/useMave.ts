@@ -1,9 +1,23 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { getAuth } from 'firebase/auth';
+import { getFunctions, httpsCallable } from 'firebase/functions';
 import { logger } from "../lib/logger";
 import { GoogleGenAI, Modality } from '@google/genai';
-import { readSSE } from '../utils/sse';
 import { audioService } from '../services/AudioService';
+import { musicService } from '../services/MusicService';
+
+function encodePcm16(samples: Float32Array, inputRate: number, targetRate = 16000): string {
+  const step = inputRate / targetRate;
+  const output = new Int16Array(Math.ceil(samples.length / step));
+  for (let i = 0; i < output.length; i++) {
+    const sample = samples[Math.min(Math.floor(i * step), samples.length - 1)] || 0;
+    output[i] = Math.max(-1, Math.min(1, sample)) * 0x7fff;
+  }
+  const bytes = new Uint8Array(output.buffer);
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(binary);
+}
 
 
 export type MaveMode = 'music' | 'podcast' | 'audiobook';
@@ -20,6 +34,7 @@ export interface MaveMessage {
   coverUrl?: string;
   script?: string;
   audioUrl?: string;
+  sourcePrompt?: string;
   videoUrl?: string;
   reasoning?: string;
   isReasoningComplete?: boolean;
@@ -45,11 +60,13 @@ const functionDeclarations = [
       type: 'OBJECT',
       properties: {
         prompt: { type: 'STRING', description: 'What to tweak (e.g. add more bass, make it faster, add jazz piano)' },
+        sourceTrackId: { type: 'STRING', description: 'The active full-song track ID' },
+        sourcePrompt: { type: 'STRING', description: 'The original full-song generation prompt' },
         bpm: { type: 'NUMBER', description: 'Target beats per minute' },
         density: { type: 'NUMBER', description: 'Note density 0.0-1.0' },
         brightness: { type: 'NUMBER', description: 'Tonal brightness 0.0-1.0' }
       },
-      required: ['prompt']
+      required: ['prompt', 'sourceTrackId', 'sourcePrompt']
     }
   },
   {
@@ -94,6 +111,8 @@ export function useMave() {
   const sessionRef = useRef<any>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const audioStreamRef = useRef<MediaStream | null>(null);
+  const audioContextRef = useRef<AudioContext | null>(null);
+  const audioProcessorRef = useRef<ScriptProcessorNode | null>(null);
 
   const audioQueue = useRef<Blob[]>([]);
   const isPlaying = useRef(false);
@@ -122,7 +141,7 @@ export function useMave() {
         const authToken = await getAuthToken();
         const headers: Record<string, string> = { 'Content-Type': 'application/json' };
         if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
-        
+
         const res = await fetch(`${baseUrl}/api/chat/history`, { headers });
         if (res.ok) {
           const data = await res.json();
@@ -148,7 +167,7 @@ export function useMave() {
         const authToken = await getAuthToken();
         const headers: Record<string, string> = { 'Content-Type': 'application/json' };
         if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
-        
+
         await fetch(`${baseUrl}/api/chat/history`, {
           method: 'POST',
           headers,
@@ -222,80 +241,56 @@ export function useMave() {
     try {
       switch (toolCall.name) {
         case 'generate_full_track': {
-          // Lyria 3: Full song generation via SSE
           const responseId = Date.now().toString();
-          let reasoningText = '';
           setMessages(prev => [{ id: responseId, text: '', sender: 'mave' as const }, ...prev].slice(0, 15));
-
-          for await (const event of readSSE(`${baseUrl}/api/music/lyria/full`, { prompt: toolCall.args?.prompt }, authToken)) {
-            if (event.type === 'reasoning' && event.text) {
-              reasoningText += event.text;
-              setMessages(prev => prev.map(m => m.id === responseId ? { ...m, reasoning: reasoningText } : m));
-            } else if (event.type === 'status' || event.type === 'audio_chunk') {
-              if (event.type === 'status') {
-                 setMessages(prev => prev.map(m => m.id === responseId ? { ...m, text: event.message, isReasoningComplete: true } : m));
-              }
-            } else if (event.type === 'done' && event.audioUrl) {
-              setMessages(prev => prev.map(m => m.id === responseId ? {
-                ...m,
-                text: reasoningText || 'Here is your track!',
-                audioUrl: event.audioUrl,
-                title: event.trackName,
-                voice: event.artistName,
-                type: 'track'
-              } : m));
-              // Auto-play generated audio
-              const audio = new Audio(event.audioUrl);
-              audio.play().catch(e => logger.error('Autoplay failed', e));
-            } else if (event.type === 'error') {
-              setMessages(prev => prev.map(m => m.id === responseId ? { ...m, text: `Error: ${event.message}` } : m));
-            }
-          }
+          if (!authToken) throw new Error('Authentication required for full-song generation');
+          const executeTool = httpsCallable(getFunctions(), 'executeTool');
+          const result = await executeTool({ name: 'generate_full_track', args: { prompt: toolCall.args?.prompt } });
+          const data = result.data as any;
+          if (data.result !== 'success' || !data.audioUrl) throw new Error('Lyria 3 did not return a playable track');
+          const saved = await musicService.saveGeneratedTrack({ title: toolCall.args?.prompt || 'Untitled Track', audioUrl: data.audioUrl, prompt: data.sourcePrompt || toolCall.args?.prompt });
+          setMessages(prev => prev.map(m => m.id === responseId ? { ...m, text: 'Here is your full track!', audioUrl: data.audioUrl, trackId: data.trackId || saved.id, sourcePrompt: data.sourcePrompt || toolCall.args?.prompt, title: toolCall.args?.prompt, type: 'track' } : m));
+          new Audio(data.audioUrl).play().catch(e => logger.error('Autoplay failed', e));
           break;
         }
 
         case 'tweak_instrumentation': {
-          // Lyria RealTime: Instrument steering via SSE
           const responseId = Date.now().toString();
-          let reasoningText = '';
-          setMessages(prev => [{ id: responseId, text: '', sender: 'mave' as const }, ...prev].slice(0, 15));
+          setMessages(prev => [{ id: responseId, text: 'Starting realtime Lyria session...', sender: 'mave' as const }, ...prev].slice(0, 15));
+          if (!authToken) throw new Error('Authentication required for realtime music');
+          const currentTrack = audioService.currentTrack;
+          const sourceTrackId = toolCall.args?.sourceTrackId || currentTrack?.id;
+          const sourcePrompt = toolCall.args?.sourcePrompt || currentTrack?.prompt;
+          if (!sourceTrackId || !sourcePrompt) throw new Error('The active track context is required before applying a realtime tweak');
 
-          const currentAudioUrl = audioService.currentTrack?.audioUrl;
-
-          for await (const event of readSSE(`${baseUrl}/api/music/lyria/steer`, {
+          const executeTool = httpsCallable(getFunctions(), 'executeTool');
+          const result = await executeTool({ name: 'start_realtime_tweak', args: {
+            sourceTrackId,
+            sourcePrompt,
             prompt: toolCall.args?.prompt,
             bpm: toolCall.args?.bpm,
-            density: toolCall.args?.density,
-            brightness: toolCall.args?.brightness,
-            reference_audio_url: currentAudioUrl
-          }, authToken)) {
-            if (event.type === 'reasoning' && event.text) {
-              reasoningText += event.text;
-              setMessages(prev => prev.map(m => m.id === responseId ? { ...m, reasoning: reasoningText } : m));
-            } else if (event.type === 'status' || event.type === 'audio_chunk') {
-              if (event.type === 'status') {
-                 setMessages(prev => prev.map(m => m.id === responseId ? { ...m, text: event.message, isReasoningComplete: true } : m));
+          }});
+          const session = result.data as any;
+          const ws = new WebSocket(`${session.websocketUrl}?token=${encodeURIComponent(authToken)}`);
+          await new Promise<void>((resolve, reject) => {
+            const stopTimer = window.setTimeout(() => ws.send(JSON.stringify({ type: 'stop' })), 30_000);
+            ws.onopen = () => ws.send(JSON.stringify({ type: 'start', sourceTrackId, sourcePrompt, prompt: toolCall.args?.prompt, bpm: toolCall.args?.bpm }));
+            ws.onmessage = async event => {
+              const message = JSON.parse(event.data);
+              if (message.type === 'ready') setMessages(prev => prev.map(m => m.id === responseId ? { ...m, text: 'Streaming realtime variation...' } : m));
+              if (message.type === 'complete') {
+                window.clearTimeout(stopTimer);
+                const saved = await musicService.saveGeneratedTrack({ title: 'Realtime Variation', audioUrl: message.audioUrl, prompt: sourcePrompt });
+                setMessages(prev => prev.map(m => m.id === responseId ? { ...m, text: 'Realtime variation ready.', audioUrl: message.audioUrl, trackId: saved.id, sourcePrompt, type: 'track' } : m));
+                audioService.addToQueue({ id: saved.id, title: 'Realtime Variation', artist: 'Lyria', audioUrl: message.audioUrl, duration: 0, prompt: sourcePrompt });
+                audioService.skipNext();
+                ws.close();
+                resolve();
               }
-            } else if (event.type === 'done' && event.audioUrl) {
-              setMessages(prev => prev.map(m => m.id === responseId ? {
-                ...m,
-                text: reasoningText || 'Instrumentation updated.',
-                audioUrl: event.audioUrl,
-                type: 'track'
-              } : m));
-              
-              audioService.addToQueue({
-                id: responseId,
-                title: 'Tweaked Track',
-                artist: 'Lyria',
-                audioUrl: event.audioUrl,
-                duration: 0
-              });
-              audioService.skipNext(); // crossfade to the new track
-            } else if (event.type === 'error') {
-              setMessages(prev => prev.map(m => m.id === responseId ? { ...m, text: `Error: ${event.message}` } : m));
-            }
-          }
+              if (message.type === 'error') { window.clearTimeout(stopTimer); reject(new Error(message.message || 'Realtime session failed')); }
+            };
+            ws.onerror = () => reject(new Error('Realtime WebSocket connection failed'));
+          });
           break;
         }
 
@@ -417,6 +412,8 @@ export function useMave() {
   useEffect(() => {
     return () => {
       sessionRef.current?.close();
+      audioProcessorRef.current?.disconnect();
+      void audioContextRef.current?.close();
       if (audioStreamRef.current) {
         audioStreamRef.current.getTracks().forEach(track => track.stop());
       }
@@ -437,6 +434,7 @@ export function useMave() {
     // If Live API is active, send text via Live API
     if (sessionRef.current) {
       sessionRef.current.sendRealtimeInput({ text });
+      setIsGenerating(false);
       return;
     }
 
@@ -448,7 +446,7 @@ export function useMave() {
 
       let usedModel = 'gemini-3.6-flash';
       let responseStream;
-      
+
       const createStream = async (modelName: string) => {
         return await ai.models.generateContentStream({
           model: modelName,
@@ -465,7 +463,7 @@ export function useMave() {
         // Await the first chunk to catch immediate 429 errors from the lazy iterator
         const iterator = responseStream[Symbol.asyncIterator]();
         const first = await iterator.next();
-        
+
         // If it succeeds, we yield the first chunk manually and then iterate the rest
         const processChunk = async (chunk: any) => {
           if (chunk.functionCalls && chunk.functionCalls.length > 0) {
@@ -477,14 +475,14 @@ export function useMave() {
           try { chunkText = chunk.text || ''; } catch { /* ignore */ }
           if (chunkText) {
             fullText += chunkText;
-            
+
             let reasoning = '';
             let parsedText = '';
             let isReasoningComplete = false;
-            
+
             const thinkStart = fullText.indexOf('<think>');
             const thinkEnd = fullText.indexOf('</think>');
-            
+
             if (thinkStart !== -1) {
               if (thinkEnd !== -1) {
                 reasoning = fullText.substring(thinkStart + 7, thinkEnd).trim();
@@ -519,7 +517,7 @@ export function useMave() {
         console.warn('Mave orchestration on 3.6-flash failed, falling back to 3.5-flash-lite', e);
         usedModel = 'gemini-3.5-flash-lite';
         responseStream = await createStream('gemini-3.5-flash-lite');
-        
+
         const processChunk = async (chunk: any) => {
           if (chunk.functionCalls && chunk.functionCalls.length > 0) {
             for (const call of chunk.functionCalls) {
@@ -530,14 +528,14 @@ export function useMave() {
           try { chunkText = chunk.text || ''; } catch { /* ignore */ }
           if (chunkText) {
             fullText += chunkText;
-            
+
             let reasoning = '';
             let parsedText = '';
             let isReasoningComplete = false;
-            
+
             const thinkStart = fullText.indexOf('<think>');
             const thinkEnd = fullText.indexOf('</think>');
-            
+
             if (thinkStart !== -1) {
               if (thinkEnd !== -1) {
                 reasoning = fullText.substring(thinkStart + 7, thinkEnd).trim();
@@ -571,7 +569,7 @@ export function useMave() {
       let errorMsg = 'Failed due to an unexpected error. Please try again.';
       const msg = typeof err === 'string' ? err : (err.message || JSON.stringify(err) || "");
       let cleanMsg = msg;
-      
+
       try {
         if (cleanMsg.startsWith('{') || cleanMsg.startsWith('[')) {
           const parsed = JSON.parse(cleanMsg);
@@ -621,7 +619,13 @@ export function useMave() {
 
   const toggleRecording = async () => {
     if (isRecording) {
+      audioProcessorRef.current?.disconnect();
+      audioProcessorRef.current = null;
       recorderRef.current?.stop();
+      recorderRef.current = null;
+      const audioContext = audioContextRef.current;
+      if (audioContext) await audioContext.close().catch(() => undefined);
+      audioContextRef.current = null;
       if (audioStreamRef.current) {
         audioStreamRef.current.getTracks().forEach(track => track.stop());
         audioStreamRef.current = null;
@@ -632,20 +636,24 @@ export function useMave() {
         await connectLiveSession();
       }
       try {
+        if (!sessionRef.current) throw new Error('Live music session is not connected. Please try again.');
         const stream = await navigator.mediaDevices.getUserMedia({ audio: { sampleRate: 16000, channelCount: 1 } });
         audioStreamRef.current = stream;
-        const recorder = new MediaRecorder(stream, { mimeType: 'audio/webm' });
-        recorderRef.current = recorder;
-        recorder.ondataavailable = async (e) => {
-          if (e.data.size > 0 && sessionRef.current) {
-            const buffer = await e.data.arrayBuffer();
-            const base64 = btoa(String.fromCharCode(...new Uint8Array(buffer)));
+        const audioContext = new AudioContext();
+        const source = audioContext.createMediaStreamSource(stream);
+        const processor = audioContext.createScriptProcessor(4096, 1, 1);
+        audioContextRef.current = audioContext;
+        audioProcessorRef.current = processor;
+        processor.onaudioprocess = (event) => {
+          if (sessionRef.current) {
+            const base64 = encodePcm16(event.inputBuffer.getChannelData(0), audioContext.sampleRate);
             sessionRef.current.sendRealtimeInput({
               audio: { data: base64, mimeType: 'audio/pcm;rate=16000' }
             });
           }
         };
-        recorder.start(250);
+        source.connect(processor);
+        processor.connect(audioContext.destination);
         setIsRecording(true);
       } catch (err) {
         logger.error('Microphone access denied', err);
@@ -660,7 +668,7 @@ export function useMave() {
     if (match) actualMimeType = match[1];
 
     const base64Data = image.includes(',') ? image.split(',')[1] : image;
-    
+
     if (sessionRef.current) {
       sessionRef.current.sendRealtimeInput([{
         mimeType: actualMimeType,
@@ -688,9 +696,9 @@ export function useMave() {
 
       if (!res.ok) throw new Error('Failed to generate music from media');
       const data = await res.json();
-      
-      setMessages(prev => prev.map(m => m.id === responseId ? { 
-        ...m, 
+
+      setMessages(prev => prev.map(m => m.id === responseId ? {
+        ...m,
         text: 'Here is the track inspired by your media!',
         trackId: data.id || data.trackId || responseId,
         title: data.title || data.trackName || "Media Inspired Track",

@@ -18,11 +18,13 @@ export const functionDeclarations = [
       type: 'OBJECT',
       properties: {
         prompt: { type: 'STRING', description: 'What to tweak (e.g. add more bass, make it faster, add jazz piano)' },
+        sourceTrackId: { type: 'STRING', description: 'The active full-song track ID' },
+        sourcePrompt: { type: 'STRING', description: 'The original full-song generation prompt' },
         bpm: { type: 'NUMBER', description: 'Target beats per minute' },
         density: { type: 'NUMBER', description: 'Note density 0.0-1.0' },
         brightness: { type: 'NUMBER', description: 'Tonal brightness 0.0-1.0' }
       },
-      required: ['prompt']
+      required: ['prompt', 'sourceTrackId', 'sourcePrompt']
     }
   },
   {

@@ -1,13 +1,15 @@
-import { getAuth } from 'firebase/auth';
-import { getCommunityTracks, getUserTracks, getCategories, getPlaylists, getAlbums, getPodcasts, getAudiobooks, addTrackToPlaylist, createTrack, createPlaylist, getPlaylistTracks, getCategoryTracks, searchTracks, getAlbumTracks } from "../../lib/dataconnect/esm/index.esm.js";
+// Auth is handled by the Supabase client session — no Firebase auth import needed here
+import { getUserTracks, getCategories, getPlaylists, getAlbums, getPodcasts, getAudiobooks, addTrackToPlaylist, createTrack, createPlaylist, getPlaylistTracks, getCategoryTracks, searchTracks, getAlbumTracks } from "../../lib/dataconnect/esm/index.esm.js";
+import { supabase } from '../lib/supabase';
 
 export interface Track {
   id: string;
   title: string;
-  artist: string;
+  artist?: string;
   albumArtUrl?: string;
   audioUrl?: string;
   videoUrl?: string;
+  prompt?: string;
   createdAt?: string;
   duration?: number;
 }
@@ -36,13 +38,22 @@ export interface Playlist {
 
 class MusicService {
   async getDiscoverTracks(): Promise<Track[]> {
-    const res = await getCommunityTracks();
-    return res.data.tracks.map((t: any) => ({
+    const { data, error } = await supabase
+      .from('Track')
+      .select('id,title,audioUrl,coverUrl,createdAt')
+      .eq('visibility', 'public')
+      .order('createdAt', { ascending: false })
+      .limit(50);
+
+    if (error) {
+      throw new Error(`Failed to load public tracks from Supabase: ${error.message}`);
+    }
+
+    return (data ?? []).map((t: any) => ({
       id: t.id,
       title: t.title,
-      artist: t.album.primaryArtist.name,
       albumArtUrl: t.coverUrl || undefined,
-      audioUrl: undefined,
+      audioUrl: t.audioUrl || undefined,
       createdAt: t.createdAt
     }));
   }
@@ -52,10 +63,33 @@ class MusicService {
     return res.data.tracks.map((t: any) => ({
       id: t.id,
       title: t.title,
-      artist: t.album.primaryArtist.name,
+      artist: t.album?.primaryArtist?.name || 'Mave',
       albumArtUrl: t.coverUrl || undefined,
+      audioUrl: t.audioUrl || undefined,
+      videoUrl: t.videoUrl || undefined,
       createdAt: t.createdAt
     }));
+  }
+
+  async saveGeneratedTrack(input: { title: string; audioUrl: string; prompt?: string; coverUrl?: string; durationMs?: number }): Promise<Track> {
+    if (!input.audioUrl) throw new Error('A playable audio URL is required to save a track');
+    const result = await createTrack({
+      title: input.title || 'Untitled Track',
+      audioUrl: input.audioUrl,
+      coverUrl: input.coverUrl || null,
+      durationMs: input.durationMs || null,
+      prompt: input.prompt || null,
+      albumId: null,
+      isCommunity: false,
+    });
+    return {
+      id: result.data.track_insert.id,
+      title: input.title || 'Untitled Track',
+      artist: 'Mave',
+      audioUrl: input.audioUrl,
+      albumArtUrl: input.coverUrl,
+      prompt: input.prompt,
+    };
   }
 
   async search(query: string): Promise<Track[]> {
@@ -69,7 +103,7 @@ class MusicService {
       createdAt: t.createdAt
     }));
   }
-  
+
   async getCategories(): Promise<Category[]> {
     const res = await getCategories();
     return res.data.categories.map((c: any) => ({
@@ -79,7 +113,7 @@ class MusicService {
       type: c.type
     }));
   }
-  
+
   async getAlbumTracks(albumId: string, albumName: string): Promise<Track[]> {
     const response = await getAlbumTracks({ albumId: albumId });
     return response.data.tracks.map((t: any) => ({
@@ -128,44 +162,52 @@ class MusicService {
   }
 
   async getLikedTracks(): Promise<Track[]> {
-    const user = getAuth().currentUser;
+    const { data: { user } } = await supabase.auth.getUser();
     if (!user) return [];
-    
-    const token = await user.getIdToken();
-    const res = await fetch(`${window.location.origin}/api/interactions/liked`, {
-      headers: {
-        'Authorization': `Bearer ${token}`
-      }
-    });
 
-    if (!res.ok) {
-      throw new Error(`Failed to fetch liked tracks: ${res.statusText}`);
+    const { data, error } = await supabase
+      .from('LikedTrack')
+      .select(`
+        id,
+        Track (
+          id, title, coverUrl, audioUrl, createdAt
+        )
+      `)
+      .eq('user_id', user.id)
+      .order('createdAt', { ascending: false })
+      .limit(100);
+
+    if (error) {
+      throw new Error(`Failed to fetch liked tracks: ${error.message}`);
     }
 
-    return await res.json();
+    return (data ?? []).map((row: any) => ({
+      id: row.Track?.id ?? row.id,
+      title: row.Track?.title ?? 'Unknown',
+      albumArtUrl: row.Track?.coverUrl || undefined,
+      audioUrl: row.Track?.audioUrl || undefined,
+      createdAt: row.Track?.createdAt,
+    }));
   }
 
   /**
-   * Save (like) a track, album, or podcast to the user's library.
-   * Routes through the centralized API instead of raw fetch at the call site.
+   * Save (like) a track or podcast to the user's library via Supabase.
+   * Uses upsert so duplicate likes are idempotent.
    */
   async likeItem(id: string, type: 'track' | 'album' | 'podcast' = 'track'): Promise<void> {
-    const user = getAuth().currentUser;
-    const token = user ? await user.getIdToken() : '';
-    const baseUrl = import.meta.env.VITE_API_URL || '';
-    const endpoint = type === 'podcast'
-      ? `${baseUrl}/api/spotify/podcast/save`
-      : `${baseUrl}/api/spotify/music/save`;
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(token ? { 'Authorization': `Bearer ${token}` } : {})
-      },
-      body: JSON.stringify({ id, type })
-    });
-    if (!res.ok) {
-      throw new Error(`Failed to save item: ${res.statusText}`);
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) throw new Error('Must be signed in to like items');
+
+    const table = type === 'podcast' ? 'BookmarkedTrack' : 'LikedTrack';
+    const { error } = await supabase
+      .from(table)
+      .upsert(
+        { user_id: user.id, track_id: id, createdAt: new Date().toISOString() },
+        { onConflict: 'user_id,track_id', ignoreDuplicates: true }
+      );
+
+    if (error) {
+      throw new Error(`Failed to like item: ${error.message}`);
     }
   }
 }

@@ -1,0 +1,10 @@
+{
+  "src/web/**/*.{ts,tsx}": [
+    "sh -c 'npm run test:web -- --run'",
+    "python3 button_tracer.py"
+  ],
+  "shared/src/androidMain/**/*.kt": [
+    "./gradlew :shared:testDebugUnitTest",
+    "python3 button_tracer.py"
+  ]
+}
