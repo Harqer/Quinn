@@ -1,0 +1,115 @@
+query GetHomeFeed {
+  trackCollection(first: 20) {
+    edges {
+      node {
+        id
+        title
+        durationMs
+        audioUrl
+        coverUrl
+        album {
+          id
+          title
+        }
+      }
+    }
+  }
+  playHistoryCollection(first: 20, orderBy: [{createdAt: DescNullsLast}]) {
+    edges {
+      node {
+        track {
+          id
+          title
+          durationMs
+          audioUrl
+          coverUrl
+          album {
+            id
+            title
+          }
+        }
+      }
+    }
+  }
+  playlistCollection(first: 50, orderBy: [{createdAt: DescNullsLast}]) {
+    edges {
+      node {
+        id
+        name
+        description
+        coverUrl
+        isCollaborative
+      }
+    }
+  }
+}
+
+query GetDiscoverFeed {
+  trackCollection(first: 20) {
+    edges {
+      node {
+        id
+        title
+        durationMs
+        audioUrl
+        coverUrl
+        album {
+          id
+          title
+        }
+      }
+    }
+  }
+}
+
+query GetRecentTracks {
+  playHistoryCollection(first: 20, orderBy: [{createdAt: DescNullsLast}]) {
+    edges {
+      node {
+        track {
+          id
+          title
+          durationMs
+          audioUrl
+          coverUrl
+          album {
+            id
+            title
+          }
+        }
+      }
+    }
+  }
+}
+
+query GetLibraryPlaylists {
+  playlistCollection(first: 50, orderBy: [{createdAt: DescNullsLast}]) {
+    edges {
+      node {
+        id
+        name
+        description
+        coverUrl
+        isCollaborative
+      }
+    }
+  }
+}
+
+query SearchTracks($query: String!) {
+  trackCollection(first: 20, filter: {title: {ilike: $query}}) {
+    edges {
+      node {
+        id
+        title
+        durationMs
+        audioUrl
+        coverUrl
+        album {
+          id
+          title
+        }
+      }
+    }
+  }
+}

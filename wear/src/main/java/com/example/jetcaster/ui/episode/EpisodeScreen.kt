@@ -20,7 +20,14 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+
+
+
+import android.widget.Toast
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.example.jetcaster.wear.R
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -44,6 +51,8 @@ import androidx.wear.compose.material3.ButtonDefaults
 import androidx.wear.compose.material3.ButtonGroup
 import androidx.wear.compose.material3.FilledIconButton
 import androidx.wear.compose.material3.Icon
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
 import androidx.wear.compose.material3.IconButtonShapes
 import androidx.wear.compose.material3.ListHeader
 import androidx.wear.compose.material3.ListHeaderDefaults
@@ -100,6 +109,7 @@ fun EpisodeScreen(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
     val columnState = rememberTransformingLazyColumnState()
     ScreenScaffold(
         scrollState = columnState,
@@ -125,20 +135,21 @@ fun EpisodeScreen(
                 AlertDialog(
                     visible = true,
                     onDismissRequest = { onDismiss() },
-                    title = { "Stub" },
+                    title = { stringResource(R.string.loading) },
                 )
             }
 
             EpisodeScreenState.Loading -> {
                 EpisodeScreenLoaded(
-                    title = "Stub",
+                    title = stringResource(R.string.loading),
                     episode = PlayerEpisode(com.musically.studio.ui.jetcaster.core.model.PodcastInfo(), com.musically.studio.ui.jetcaster.core.model.EpisodeInfo()),
-                    onPlayButtonClick = { },
-                    onPlayEpisode = { },
-                    onAddToQueue = { },
+                    onPlayButtonClick = onPlayButtonClick,
+                    onPlayEpisode = onPlayEpisode,
+                    onAddToQueue = onAddToQueue,
                     columnState = columnState,
                     contentPadding = contentPadding,
                     placeholderState = placeholderState,
+                    playEnabled = false,
                 )
             }
         }
@@ -156,6 +167,7 @@ fun EpisodeScreenLoaded(
     contentPadding: PaddingValues,
     placeholderState: PlaceholderState,
     modifier: Modifier = Modifier,
+    playEnabled: Boolean = true,
 ) {
     val transformationSpec = rememberTransformationSpec()
     TransformingLazyColumn(
@@ -194,6 +206,7 @@ fun EpisodeScreenLoaded(
                     .fillMaxWidth()
                     .padding(8.dp)
                     .transformedHeight(this, transformationSpec),
+                enabled = playEnabled,
             )
         }
         if (!placeholderState.isVisible) {
@@ -234,8 +247,8 @@ fun LoadedButtonsContent(
             shapes = IconButtonShapes(MaterialTheme.shapes.medium),
         ) {
             Icon(
-                painter = androidx.compose.ui.graphics.painter.ColorPainter(androidx.compose.ui.graphics.Color.Gray),
-                contentDescription = "Stub",
+                imageVector = Icons.Default.PlayArrow,
+                contentDescription = stringResource(R.string.loading),
             )
         }
 
@@ -249,8 +262,8 @@ fun LoadedButtonsContent(
             enabled = enabled,
         ) {
             Icon(
-                androidx.compose.ui.graphics.painter.ColorPainter(androidx.compose.ui.graphics.Color.Gray),
-                contentDescription = "Stub",
+            imageVector = Icons.Default.Add,
+                contentDescription = stringResource(R.string.loading),
             )
         }
     }
@@ -321,12 +334,13 @@ private fun TransformingLazyColumnScope.episodeInfoContent(episode: PlayerEpisod
 @WearPreviewFontScales
 @Composable
 fun EpisodeScreenEmptyPreview() {
+    val context = androidx.compose.ui.platform.LocalContext.current
     val uiState: EpisodeScreenState = EpisodeScreenState.Empty
     EpisodeScreen(
         uiState = uiState,
-        onPlayButtonClick = { },
-        onPlayEpisode = { _ -> },
-        onAddToQueue = { _ -> },
+        onPlayButtonClick = {},
+        onPlayEpisode = {},
+        onAddToQueue = {},
         onDismiss = {},
         placeholderState = rememberPlaceholderState(isVisible = true),
     )
@@ -343,12 +357,13 @@ fun EpisodeScreenLoadingPreview(
     EpisodeScreenLoaded(
         title = episode.title,
         episode = episode,
-        onPlayButtonClick = { },
-        onPlayEpisode = { },
-        onAddToQueue = { },
+        onPlayButtonClick = {},
+        onPlayEpisode = {},
+        onAddToQueue = {},
         columnState = columnState,
         contentPadding = PaddingValues(),
         placeholderState = rememberPlaceholderState(isVisible = true),
+        playEnabled = false,
     )
 }
 
@@ -363,11 +378,12 @@ fun EpisodeScreenLoadedPreview(
     EpisodeScreenLoaded(
         title = episode.title,
         episode = episode,
-        onPlayButtonClick = { },
-        onPlayEpisode = { },
-        onAddToQueue = { },
+        onPlayButtonClick = {},
+        onPlayEpisode = {},
+        onAddToQueue = {},
         columnState = columnState,
         contentPadding = PaddingValues(),
         placeholderState = rememberPlaceholderState(isVisible = false),
+        playEnabled = false,
     )
 }

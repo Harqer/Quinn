@@ -1,0 +1,44 @@
+<problems>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/kotlin/com/example/jetcaster/ui/player/PlayerScreen.kt</file>
+  <line>778</line>
+  <module>Mave.shared.main</module>
+  <package>com.example.jetcaster.ui.player</package>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/kotlin/com/example/jetcaster/ui/player/PlayerScreen.kt" />
+  <problem_class id="AndroidLintRememberInComposition" severity="ERROR" attribute_key="ERRORS_ATTRIBUTES">Calling a @RememberInComposition annotated declaration inside composition without using remember</problem_class>
+  <hints />
+  <description>&lt;html&gt;Calling a @RememberInComposition annotated declaration inside composition without using &lt;code&gt;remember&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>MutableInteractionSource</highlighted_element>
+  <language>kotlin</language>
+  <offset>47</offset>
+  <length>24</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/kotlin/com/example/jetcaster/ui/player/PlayerScreen.kt</file>
+  <line>778</line>
+  <module>Mave.shared.main</module>
+  <package>com.example.jetcaster.ui.player</package>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/kotlin/com/example/jetcaster/ui/player/PlayerScreen.kt" />
+  <problem_class id="AndroidLintRememberInComposition" severity="ERROR" attribute_key="ERRORS_ATTRIBUTES">Calling a @RememberInComposition annotated declaration inside composition without using remember</problem_class>
+  <hints />
+  <description>&lt;html&gt;Calling a @RememberInComposition annotated declaration inside composition without using &lt;code&gt;remember&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>MutableInteractionSource</highlighted_element>
+  <language>kotlin</language>
+  <offset>47</offset>
+  <length>24</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/kotlin/com/example/jetcaster/ui/player/PlayerScreen.kt</file>
+  <line>778</line>
+  <module>Mave.shared.main</module>
+  <package>com.example.jetcaster.ui.player</package>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/kotlin/com/example/jetcaster/ui/player/PlayerScreen.kt" />
+  <problem_class id="AndroidLintRememberInComposition" severity="ERROR" attribute_key="ERRORS_ATTRIBUTES">Calling a @RememberInComposition annotated declaration inside composition without using remember</problem_class>
+  <hints />
+  <description>&lt;html&gt;Calling a @RememberInComposition annotated declaration inside composition without using &lt;code&gt;remember&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>MutableInteractionSource</highlighted_element>
+  <language>kotlin</language>
+  <offset>47</offset>
+  <length>24</length>
+</problem>
+</problems>

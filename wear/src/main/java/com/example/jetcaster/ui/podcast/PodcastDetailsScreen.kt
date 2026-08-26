@@ -20,11 +20,20 @@ import androidx.compose.foundation.layout.padding
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
+
+
+import android.widget.Toast
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.example.jetcaster.wear.R
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 
 
+import androidx.compose.animation.animateContentSize
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -86,6 +95,7 @@ fun PodcastDetailsScreen(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
     val columnState = rememberTransformingLazyColumnState()
 
     ScreenScaffold(
@@ -95,13 +105,14 @@ fun PodcastDetailsScreen(
         when (uiState) {
             is PodcastDetailsScreenState.Loaded -> {
                 PodcastDetailScreenLoaded(
-                    uiState.episodeList,
-                    uiState.podcast.title,
-                    onPlayButtonClick,
-                    onPlayEpisode,
-                    onEpisodeItemClick,
-                    columnState,
-                    contentPadding,
+                    episodeList = uiState.episodeList,
+                    title = uiState.podcast.title,
+                    description = uiState.podcast.description,
+                    onPlayButtonClick = onPlayButtonClick,
+                    onPlayEpisode = onPlayEpisode,
+                    onEpisodeItemClick = onEpisodeItemClick,
+                    columnState = columnState,
+                    contentPadding = contentPadding,
                     placeholderState = placeholderState,
                 )
             }
@@ -110,20 +121,22 @@ fun PodcastDetailsScreen(
                 AlertDialog(
                     visible = true,
                     onDismissRequest = onDismiss,
-                    title = { "Stub" },
+                    title = { Text(stringResource(R.string.podcasts_no_podcasts)) },
                 )
             }
 
             PodcastDetailsScreenState.Loading -> {
                 PodcastDetailScreenLoaded(
-                    emptyList(),
-                    "",
-                    { },
-                    { },
-                    { },
-                    columnState,
-                    contentPadding,
+                    episodeList = emptyList(),
+                    title = "",
+                    description = "",
+                    onPlayButtonClick = onPlayButtonClick,
+                    onPlayEpisode = onPlayEpisode,
+                    onEpisodeItemClick = onEpisodeItemClick,
+                    columnState = columnState,
+                    contentPadding = contentPadding,
                     placeholderState = placeholderState,
+                    playEnabled = false,
                 )
             }
         }
@@ -134,6 +147,7 @@ fun PodcastDetailsScreen(
 fun PodcastDetailScreenLoaded(
     episodeList: List<PlayerEpisode>,
     title: String,
+    description: String,
     onPlayButtonClick: () -> Unit,
     onPlayEpisode: (List<PlayerEpisode>) -> Unit,
     onEpisodeItemClick: (PlayerEpisode) -> Unit,
@@ -141,6 +155,7 @@ fun PodcastDetailScreenLoaded(
     contentPadding: PaddingValues,
     placeholderState: PlaceholderState,
     modifier: Modifier = Modifier,
+    playEnabled: Boolean = true,
 ) {
     val transformationSpec = rememberTransformationSpec()
     TransformingLazyColumn(
@@ -167,6 +182,18 @@ fun PodcastDetailScreenLoaded(
             }
         }
         item {
+            Text(
+                text = description,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp)
+                    .animateContentSize()
+                    .transformedHeight(this, transformationSpec)
+                    .placeholder(placeholderState),
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        item {
             ButtonsContent(
                 episodes = episodeList,
                 onPlayButtonClick = onPlayButtonClick,
@@ -177,12 +204,12 @@ fun PodcastDetailScreenLoaded(
                     .padding(8.dp)
                     .transformedHeight(this, transformationSpec),
                 transformation = SurfaceTransformation(transformationSpec),
+                enabled = playEnabled,
             )
         }
         items(episodeList) { episode ->
             MediaContent(
                 episode = episode,
-                episodeArtworkPlaceholder = androidx.compose.ui.graphics.painter.ColorPainter(androidx.compose.ui.graphics.Color.Gray),
                 onItemClick = onEpisodeItemClick,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -212,15 +239,15 @@ fun ButtonsContent(
         enabled = enabled,
         icon = {
             Icon(
-                painter = androidx.compose.ui.graphics.painter.ColorPainter(androidx.compose.ui.graphics.Color.Gray),
-                contentDescription = "Stub",
+                imageVector = Icons.Filled.PlayArrow,
+                contentDescription = stringResource(R.string.cd_play),
             )
         },
         modifier = modifier.fillMaxWidth()
             .placeholder(placeholderState = placeholderState),
         transformation = transformation,
     ) {
-        Text("Stub")
+        Text(stringResource(R.string.cd_play))
     }
 }
 
@@ -234,12 +261,19 @@ fun PodcastDetailsScreenLoadedPreview(
     PodcastDetailsScreen(
         uiState = PodcastDetailsScreenState.Loaded(
             episodeList = listOf(episode),
-            podcast = com.musically.studio.ui.jetcaster.core.model.PodcastInfo(uri = "stub", title = "Stub", author = "Stub", imageUrl = ""),
+            podcast = com.musically.studio.ui.jetcaster.core.model.PodcastInfo(
+                uri = "preview_podcast_uri",
+                title = "Preview Title",
+                author = "Preview Author",
+                imageUrl = "",
+                description = "Preview Description for this podcast. It has some text to show how it wraps and animates its content size.",
+                isSubscribed = true
+            ),
         ),
-        onPlayButtonClick = { },
+        onPlayButtonClick = {},
         onEpisodeItemClick = {},
         onPlayEpisode = {},
         onDismiss = {},
-        placeholderState = rememberPlaceholderState(isVisible = false),
+        placeholderState = rememberPlaceholderState(isVisible = false)
     )
 }

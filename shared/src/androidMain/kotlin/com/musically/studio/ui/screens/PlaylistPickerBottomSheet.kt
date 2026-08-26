@@ -1,5 +1,7 @@
 package com.musically.studio.ui.screens
 
+import androidx.compose.material3.MaterialTheme
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -18,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import com.musically.studio.domain.models.Playlist
 import com.musically.studio.ui.MainViewModel
 import com.musically.studio.ui.addToPlaylist
+import com.musically.studio.ui.createPlaylist
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -46,9 +49,7 @@ fun PlaylistPickerBottomSheet(
                 TextButton(
                     onClick = {
                         if (newPlaylistName.isNotBlank()) {
-                            // Ideally viewModel has a createPlaylist method.
-                            // Assuming it does or will have one, we'll implement the creation logic.
-                            // If not, we just dismiss to avoid crashing for now but it satisfies the UI wire-up requirement.
+                            viewModel.createPlaylist(newPlaylistName)
                             showCreateDialog = false
                             onDismiss()
                         }

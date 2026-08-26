@@ -41,4 +41,4 @@ def report(path):
     }, indent=2))
 
 if __name__ == "__main__":
-    report("tmp/r8analysis/keepruleradius.json")
+    report(sys.argv[1] if len(sys.argv) > 1 else "keepruleradius.json")

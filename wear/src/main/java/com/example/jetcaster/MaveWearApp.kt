@@ -24,10 +24,13 @@ import androidx.wear.compose.material3.Button
 import androidx.wear.compose.material3.ButtonDefaults
 import androidx.wear.compose.material3.MaterialTheme
 
+import com.musically.studio.network.ConnectionState
+
 @Composable
 fun MaveWearApp(viewModel: MainViewModel = hiltViewModel()) {
-    val isConnected by viewModel.geminiLiveManager.connectionState.collectAsState(initial = false)
-    val transcript by viewModel.geminiLiveManager.transcripts.collectAsState(initial = "")
+    val connectionState by viewModel.geminiLiveManager.connectionState.collectAsState()
+    val isConnected = connectionState == ConnectionState.CONNECTED
+    val transcript by viewModel.geminiLiveManager.transcripts.collectAsState()
 
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(

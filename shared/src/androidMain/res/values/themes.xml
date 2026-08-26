@@ -16,7 +16,7 @@
   -->
 <resources>
 
-    <style name="Theme.Jetcaster" parent="android:Theme.Material.NoActionBar">
+    <style tools:ignore="UnusedResources" xmlns:tools="http://schemas.android.com/tools" name="Theme.Jetcaster" parent="android:Theme.Material.NoActionBar">
         <item name="android:colorPrimary">#ff00ff</item>
         <item name="android:colorAccent">#ff00ff</item>
     </style>

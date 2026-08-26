@@ -31,9 +31,7 @@ import androidx.navigation3.ui.NavDisplay
 import timber.log.Timber
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
-import com.google.firebase.FirebaseApp
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.OAuthProvider
+
 
 import com.musically.studio.ui.AuthSideEffect
 import com.musically.studio.ui.MainViewModel
@@ -55,6 +53,8 @@ import com.google.common.util.concurrent.ListenableFuture
 import com.musically.studio.audio.PlaybackService
 import com.meta.wearable.dat.core.Wearables
 import com.meta.wearable.dat.core.types.RegistrationState
+import com.meta.wearable.dat.core.types.Permission
+import com.meta.wearable.dat.core.types.PermissionStatus
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -62,6 +62,7 @@ class MainActivity : ComponentActivity() {
     private val permissionsGranted = mutableStateOf(false)
     private lateinit var mainViewModel: MainViewModel
     private var controllerFuture: ListenableFuture<MediaController>? = null
+    private var datPermissionRequested = false
     
     // Telemetry and Gesture properties for Meta Wearables SDK
     var currentBatteryLevel: Int = -1
@@ -80,6 +81,21 @@ class MainActivity : ComponentActivity() {
 
         if (cameraGranted && audioGranted && bluetoothGranted) {
             permissionsGranted.value = true
+            if (Wearables.registrationState.value != RegistrationState.REGISTERED) {
+                Wearables.startRegistration(this)
+            }
+        }
+    }
+
+    private val datCameraPermissionLauncher = registerForActivityResult(
+        Wearables.RequestPermissionContract()
+    ) { result ->
+        result.onSuccess { status ->
+            Timber.i("DAT camera permission result: $status")
+            if (status != PermissionStatus.Granted) datPermissionRequested = false
+        }.onFailure { error, _ ->
+            datPermissionRequested = false
+            Timber.e("DAT camera permission request failed: ${error.description}")
         }
     }
 
@@ -91,13 +107,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         window.isNavigationBarContrastEnforced = false
         
-        FirebaseAuth.getInstance().pendingAuthResult
-            ?.addOnSuccessListener { result ->
-                Timber.d("Pending auth result consumed successfully: ${result.user?.uid}")
-            }
-            ?.addOnFailureListener { e ->
-                Timber.e(e, "Pending auth result failed")
-            }
+
             
         setContent {
             mainViewModel = viewModel<MainViewModel>()
@@ -113,15 +123,49 @@ class MainActivity : ComponentActivity() {
                         Timber.d("Wearable Registration State: $state")
                         if (state == RegistrationState.REGISTERED && permissionsGranted.value) {
                             Timber.i("Wearables SDK successfully registered.")
+                            if (!datPermissionRequested) {
+                                datPermissionRequested = true
+                                datCameraPermissionLauncher.launch(Permission.CAMERA)
+                            }
                         }
+                    }
+                }
+                launch {
+                    Wearables.registrationErrorStream.collectLatest { error ->
+                        Timber.e("Wearables registration failed: ${error.description}")
+                    }
+                }
+
+                launch {
+                    com.musically.studio.WearableStreamingService.batteryLevel.collectLatest { battery ->
+                        handleTelemetryUpdate(battery = battery, onHead = true, usbConnected = false)
+                    }
+                }
+                launch {
+                    com.musically.studio.WearableStreamingService.interactionEvents.collectLatest { gesture ->
+                        registerGesture(gesture)
                     }
                 }
                 
                 mainViewModel.authSideEffect.collectLatest { effect ->
                     when (effect) {
-
+                        is AuthSideEffect.RequireEmailSetup -> {
+                            mainViewModel.clearNavigation()
+                            mainViewModel.navigateTo(Route.Welcome) // Fallback or dedicated email setup route
+                        }
                         is AuthSideEffect.LaunchMfaVerification -> mainViewModel.navigateTo(Route.MfaVerification)
-                        AuthSideEffect.LaunchVerifiedEmail -> { /* no-op or handled elsewhere */ }
+                        AuthSideEffect.LaunchVerifiedEmail -> {
+                            val intent = Intent(Intent.ACTION_MAIN).apply {
+                                addCategory(Intent.CATEGORY_APP_EMAIL)
+                                flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                            }
+                            try {
+                                startActivity(intent)
+                            } catch (e: Exception) {
+                                // Fallback if no email client is found
+                                // Toast or log could be added here
+                            }
+                        }
 
                         // Navigation on sign-out and deletion is handled by UserProfileScreen's
                         // onSignedOut callback which routes to Route.Login. No additional
@@ -203,16 +247,16 @@ class MainActivity : ComponentActivity() {
         if (intent.action == Intent.ACTION_VIEW) {
             val link = intent.dataString
             if (link != null) {
-                val auth = FirebaseAuth.getInstance()
-                if (auth.isSignInWithEmailLink(link)) {
-                    viewModel.handleEmailLink(link) { success, _ ->
-                        if (success) {
-                            viewModel.clearNavigation()
-                            viewModel.navigateTo(Route.Home)
-                        }
+            // Supabase auth links will be handled by Supabase SDK or mainViewModel directly
+            if (link != null && link.contains("supabase")) {
+                viewModel.handleEmailLink(link) { success, _ ->
+                    if (success) {
+                        viewModel.clearNavigation()
+                        viewModel.navigateTo(Route.Home)
                     }
-                    return
                 }
+                return
+            }
             }
         }
 
@@ -226,7 +270,7 @@ class MainActivity : ComponentActivity() {
             } else if (destination == "home") {
                 viewModel.navigateTo(Route.Home)
             }
-            
+
             if (!prompt.isNullOrBlank()) {
                 viewModel.sendTextCommand(prompt)
             }
@@ -247,22 +291,26 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        val sessionToken = SessionToken(this, ComponentName(this, PlaybackService::class.java))
-        val future = MediaController.Builder(this, sessionToken).buildAsync()
-        controllerFuture = future
-        
-        future.addListener({
-            try {
-                val controller = future.get()
-                controller.addListener(object : androidx.media3.common.Player.Listener {
-                    override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
-                        mainViewModel.setPlayingState(playWhenReady)
-                    }
-                })
-            } catch (e: Exception) {
-                Timber.e(e, "Failed to connect to PlaybackService MediaController")
-            }
-        }, androidx.core.content.ContextCompat.getMainExecutor(this))
+        try {
+            val sessionToken = SessionToken(this, ComponentName(this, PlaybackService::class.java))
+            val future = MediaController.Builder(this, sessionToken).buildAsync()
+            controllerFuture = future
+
+            future.addListener({
+                try {
+                    val controller = future.get()
+                    controller.addListener(object : androidx.media3.common.Player.Listener {
+                        override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+                            mainViewModel.setPlayingState(playWhenReady)
+                        }
+                    })
+                } catch (e: Exception) {
+                    Timber.e(e, "Failed to connect to PlaybackService MediaController")
+                }
+            }, androidx.core.content.ContextCompat.getMainExecutor(this))
+        } catch (e: Exception) {
+            Timber.e(e, "Exception during MediaController initialization")
+        }
     }
 
     override fun onStop() {
@@ -289,4 +337,3 @@ class MainActivity : ComponentActivity() {
 
 
 }
-

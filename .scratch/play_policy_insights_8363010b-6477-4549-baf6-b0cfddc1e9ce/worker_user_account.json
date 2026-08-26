@@ -1,0 +1,28 @@
+{
+  "domain": "User Account and Identity",
+  "findings": [
+    {
+      "policy_id": "login_credentials",
+      "issue_summary": "The app implements a real authentication/login flow: Google Sign-In via AndroidX Credential Manager (GetGoogleIdOption/GoogleIdTokenCredential), email-link authentication handled through Supabase/Firebase deep links, an MFA verification route, and explicit signed-out navigation to a Login route. Because features are gated behind this authentication interface, Play Console administrative setup is required before review.",
+      "severity": "IMPORTANT",
+      "files_involved": [
+        "app/src/main/java/com/musically/studio/MainActivity.kt",
+        "app/src/main/res/values/themes.xml",
+        "app/src/main/res/values/strings.xml",
+        "app/src/main/AndroidManifest.xml"
+      ],
+      "evidence": "MainActivity.kt lines 13-18 import androidx.credentials.CredentialManager/GetCredentialRequest/GetDigitalCredentialOption; lines 32-33 import GetGoogleIdOption and GoogleIdTokenCredential (Sign in with Google). Lines 112-130 collect mainViewModel.authSideEffect and handle RequireEmailSetup and LaunchMfaVerification (navigating to Route.MfaVerification) plus LaunchVerifiedEmail. Lines 132-142 handle SignedOut and AccountDeleted side effects, with the comment 'Navigation on sign-out and deletion is handled by UserProfileScreen's onSignedOut callback which routes to Route.Login', confirming a dedicated Login destination. Lines 213-220 handle Supabase auth email links (viewModel.handleEmailLink) via ACTION_VIEW deep links. themes.xml lines 9-14 define Theme.Mave.FirebaseAuth. strings.xml lines 4-7 declare google_web_client_id and the auth deep link host https://musically-studio.firebaseapp.com/finishSignUp. AndroidManifest.xml lines 80-85 register an autoVerify VIEW intent-filter for that auth host.",
+      "recommendation": "Administrative Console Requirements: because the app implements a login flow, you MUST complete two manual setup steps in the Play Console dashboard to pass review: 1) Reviewer Demo Credentials - submit active, non-expiring test credentials so Google Play reviewers can reach the gated features behind Route.Login/MFA; 2) Account Deletion Link - submit a public-facing web link for account deletion to satisfy Google Play's data deletion policies."
+    },
+    {
+      "policy_id": "account_deletion",
+      "issue_summary": "The app handles user accounts (Google Sign-In, email-link auth, MFA). An in-app account deletion mechanism appears to exist: MainActivity observes an AccountDeleted side effect and comments reference deletion handled by UserProfileScreen. However, the deletion implementation itself (UserProfileScreen/MainViewModel/auth repository) is not included in the audited source snapshot, so it cannot be verified whether deletion purges remote backend records or merely clears local session state.",
+      "severity": "SUGGESTION",
+      "files_involved": [
+        "app/src/main/java/com/musically/studio/MainActivity.kt"
+      ],
+      "evidence": "MainActivity.kt lines 139-142: 'AuthSideEffect.AccountDeleted -> { mainViewModel.clearNavigation(); mainViewModel.navigateTo(Route.Welcome) }' proves a deletion flow emits an event into the UI layer. Lines 132-134 comment: 'Navigation on sign-out and deletion is handled by UserProfileScreen's onSignedOut callback which routes to Route.Login.' The classes implementing the deletion call (UserProfileScreen, MainViewModel, repository behind clearNavigation/handleEmailLink abstractions) are absent from the provided audit snapshot, so compliance of the actual deletion logic cannot be confirmed.",
+      "recommendation": "Informational - double-check your backend/configuration: ensure the in-app deletion entry point (under User Profile / Account Settings, reachable from Route.Login/UserProfileScreen flows) invokes the remote delete/purge API for the backend user record (e.g., Supabase auth admin delete or Firebase deleteUser) rather than only calling clearPreferences()/signOut(), and confirm any remotely cached preferences or device identifiers tied to the account are also erased. No violation is flagged here because the visible evidence indicates a deletion flow exists and its internals are hidden behind interfaces not present in the audited sources."
+    }
+  ]
+}

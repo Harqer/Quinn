@@ -86,8 +86,8 @@ try {
   console.error("[FIREBASE] Error initializing client-side Firebase Auth/Firestore:", err);
 }
 
-import { LyriaCamera } from "@/components/lyria_camera";
-import { ToastMessage } from "@/components/toast_message";
+import { LyriaCamera } from "@/src/web/components/media/lyria_camera";
+import { ToastMessage } from "@/src/web/components/core/toast_message";
 
 if (!customElements.get("toast-message")) {
   console.log("[LIFECYCLE] Defining 'toast-message' custom element manually...");

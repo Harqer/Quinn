@@ -60,6 +60,7 @@ import com.musically.studio.ui.jetcaster.ui.theme.JetcasterTheme
 import com.musically.studio.ui.jetcaster.util.ToggleFollowPodcastIconButton
 import com.musically.studio.ui.jetcaster.util.fullWidthItem
 
+
 fun LazyGridScope.podcastCategory(
     podcastCategoryFilterResult: PodcastCategoryFilterResult,
     navigateToPodcastDetails: (PodcastInfo) -> Unit,

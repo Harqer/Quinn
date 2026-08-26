@@ -70,9 +70,9 @@ abstract class AbstractMaveAppFunctionService : AppFunctionService() {
         if (contentType == "PODCAST" || contentType == "ALL") {
             val podcasts = dataConnectRepository.getPodcasts().first()
             results.addAll(
-                podcasts.filter { it.title?.contains(query, ignoreCase = true) == true }
+                podcasts.filter { it.name?.contains(query, ignoreCase = true) == true }
                     .take(5)
-                    .map { ContentItem(id = it.id, title = it.title ?: "", type = "PODCAST") }
+                    .map { ContentItem(id = it.id, title = it.name ?: "", type = "PODCAST") }
             )
         }
         if (contentType == "AUDIOBOOK" || contentType == "ALL") {
@@ -84,10 +84,10 @@ abstract class AbstractMaveAppFunctionService : AppFunctionService() {
             )
         }
         if (contentType == "EPISODE" || contentType == "ALL") {
-            val tracks = dataConnectRepository.searchTracks(query).first()
+            val tracks = dataConnectRepository.searchTracks(query)
             results.addAll(
                 tracks.take(5)
-                    .map { ContentItem(id = it.id, title = it.title ?: "", type = "EPISODE") }
+                    .map { ContentItem(id = it.id, title = it.name ?: "", type = "EPISODE") }
             )
         }
         SearchResult(results.take(5))
@@ -106,7 +106,7 @@ abstract class AbstractMaveAppFunctionService : AppFunctionService() {
         val show = podcasts.find { it.id == showId }
         if (show != null) {
             startPlaybackService("PLAY_PODCAST", showId)
-            PlaybackResult(true, "Playing podcast: ${show.title}")
+            PlaybackResult(true, "Playing podcast: ${show.name}")
         } else {
             PlaybackResult(false, "Podcast not found")
         }
@@ -123,7 +123,7 @@ abstract class AbstractMaveAppFunctionService : AppFunctionService() {
         val track = dataConnectRepository.getTrack(episodeId)
         if (track != null) {
             startPlaybackService("PLAY_EPISODE", episodeId)
-            PlaybackResult(true, "Playing episode: ${track.title}")
+            PlaybackResult(true, "Playing episode: ${track.name}")
         } else {
             PlaybackResult(false, "Episode not found")
         }
@@ -173,7 +173,7 @@ abstract class AbstractMaveAppFunctionService : AppFunctionService() {
         try {
             startService(intent)
         } catch (e: Exception) {
-            e.printStackTrace()
+            timber.log.Timber.e(e, "startPlaybackService failed")
         }
     }
 

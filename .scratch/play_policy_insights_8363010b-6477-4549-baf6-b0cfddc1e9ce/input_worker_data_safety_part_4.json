@@ -1,0 +1,104 @@
+{
+    "APP_DIR": "/home/shaolin/lyria/.scratch/policy-audit-app",
+    "APP_NAME": "Mave",
+    "GOAL_NAME": "data_safety_part_4",
+    "PACKAGE_NAME": "com.example.jetcaster.tv",
+    "REPO_ROOT": "/home/shaolin/.config/opencode/skills/play-policy-insights",
+    "TARGET_SDK": 37,
+    "TEMP_DIR": "/home/shaolin/lyria/.scratch/play_policy_insights_8363010b-6477-4549-baf6-b0cfddc1e9ce",
+    "data_sources": {
+        "APP_INTERACTIONS": {
+            "description": "Information about how a user interacts with the app. For example, the number of times they visit a page or sections they tap on.",
+            "findings": [
+                "wear/src/main/java/com/example/jetcaster/ui/components/MediaContent.kt (Pattern: onItemClick)",
+                "wear/src/main/java/com/example/jetcaster/ui/latest_episodes/LatestEpisodesScreen.kt (Pattern: onItemClick)",
+                "wear/src/main/java/com/example/jetcaster/ui/podcast/PodcastDetailsScreen.kt (Pattern: onItemClick)"
+            ]
+        },
+        "AUDIO": {
+            "description": "A user\u2019s voice such as a voicemail or a sound recording.",
+            "findings": [
+                "app/src/main/java/com/musically/studio/MainActivity.kt (Pattern: RECORD_AUDIO)"
+            ]
+        }
+    },
+    "disclosure": [
+        "app/src/main/java/com/musically/studio/MainActivity.kt (Pattern: collect)",
+        "app/src/main/java/com/musically/studio/MyApplication.kt (Pattern: Accept)",
+        "tv/src/main/java/com/example/jetcaster/tv/MaveTvApp.kt (Pattern: collect)",
+        "tv/src/main/java/com/example/jetcaster/tv/ui/component/Seekbar.kt (Pattern: collect)",
+        "tv/src/main/java/com/example/jetcaster/tv/ui/discover/DiscoverScreen.kt (Pattern: collect)",
+        "tv/src/main/java/com/example/jetcaster/tv/ui/episode/EpisodeScreen.kt (Pattern: collect)",
+        "tv/src/main/java/com/example/jetcaster/tv/ui/library/LibraryScreen.kt (Pattern: collect)",
+        "tv/src/main/java/com/example/jetcaster/tv/ui/player/PlayerScreen.kt (Pattern: collect)",
+        "tv/src/main/java/com/example/jetcaster/tv/ui/podcast/PodcastDetailsScreen.kt (Pattern: collect)",
+        "tv/src/main/java/com/example/jetcaster/tv/ui/search/SearchScreen.kt (Pattern: collect)",
+        "wear/src/main/java/com/example/jetcaster/MaveWearApp.kt (Pattern: collect)",
+        "wear/src/main/java/com/example/jetcaster/WearApp.kt (Pattern: collect)",
+        "wear/src/main/java/com/example/jetcaster/ui/episode/EpisodeScreen.kt (Pattern: AlertDialog)",
+        "wear/src/main/java/com/example/jetcaster/ui/latest_episodes/LatestEpisodesScreen.kt (Pattern: AlertDialog)",
+        "wear/src/main/java/com/example/jetcaster/ui/library/LibraryScreen.kt (Pattern: collect)",
+        "wear/src/main/java/com/example/jetcaster/ui/player/PlayerScreen.kt (Pattern: collect)",
+        "wear/src/main/java/com/example/jetcaster/ui/podcast/PodcastDetailsScreen.kt (Pattern: AlertDialog)",
+        "wear/src/main/java/com/example/jetcaster/ui/podcasts/PodcastsScreen.kt (Pattern: AlertDialog)",
+        "wear/src/main/java/com/example/jetcaster/ui/queue/QueueScreen.kt (Pattern: AlertDialog)"
+    ],
+    "foreground_service": [
+        "app/src/main/java/com/musically/studio/appfunctions/MaveAppFunctionService.kt (Pattern: startForeground)"
+    ],
+    "found_urls": [],
+    "network_transmission": {
+        "-": [
+            "app/src/main/java/com/musically/studio/MyApplication.kt (Pattern: fetch)",
+            "wear/src/main/res/values/strings.xml (Pattern: fetch)"
+        ]
+    },
+    "requested_permissions": {
+        "AUDIO": [
+            "android.permission.RECORD_AUDIO"
+        ],
+        "LOCATION": [
+            "android.permission.ACCESS_COARSE_LOCATION"
+        ],
+        "PHOTOS": [
+            "android.permission.CAMERA"
+        ],
+        "VIDEOS": [
+            "android.permission.CAMERA",
+            "android.permission.RECORD_AUDIO"
+        ],
+        "exact_alarm": [
+            "android.permission.SCHEDULE_EXACT_ALARM"
+        ],
+        "foreground_service": [
+            "android.permission.FOREGROUND_SERVICE"
+        ]
+    },
+    "semantic_files": {
+        "MUSIC": [
+            "PlayerScreen.kt",
+            "PlayerScreenViewModel.kt",
+            "ic_library_music.xml",
+            "ic_playlist_add.xml",
+            "PlayerScreen.kt",
+            "PlayerViewModel.kt",
+            "ic_playlist_add.xml",
+            "music.xml"
+        ],
+        "OTHER_AUDIO": [
+            "PodcastList.kt",
+            "PodcastCard.kt",
+            "PodcastDetailsScreen.kt",
+            "PodcastDetailsScreenViewModel.kt",
+            "PodcastDetailsScreen.kt",
+            "PodcastDetailsViewModel.kt",
+            "PodcastsScreen.kt",
+            "PodcastsViewModel.kt",
+            "WearPreviewPodcasts.kt",
+            "podcast.xml"
+        ],
+        "VIDEOS": [
+            "ic_video_library.xml"
+        ]
+    }
+}

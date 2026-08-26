@@ -23,14 +23,15 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.musically.studio.ui.MainViewModel
 import com.musically.studio.ui.*
-import com.musically.studio.ui.components.atoms.MaveButton
-import com.musically.studio.ui.theme.MaveStyles
+import com.musically.studio.ui.components.core.MaveButton
 import androidx.compose.foundation.style.styleable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import com.musically.studio.ui.components.core.MaveLogo
+
 
 @Composable
 fun WelcomeScreen(
@@ -75,7 +76,7 @@ fun WelcomeScreen(
         )
     }
 
-    Scaffold(containerColor = com.musically.studio.ui.theme.MaveBackground) { paddingValues ->
+    Scaffold(containerColor = androidx.compose.material3.MaterialTheme.colorScheme.background) { paddingValues ->
         Box(modifier = Modifier.fillMaxSize()) {
 
         Box(
@@ -83,7 +84,7 @@ fun WelcomeScreen(
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        colors = listOf(Color.Transparent, com.musically.studio.ui.theme.MaveBackground, com.musically.studio.ui.theme.MaveBackground),
+                        colors = listOf(Color.Transparent, androidx.compose.material3.MaterialTheme.colorScheme.background, androidx.compose.material3.MaterialTheme.colorScheme.background),
                         startY = 300f
                     )
                 )
@@ -96,7 +97,7 @@ fun WelcomeScreen(
             verticalArrangement = Arrangement.Bottom,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            com.musically.studio.ui.components.atoms.MaveLogo(size = 220)
+            com.musically.studio.ui.components.core.MaveLogo(size = 220)
             Spacer(modifier = Modifier.height(24.dp))
             Text(
                 text = "Millions of Songs.\nOrchestrated by Mave.",
@@ -124,7 +125,7 @@ fun WelcomeScreen(
                 text = "Sign In or Sign Up",
                 onClick = { viewModel.navigateTo(com.musically.studio.ui.navigation.Route.SignIn) },
                 modifier = Modifier.fillMaxWidth(),
-                style = MaveStyles.primaryButton,
+                
                 enabled = hasAcceptedPrivacyPolicy
             )
         }

@@ -1,0 +1,6237 @@
+type AiPreset implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  id: UUID!
+  name: String!
+  promptFragment: String!
+  imageUrl: String
+  isActive: Boolean!
+}
+
+type AiPresetConnection {
+  edges: [AiPresetEdge!]!
+  pageInfo: PageInfo!
+}
+
+type AiPresetDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [AiPreset!]!
+}
+
+type AiPresetEdge {
+  cursor: String!
+  node: AiPreset!
+}
+
+input AiPresetFilter {
+  id: UUIDFilter
+  name: StringFilter
+  promptFragment: StringFilter
+  imageUrl: StringFilter
+  isActive: BooleanFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [AiPresetFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [AiPresetFilter!]
+
+  """Negates a filter"""
+  not: AiPresetFilter
+}
+
+input AiPresetInsertInput {
+  id: UUID
+  name: String
+  promptFragment: String
+  imageUrl: String
+  isActive: Boolean
+}
+
+type AiPresetInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [AiPreset!]!
+}
+
+input AiPresetOrderBy {
+  id: OrderByDirection
+  name: OrderByDirection
+  promptFragment: OrderByDirection
+  imageUrl: OrderByDirection
+  isActive: OrderByDirection
+}
+
+input AiPresetUpdateInput {
+  id: UUID
+  name: String
+  promptFragment: String
+  imageUrl: String
+  isActive: Boolean
+}
+
+type AiPresetUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [AiPreset!]!
+}
+
+type Album implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  id: UUID!
+  title: String!
+  primaryArtistId: UUID!
+  releaseDate: Date
+  label: String
+  coverUrl: String
+  primaryArtist: Artist
+  trackCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: TrackFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [TrackOrderBy!]
+  ): TrackConnection
+}
+
+type AlbumConnection {
+  edges: [AlbumEdge!]!
+  pageInfo: PageInfo!
+}
+
+type AlbumDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Album!]!
+}
+
+type AlbumEdge {
+  cursor: String!
+  node: Album!
+}
+
+input AlbumFilter {
+  id: UUIDFilter
+  title: StringFilter
+  primaryArtistId: UUIDFilter
+  releaseDate: DateFilter
+  label: StringFilter
+  coverUrl: StringFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [AlbumFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [AlbumFilter!]
+
+  """Negates a filter"""
+  not: AlbumFilter
+}
+
+input AlbumInsertInput {
+  id: UUID
+  title: String
+  primaryArtistId: UUID
+  releaseDate: Date
+  label: String
+  coverUrl: String
+}
+
+type AlbumInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Album!]!
+}
+
+input AlbumOrderBy {
+  id: OrderByDirection
+  title: OrderByDirection
+  primaryArtistId: OrderByDirection
+  releaseDate: OrderByDirection
+  label: OrderByDirection
+  coverUrl: OrderByDirection
+}
+
+input AlbumUpdateInput {
+  id: UUID
+  title: String
+  primaryArtistId: UUID
+  releaseDate: Date
+  label: String
+  coverUrl: String
+}
+
+type AlbumUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Album!]!
+}
+
+type Artist implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  id: UUID!
+  name: String!
+  bio: String
+  monthlyListeners: Int
+  imageUrl: String
+  albumCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: AlbumFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [AlbumOrderBy!]
+  ): AlbumConnection
+  trackArtistCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: TrackArtistFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [TrackArtistOrderBy!]
+  ): TrackArtistConnection
+}
+
+type ArtistConnection {
+  edges: [ArtistEdge!]!
+  pageInfo: PageInfo!
+}
+
+type ArtistDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Artist!]!
+}
+
+type ArtistEdge {
+  cursor: String!
+  node: Artist!
+}
+
+input ArtistFilter {
+  id: UUIDFilter
+  name: StringFilter
+  bio: StringFilter
+  monthlyListeners: IntFilter
+  imageUrl: StringFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [ArtistFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [ArtistFilter!]
+
+  """Negates a filter"""
+  not: ArtistFilter
+}
+
+input ArtistInsertInput {
+  id: UUID
+  name: String
+  bio: String
+  monthlyListeners: Int
+  imageUrl: String
+}
+
+type ArtistInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Artist!]!
+}
+
+input ArtistOrderBy {
+  id: OrderByDirection
+  name: OrderByDirection
+  bio: OrderByDirection
+  monthlyListeners: OrderByDirection
+  imageUrl: OrderByDirection
+}
+
+input ArtistUpdateInput {
+  id: UUID
+  name: String
+  bio: String
+  monthlyListeners: Int
+  imageUrl: String
+}
+
+type ArtistUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Artist!]!
+}
+
+type Audiobook implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  id: UUID!
+  title: String!
+  authorId: UUID!
+  narrator: String
+  isbn: String
+  coverUrl: String
+  totalDurationMs: Int
+  storyContext: String
+  author: Author
+  chapterCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: ChapterFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [ChapterOrderBy!]
+  ): ChapterConnection
+}
+
+type AudiobookConnection {
+  edges: [AudiobookEdge!]!
+  pageInfo: PageInfo!
+}
+
+type AudiobookDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Audiobook!]!
+}
+
+type AudiobookEdge {
+  cursor: String!
+  node: Audiobook!
+}
+
+input AudiobookFilter {
+  id: UUIDFilter
+  title: StringFilter
+  authorId: UUIDFilter
+  narrator: StringFilter
+  isbn: StringFilter
+  coverUrl: StringFilter
+  totalDurationMs: IntFilter
+  storyContext: StringFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [AudiobookFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [AudiobookFilter!]
+
+  """Negates a filter"""
+  not: AudiobookFilter
+}
+
+input AudiobookInsertInput {
+  id: UUID
+  title: String
+  authorId: UUID
+  narrator: String
+  isbn: String
+  coverUrl: String
+  totalDurationMs: Int
+  storyContext: String
+}
+
+type AudiobookInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Audiobook!]!
+}
+
+input AudiobookOrderBy {
+  id: OrderByDirection
+  title: OrderByDirection
+  authorId: OrderByDirection
+  narrator: OrderByDirection
+  isbn: OrderByDirection
+  coverUrl: OrderByDirection
+  totalDurationMs: OrderByDirection
+  storyContext: OrderByDirection
+}
+
+input AudiobookUpdateInput {
+  id: UUID
+  title: String
+  authorId: UUID
+  narrator: String
+  isbn: String
+  coverUrl: String
+  totalDurationMs: Int
+  storyContext: String
+}
+
+type AudiobookUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Audiobook!]!
+}
+
+type AuthIdentity implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  provider: String!
+  providerSubject: String!
+  userId: UUID!
+  createdAt: Datetime!
+  user: User
+}
+
+type AuthIdentityConnection {
+  edges: [AuthIdentityEdge!]!
+  pageInfo: PageInfo!
+}
+
+type AuthIdentityDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [AuthIdentity!]!
+}
+
+type AuthIdentityEdge {
+  cursor: String!
+  node: AuthIdentity!
+}
+
+input AuthIdentityFilter {
+  provider: StringFilter
+  providerSubject: StringFilter
+  userId: UUIDFilter
+  createdAt: DatetimeFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [AuthIdentityFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [AuthIdentityFilter!]
+
+  """Negates a filter"""
+  not: AuthIdentityFilter
+}
+
+input AuthIdentityInsertInput {
+  provider: String
+  providerSubject: String
+  userId: UUID
+  createdAt: Datetime
+}
+
+type AuthIdentityInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [AuthIdentity!]!
+}
+
+input AuthIdentityOrderBy {
+  provider: OrderByDirection
+  providerSubject: OrderByDirection
+  userId: OrderByDirection
+  createdAt: OrderByDirection
+}
+
+input AuthIdentityUpdateInput {
+  provider: String
+  providerSubject: String
+  userId: UUID
+  createdAt: Datetime
+}
+
+type AuthIdentityUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [AuthIdentity!]!
+}
+
+type Author implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  id: UUID!
+  name: String!
+  bio: String
+  audiobookCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: AudiobookFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [AudiobookOrderBy!]
+  ): AudiobookConnection
+}
+
+type AuthorConnection {
+  edges: [AuthorEdge!]!
+  pageInfo: PageInfo!
+}
+
+type AuthorDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Author!]!
+}
+
+type AuthorEdge {
+  cursor: String!
+  node: Author!
+}
+
+input AuthorFilter {
+  id: UUIDFilter
+  name: StringFilter
+  bio: StringFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [AuthorFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [AuthorFilter!]
+
+  """Negates a filter"""
+  not: AuthorFilter
+}
+
+input AuthorInsertInput {
+  id: UUID
+  name: String
+  bio: String
+}
+
+type AuthorInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Author!]!
+}
+
+input AuthorOrderBy {
+  id: OrderByDirection
+  name: OrderByDirection
+  bio: OrderByDirection
+}
+
+input AuthorUpdateInput {
+  id: UUID
+  name: String
+  bio: String
+}
+
+type AuthorUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Author!]!
+}
+
+"""A high precision floating point value represented as a string"""
+scalar BigFloat
+
+"""
+Boolean expression comparing fields on type "BigFloat"
+"""
+input BigFloatFilter {
+  eq: BigFloat
+  gt: BigFloat
+  gte: BigFloat
+  in: [BigFloat!]
+  is: FilterIs
+  lt: BigFloat
+  lte: BigFloat
+  neq: BigFloat
+}
+
+"""
+Boolean expression comparing fields on type "BigFloatList"
+"""
+input BigFloatListFilter {
+  containedBy: [BigFloat!]
+  contains: [BigFloat!]
+  eq: [BigFloat!]
+  is: FilterIs
+  overlaps: [BigFloat!]
+}
+
+"""An arbitrary size integer represented as a string"""
+scalar BigInt
+
+"""
+Boolean expression comparing fields on type "BigInt"
+"""
+input BigIntFilter {
+  eq: BigInt
+  gt: BigInt
+  gte: BigInt
+  in: [BigInt!]
+  is: FilterIs
+  lt: BigInt
+  lte: BigInt
+  neq: BigInt
+}
+
+"""
+Boolean expression comparing fields on type "BigIntList"
+"""
+input BigIntListFilter {
+  containedBy: [BigInt!]
+  contains: [BigInt!]
+  eq: [BigInt!]
+  is: FilterIs
+  overlaps: [BigInt!]
+}
+
+type BookmarkedTrack implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  userId: UUID!
+  trackId: UUID!
+  addedAt: Datetime!
+  user: User
+  track: Track
+}
+
+type BookmarkedTrackConnection {
+  edges: [BookmarkedTrackEdge!]!
+  pageInfo: PageInfo!
+}
+
+type BookmarkedTrackDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [BookmarkedTrack!]!
+}
+
+type BookmarkedTrackEdge {
+  cursor: String!
+  node: BookmarkedTrack!
+}
+
+input BookmarkedTrackFilter {
+  userId: UUIDFilter
+  trackId: UUIDFilter
+  addedAt: DatetimeFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [BookmarkedTrackFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [BookmarkedTrackFilter!]
+
+  """Negates a filter"""
+  not: BookmarkedTrackFilter
+}
+
+input BookmarkedTrackInsertInput {
+  userId: UUID
+  trackId: UUID
+  addedAt: Datetime
+}
+
+type BookmarkedTrackInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [BookmarkedTrack!]!
+}
+
+input BookmarkedTrackOrderBy {
+  userId: OrderByDirection
+  trackId: OrderByDirection
+  addedAt: OrderByDirection
+}
+
+input BookmarkedTrackUpdateInput {
+  userId: UUID
+  trackId: UUID
+  addedAt: Datetime
+}
+
+type BookmarkedTrackUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [BookmarkedTrack!]!
+}
+
+"""
+Boolean expression comparing fields on type "Boolean"
+"""
+input BooleanFilter {
+  eq: Boolean
+  is: FilterIs
+}
+
+"""
+Boolean expression comparing fields on type "BooleanList"
+"""
+input BooleanListFilter {
+  containedBy: [Boolean!]
+  contains: [Boolean!]
+  eq: [Boolean!]
+  is: FilterIs
+  overlaps: [Boolean!]
+}
+
+type Category implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  id: UUID!
+  name: String!
+  type: category_type!
+  colorHex: String
+  imageUrl: String
+  musicCategoryCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: MusicCategoryFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [MusicCategoryOrderBy!]
+  ): MusicCategoryConnection
+  podcastCategoryCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: PodcastCategoryFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [PodcastCategoryOrderBy!]
+  ): PodcastCategoryConnection
+}
+
+enum category_type {
+  GENRE
+  MOOD
+  ACTIVITY
+}
+
+"""
+Boolean expression comparing fields on type "category_type"
+"""
+input category_typeFilter {
+  eq: category_type
+  in: [category_type!]
+  is: FilterIs
+  neq: category_type
+}
+
+type CategoryConnection {
+  edges: [CategoryEdge!]!
+  pageInfo: PageInfo!
+}
+
+type CategoryDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Category!]!
+}
+
+type CategoryEdge {
+  cursor: String!
+  node: Category!
+}
+
+input CategoryFilter {
+  id: UUIDFilter
+  name: StringFilter
+  type: category_typeFilter
+  colorHex: StringFilter
+  imageUrl: StringFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [CategoryFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [CategoryFilter!]
+
+  """Negates a filter"""
+  not: CategoryFilter
+}
+
+input CategoryInsertInput {
+  id: UUID
+  name: String
+  type: category_type
+  colorHex: String
+  imageUrl: String
+}
+
+type CategoryInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Category!]!
+}
+
+input CategoryOrderBy {
+  id: OrderByDirection
+  name: OrderByDirection
+  type: OrderByDirection
+  colorHex: OrderByDirection
+  imageUrl: OrderByDirection
+}
+
+input CategoryUpdateInput {
+  id: UUID
+  name: String
+  type: category_type
+  colorHex: String
+  imageUrl: String
+}
+
+type CategoryUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Category!]!
+}
+
+type Chapter implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  id: UUID!
+  audiobookId: UUID!
+  title: String!
+  chapterNumber: Int!
+  durationMs: Int!
+  audioUrl: String!
+  audiobook: Audiobook
+}
+
+type ChapterConnection {
+  edges: [ChapterEdge!]!
+  pageInfo: PageInfo!
+}
+
+type ChapterDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Chapter!]!
+}
+
+type ChapterEdge {
+  cursor: String!
+  node: Chapter!
+}
+
+input ChapterFilter {
+  id: UUIDFilter
+  audiobookId: UUIDFilter
+  title: StringFilter
+  chapterNumber: IntFilter
+  durationMs: IntFilter
+  audioUrl: StringFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [ChapterFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [ChapterFilter!]
+
+  """Negates a filter"""
+  not: ChapterFilter
+}
+
+input ChapterInsertInput {
+  id: UUID
+  audiobookId: UUID
+  title: String
+  chapterNumber: Int
+  durationMs: Int
+  audioUrl: String
+}
+
+type ChapterInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Chapter!]!
+}
+
+input ChapterOrderBy {
+  id: OrderByDirection
+  audiobookId: OrderByDirection
+  title: OrderByDirection
+  chapterNumber: OrderByDirection
+  durationMs: OrderByDirection
+  audioUrl: OrderByDirection
+}
+
+input ChapterUpdateInput {
+  id: UUID
+  audiobookId: UUID
+  title: String
+  chapterNumber: Int
+  durationMs: Int
+  audioUrl: String
+}
+
+type ChapterUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Chapter!]!
+}
+
+type ChatMessage implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  id: UUID!
+  userId: UUID!
+  sender: String!
+  text: String!
+  createdAt: Datetime!
+  user: User
+}
+
+type ChatMessageConnection {
+  edges: [ChatMessageEdge!]!
+  pageInfo: PageInfo!
+}
+
+type ChatMessageDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [ChatMessage!]!
+}
+
+type ChatMessageEdge {
+  cursor: String!
+  node: ChatMessage!
+}
+
+input ChatMessageFilter {
+  id: UUIDFilter
+  userId: UUIDFilter
+  sender: StringFilter
+  text: StringFilter
+  createdAt: DatetimeFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [ChatMessageFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [ChatMessageFilter!]
+
+  """Negates a filter"""
+  not: ChatMessageFilter
+}
+
+input ChatMessageInsertInput {
+  id: UUID
+  userId: UUID
+  sender: String
+  text: String
+  createdAt: Datetime
+}
+
+type ChatMessageInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [ChatMessage!]!
+}
+
+input ChatMessageOrderBy {
+  id: OrderByDirection
+  userId: OrderByDirection
+  sender: OrderByDirection
+  text: OrderByDirection
+  createdAt: OrderByDirection
+}
+
+input ChatMessageUpdateInput {
+  id: UUID
+  userId: UUID
+  sender: String
+  text: String
+  createdAt: Datetime
+}
+
+type ChatMessageUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [ChatMessage!]!
+}
+
+type CoverArt implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  id: UUID!
+  trackId: UUID!
+  imageUrl: String!
+  promptUsed: String
+  stylePreset: String
+  createdAt: Datetime!
+  track: Track
+}
+
+type CoverArtConnection {
+  edges: [CoverArtEdge!]!
+  pageInfo: PageInfo!
+}
+
+type CoverArtDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [CoverArt!]!
+}
+
+type CoverArtEdge {
+  cursor: String!
+  node: CoverArt!
+}
+
+input CoverArtFilter {
+  id: UUIDFilter
+  trackId: UUIDFilter
+  imageUrl: StringFilter
+  promptUsed: StringFilter
+  stylePreset: StringFilter
+  createdAt: DatetimeFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [CoverArtFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [CoverArtFilter!]
+
+  """Negates a filter"""
+  not: CoverArtFilter
+}
+
+input CoverArtInsertInput {
+  id: UUID
+  trackId: UUID
+  imageUrl: String
+  promptUsed: String
+  stylePreset: String
+  createdAt: Datetime
+}
+
+type CoverArtInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [CoverArt!]!
+}
+
+input CoverArtOrderBy {
+  id: OrderByDirection
+  trackId: OrderByDirection
+  imageUrl: OrderByDirection
+  promptUsed: OrderByDirection
+  stylePreset: OrderByDirection
+  createdAt: OrderByDirection
+}
+
+input CoverArtUpdateInput {
+  id: UUID
+  trackId: UUID
+  imageUrl: String
+  promptUsed: String
+  stylePreset: String
+  createdAt: Datetime
+}
+
+type CoverArtUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [CoverArt!]!
+}
+
+"""
+An opaque string using for tracking a position in results during pagination
+"""
+scalar Cursor
+
+"""A date without time information"""
+scalar Date
+
+"""
+Boolean expression comparing fields on type "Date"
+"""
+input DateFilter {
+  eq: Date
+  gt: Date
+  gte: Date
+  in: [Date!]
+  is: FilterIs
+  lt: Date
+  lte: Date
+  neq: Date
+}
+
+"""
+Boolean expression comparing fields on type "DateList"
+"""
+input DateListFilter {
+  containedBy: [Date!]
+  contains: [Date!]
+  eq: [Date!]
+  is: FilterIs
+  overlaps: [Date!]
+}
+
+"""A date and time"""
+scalar Datetime
+
+"""
+Boolean expression comparing fields on type "Datetime"
+"""
+input DatetimeFilter {
+  eq: Datetime
+  gt: Datetime
+  gte: Datetime
+  in: [Datetime!]
+  is: FilterIs
+  lt: Datetime
+  lte: Datetime
+  neq: Datetime
+}
+
+"""
+Boolean expression comparing fields on type "DatetimeList"
+"""
+input DatetimeListFilter {
+  containedBy: [Datetime!]
+  contains: [Datetime!]
+  eq: [Datetime!]
+  is: FilterIs
+  overlaps: [Datetime!]
+}
+
+type Episode implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  id: UUID!
+  showId: UUID!
+  title: String!
+  description: String
+  publishDate: Datetime
+  durationMs: Int!
+  audioUrl: String!
+  coverUrl: String
+  show: Show
+  userEpisodeProgressCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: UserEpisodeProgressFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [UserEpisodeProgressOrderBy!]
+  ): UserEpisodeProgressConnection
+}
+
+type EpisodeConnection {
+  edges: [EpisodeEdge!]!
+  pageInfo: PageInfo!
+}
+
+type EpisodeDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Episode!]!
+}
+
+type EpisodeEdge {
+  cursor: String!
+  node: Episode!
+}
+
+input EpisodeFilter {
+  id: UUIDFilter
+  showId: UUIDFilter
+  title: StringFilter
+  description: StringFilter
+  publishDate: DatetimeFilter
+  durationMs: IntFilter
+  audioUrl: StringFilter
+  coverUrl: StringFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [EpisodeFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [EpisodeFilter!]
+
+  """Negates a filter"""
+  not: EpisodeFilter
+}
+
+input EpisodeInsertInput {
+  id: UUID
+  showId: UUID
+  title: String
+  description: String
+  publishDate: Datetime
+  durationMs: Int
+  audioUrl: String
+  coverUrl: String
+}
+
+type EpisodeInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Episode!]!
+}
+
+input EpisodeOrderBy {
+  id: OrderByDirection
+  showId: OrderByDirection
+  title: OrderByDirection
+  description: OrderByDirection
+  publishDate: OrderByDirection
+  durationMs: OrderByDirection
+  audioUrl: OrderByDirection
+  coverUrl: OrderByDirection
+}
+
+input EpisodeUpdateInput {
+  id: UUID
+  showId: UUID
+  title: String
+  description: String
+  publishDate: Datetime
+  durationMs: Int
+  audioUrl: String
+  coverUrl: String
+}
+
+type EpisodeUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Episode!]!
+}
+
+type FaqItem implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  id: UUID!
+  question: String!
+  answer: String!
+  orderIndex: Int!
+}
+
+type FaqItemConnection {
+  edges: [FaqItemEdge!]!
+  pageInfo: PageInfo!
+}
+
+type FaqItemDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [FaqItem!]!
+}
+
+type FaqItemEdge {
+  cursor: String!
+  node: FaqItem!
+}
+
+input FaqItemFilter {
+  id: UUIDFilter
+  question: StringFilter
+  answer: StringFilter
+  orderIndex: IntFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [FaqItemFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [FaqItemFilter!]
+
+  """Negates a filter"""
+  not: FaqItemFilter
+}
+
+input FaqItemInsertInput {
+  id: UUID
+  question: String
+  answer: String
+  orderIndex: Int
+}
+
+type FaqItemInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [FaqItem!]!
+}
+
+input FaqItemOrderBy {
+  id: OrderByDirection
+  question: OrderByDirection
+  answer: OrderByDirection
+  orderIndex: OrderByDirection
+}
+
+input FaqItemUpdateInput {
+  id: UUID
+  question: String
+  answer: String
+  orderIndex: Int
+}
+
+type FaqItemUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [FaqItem!]!
+}
+
+type FeatureHighlight implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  id: UUID!
+  iconName: String!
+  title: String!
+  description: String!
+}
+
+type FeatureHighlightConnection {
+  edges: [FeatureHighlightEdge!]!
+  pageInfo: PageInfo!
+}
+
+type FeatureHighlightDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [FeatureHighlight!]!
+}
+
+type FeatureHighlightEdge {
+  cursor: String!
+  node: FeatureHighlight!
+}
+
+input FeatureHighlightFilter {
+  id: UUIDFilter
+  iconName: StringFilter
+  title: StringFilter
+  description: StringFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [FeatureHighlightFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [FeatureHighlightFilter!]
+
+  """Negates a filter"""
+  not: FeatureHighlightFilter
+}
+
+input FeatureHighlightInsertInput {
+  id: UUID
+  iconName: String
+  title: String
+  description: String
+}
+
+type FeatureHighlightInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [FeatureHighlight!]!
+}
+
+input FeatureHighlightOrderBy {
+  id: OrderByDirection
+  iconName: OrderByDirection
+  title: OrderByDirection
+  description: OrderByDirection
+}
+
+input FeatureHighlightUpdateInput {
+  id: UUID
+  iconName: String
+  title: String
+  description: String
+}
+
+type FeatureHighlightUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [FeatureHighlight!]!
+}
+
+enum FilterIs {
+  NULL
+  NOT_NULL
+}
+
+"""
+Boolean expression comparing fields on type "Float"
+"""
+input FloatFilter {
+  eq: Float
+  gt: Float
+  gte: Float
+  in: [Float!]
+  is: FilterIs
+  lt: Float
+  lte: Float
+  neq: Float
+}
+
+"""
+Boolean expression comparing fields on type "FloatList"
+"""
+input FloatListFilter {
+  containedBy: [Float!]
+  contains: [Float!]
+  eq: [Float!]
+  is: FilterIs
+  overlaps: [Float!]
+}
+
+type HomeSection implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  id: UUID!
+  title: String!
+  orderIndex: Int!
+  route: String!
+}
+
+type HomeSectionConnection {
+  edges: [HomeSectionEdge!]!
+  pageInfo: PageInfo!
+}
+
+type HomeSectionDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [HomeSection!]!
+}
+
+type HomeSectionEdge {
+  cursor: String!
+  node: HomeSection!
+}
+
+input HomeSectionFilter {
+  id: UUIDFilter
+  title: StringFilter
+  orderIndex: IntFilter
+  route: StringFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [HomeSectionFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [HomeSectionFilter!]
+
+  """Negates a filter"""
+  not: HomeSectionFilter
+}
+
+input HomeSectionInsertInput {
+  id: UUID
+  title: String
+  orderIndex: Int
+  route: String
+}
+
+type HomeSectionInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [HomeSection!]!
+}
+
+input HomeSectionOrderBy {
+  id: OrderByDirection
+  title: OrderByDirection
+  orderIndex: OrderByDirection
+  route: OrderByDirection
+}
+
+input HomeSectionUpdateInput {
+  id: UUID
+  title: String
+  orderIndex: Int
+  route: String
+}
+
+type HomeSectionUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [HomeSection!]!
+}
+
+"""
+Boolean expression comparing fields on type "ID"
+"""
+input IDFilter {
+  eq: ID
+}
+
+type Instrument implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  name: String!
+  iconUrl: String
+}
+
+type InstrumentConnection {
+  edges: [InstrumentEdge!]!
+  pageInfo: PageInfo!
+}
+
+type InstrumentDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Instrument!]!
+}
+
+type InstrumentEdge {
+  cursor: String!
+  node: Instrument!
+}
+
+input InstrumentFilter {
+  name: StringFilter
+  iconUrl: StringFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [InstrumentFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [InstrumentFilter!]
+
+  """Negates a filter"""
+  not: InstrumentFilter
+}
+
+input InstrumentInsertInput {
+  name: String
+  iconUrl: String
+}
+
+type InstrumentInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Instrument!]!
+}
+
+input InstrumentOrderBy {
+  name: OrderByDirection
+  iconUrl: OrderByDirection
+}
+
+input InstrumentUpdateInput {
+  name: String
+  iconUrl: String
+}
+
+type InstrumentUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Instrument!]!
+}
+
+"""
+Boolean expression comparing fields on type "Int"
+"""
+input IntFilter {
+  eq: Int
+  gt: Int
+  gte: Int
+  in: [Int!]
+  is: FilterIs
+  lt: Int
+  lte: Int
+  neq: Int
+}
+
+"""
+Boolean expression comparing fields on type "IntList"
+"""
+input IntListFilter {
+  containedBy: [Int!]
+  contains: [Int!]
+  eq: [Int!]
+  is: FilterIs
+  overlaps: [Int!]
+}
+
+type JamSessionHistory implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  id: UUID!
+  roomId: String!
+  gameMode: String!
+  hostId: UUID!
+  participantCount: Int!
+  endedAt: Datetime!
+  host: User
+}
+
+type JamSessionHistoryConnection {
+  edges: [JamSessionHistoryEdge!]!
+  pageInfo: PageInfo!
+}
+
+type JamSessionHistoryDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [JamSessionHistory!]!
+}
+
+type JamSessionHistoryEdge {
+  cursor: String!
+  node: JamSessionHistory!
+}
+
+input JamSessionHistoryFilter {
+  id: UUIDFilter
+  roomId: StringFilter
+  gameMode: StringFilter
+  hostId: UUIDFilter
+  participantCount: IntFilter
+  endedAt: DatetimeFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [JamSessionHistoryFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [JamSessionHistoryFilter!]
+
+  """Negates a filter"""
+  not: JamSessionHistoryFilter
+}
+
+input JamSessionHistoryInsertInput {
+  id: UUID
+  roomId: String
+  gameMode: String
+  hostId: UUID
+  participantCount: Int
+  endedAt: Datetime
+}
+
+type JamSessionHistoryInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [JamSessionHistory!]!
+}
+
+input JamSessionHistoryOrderBy {
+  id: OrderByDirection
+  roomId: OrderByDirection
+  gameMode: OrderByDirection
+  hostId: OrderByDirection
+  participantCount: OrderByDirection
+  endedAt: OrderByDirection
+}
+
+input JamSessionHistoryUpdateInput {
+  id: UUID
+  roomId: String
+  gameMode: String
+  hostId: UUID
+  participantCount: Int
+  endedAt: Datetime
+}
+
+type JamSessionHistoryUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [JamSessionHistory!]!
+}
+
+"""A Javascript Object Notation value serialized as a string"""
+scalar JSON
+
+type LikedTrack implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  userId: UUID!
+  trackId: UUID!
+  addedAt: Datetime!
+  user: User
+  track: Track
+}
+
+type LikedTrackConnection {
+  edges: [LikedTrackEdge!]!
+  pageInfo: PageInfo!
+}
+
+type LikedTrackDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [LikedTrack!]!
+}
+
+type LikedTrackEdge {
+  cursor: String!
+  node: LikedTrack!
+}
+
+input LikedTrackFilter {
+  userId: UUIDFilter
+  trackId: UUIDFilter
+  addedAt: DatetimeFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [LikedTrackFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [LikedTrackFilter!]
+
+  """Negates a filter"""
+  not: LikedTrackFilter
+}
+
+input LikedTrackInsertInput {
+  userId: UUID
+  trackId: UUID
+  addedAt: Datetime
+}
+
+type LikedTrackInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [LikedTrack!]!
+}
+
+input LikedTrackOrderBy {
+  userId: OrderByDirection
+  trackId: OrderByDirection
+  addedAt: OrderByDirection
+}
+
+input LikedTrackUpdateInput {
+  userId: UUID
+  trackId: UUID
+  addedAt: Datetime
+}
+
+type LikedTrackUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [LikedTrack!]!
+}
+
+type MusicCategory implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  trackId: UUID!
+  categoryId: UUID!
+  track: Track
+  category: Category
+}
+
+type MusicCategoryConnection {
+  edges: [MusicCategoryEdge!]!
+  pageInfo: PageInfo!
+}
+
+type MusicCategoryDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [MusicCategory!]!
+}
+
+type MusicCategoryEdge {
+  cursor: String!
+  node: MusicCategory!
+}
+
+input MusicCategoryFilter {
+  trackId: UUIDFilter
+  categoryId: UUIDFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [MusicCategoryFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [MusicCategoryFilter!]
+
+  """Negates a filter"""
+  not: MusicCategoryFilter
+}
+
+input MusicCategoryInsertInput {
+  trackId: UUID
+  categoryId: UUID
+}
+
+type MusicCategoryInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [MusicCategory!]!
+}
+
+input MusicCategoryOrderBy {
+  trackId: OrderByDirection
+  categoryId: OrderByDirection
+}
+
+input MusicCategoryUpdateInput {
+  trackId: UUID
+  categoryId: UUID
+}
+
+type MusicCategoryUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [MusicCategory!]!
+}
+
+type MusicVideo implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  id: UUID!
+  trackId: UUID!
+  videoUrl: String!
+  promptUsed: String
+  motionPreset: String
+  createdAt: Datetime!
+  track: Track
+}
+
+type MusicVideoConnection {
+  edges: [MusicVideoEdge!]!
+  pageInfo: PageInfo!
+}
+
+type MusicVideoDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [MusicVideo!]!
+}
+
+type MusicVideoEdge {
+  cursor: String!
+  node: MusicVideo!
+}
+
+input MusicVideoFilter {
+  id: UUIDFilter
+  trackId: UUIDFilter
+  videoUrl: StringFilter
+  promptUsed: StringFilter
+  motionPreset: StringFilter
+  createdAt: DatetimeFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [MusicVideoFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [MusicVideoFilter!]
+
+  """Negates a filter"""
+  not: MusicVideoFilter
+}
+
+input MusicVideoInsertInput {
+  id: UUID
+  trackId: UUID
+  videoUrl: String
+  promptUsed: String
+  motionPreset: String
+  createdAt: Datetime
+}
+
+type MusicVideoInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [MusicVideo!]!
+}
+
+input MusicVideoOrderBy {
+  id: OrderByDirection
+  trackId: OrderByDirection
+  videoUrl: OrderByDirection
+  promptUsed: OrderByDirection
+  motionPreset: OrderByDirection
+  createdAt: OrderByDirection
+}
+
+input MusicVideoUpdateInput {
+  id: UUID
+  trackId: UUID
+  videoUrl: String
+  promptUsed: String
+  motionPreset: String
+  createdAt: Datetime
+}
+
+type MusicVideoUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [MusicVideo!]!
+}
+
+"""The root type for creating and mutating data"""
+type Mutation {
+  """Deletes zero or more records from the `AiPreset` collection"""
+  deleteFromAiPresetCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: AiPresetFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): AiPresetDeleteResponse!
+
+  """Deletes zero or more records from the `Album` collection"""
+  deleteFromAlbumCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: AlbumFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): AlbumDeleteResponse!
+
+  """Deletes zero or more records from the `Artist` collection"""
+  deleteFromArtistCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: ArtistFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): ArtistDeleteResponse!
+
+  """Deletes zero or more records from the `Audiobook` collection"""
+  deleteFromAudiobookCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: AudiobookFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): AudiobookDeleteResponse!
+
+  """Deletes zero or more records from the `AuthIdentity` collection"""
+  deleteFromAuthIdentityCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: AuthIdentityFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): AuthIdentityDeleteResponse!
+
+  """Deletes zero or more records from the `Author` collection"""
+  deleteFromAuthorCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: AuthorFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): AuthorDeleteResponse!
+
+  """Deletes zero or more records from the `BookmarkedTrack` collection"""
+  deleteFromBookmarkedTrackCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: BookmarkedTrackFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): BookmarkedTrackDeleteResponse!
+
+  """Deletes zero or more records from the `Category` collection"""
+  deleteFromCategoryCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: CategoryFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): CategoryDeleteResponse!
+
+  """Deletes zero or more records from the `Chapter` collection"""
+  deleteFromChapterCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: ChapterFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): ChapterDeleteResponse!
+
+  """Deletes zero or more records from the `ChatMessage` collection"""
+  deleteFromChatMessageCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: ChatMessageFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): ChatMessageDeleteResponse!
+
+  """Deletes zero or more records from the `CoverArt` collection"""
+  deleteFromCoverArtCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: CoverArtFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): CoverArtDeleteResponse!
+
+  """Deletes zero or more records from the `Episode` collection"""
+  deleteFromEpisodeCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: EpisodeFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): EpisodeDeleteResponse!
+
+  """Deletes zero or more records from the `FaqItem` collection"""
+  deleteFromFaqItemCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: FaqItemFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): FaqItemDeleteResponse!
+
+  """Deletes zero or more records from the `FeatureHighlight` collection"""
+  deleteFromFeatureHighlightCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: FeatureHighlightFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): FeatureHighlightDeleteResponse!
+
+  """Deletes zero or more records from the `HomeSection` collection"""
+  deleteFromHomeSectionCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: HomeSectionFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): HomeSectionDeleteResponse!
+
+  """Deletes zero or more records from the `Instrument` collection"""
+  deleteFromInstrumentCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: InstrumentFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): InstrumentDeleteResponse!
+
+  """Deletes zero or more records from the `JamSessionHistory` collection"""
+  deleteFromJamSessionHistoryCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: JamSessionHistoryFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): JamSessionHistoryDeleteResponse!
+
+  """Deletes zero or more records from the `LikedTrack` collection"""
+  deleteFromLikedTrackCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: LikedTrackFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): LikedTrackDeleteResponse!
+
+  """Deletes zero or more records from the `MusicCategory` collection"""
+  deleteFromMusicCategoryCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: MusicCategoryFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): MusicCategoryDeleteResponse!
+
+  """Deletes zero or more records from the `MusicVideo` collection"""
+  deleteFromMusicVideoCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: MusicVideoFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): MusicVideoDeleteResponse!
+
+  """Deletes zero or more records from the `PaymentHistory` collection"""
+  deleteFromPaymentHistoryCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: PaymentHistoryFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): PaymentHistoryDeleteResponse!
+
+  """Deletes zero or more records from the `PlayHistory` collection"""
+  deleteFromPlayHistoryCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: PlayHistoryFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): PlayHistoryDeleteResponse!
+
+  """Deletes zero or more records from the `Playlist` collection"""
+  deleteFromPlaylistCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: PlaylistFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): PlaylistDeleteResponse!
+
+  """Deletes zero or more records from the `PlaylistEntry` collection"""
+  deleteFromPlaylistEntryCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: PlaylistEntryFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): PlaylistEntryDeleteResponse!
+
+  """Deletes zero or more records from the `PodcastCategory` collection"""
+  deleteFromPodcastCategoryCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: PodcastCategoryFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): PodcastCategoryDeleteResponse!
+
+  """Deletes zero or more records from the `Show` collection"""
+  deleteFromShowCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: ShowFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): ShowDeleteResponse!
+
+  """Deletes zero or more records from the `SubscriptionFeature` collection"""
+  deleteFromSubscriptionFeatureCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: SubscriptionFeatureFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): SubscriptionFeatureDeleteResponse!
+
+  """Deletes zero or more records from the `SubscriptionPlan` collection"""
+  deleteFromSubscriptionPlanCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: SubscriptionPlanFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): SubscriptionPlanDeleteResponse!
+
+  """Deletes zero or more records from the `TrackArtist` collection"""
+  deleteFromTrackArtistCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: TrackArtistFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): TrackArtistDeleteResponse!
+
+  """Deletes zero or more records from the `Track` collection"""
+  deleteFromTrackCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: TrackFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): TrackDeleteResponse!
+
+  """Deletes zero or more records from the `User` collection"""
+  deleteFromUserCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: UserFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): UserDeleteResponse!
+
+  """Deletes zero or more records from the `UserEpisodeProgress` collection"""
+  deleteFromUserEpisodeProgressCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: UserEpisodeProgressFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): UserEpisodeProgressDeleteResponse!
+
+  """Deletes zero or more records from the `UserSettings` collection"""
+  deleteFromUserSettingsCollection(
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: UserSettingsFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): UserSettingsDeleteResponse!
+
+  """Adds one or more `AiPreset` records to the collection"""
+  insertIntoAiPresetCollection(objects: [AiPresetInsertInput!]!): AiPresetInsertResponse
+
+  """Adds one or more `Album` records to the collection"""
+  insertIntoAlbumCollection(objects: [AlbumInsertInput!]!): AlbumInsertResponse
+
+  """Adds one or more `Artist` records to the collection"""
+  insertIntoArtistCollection(objects: [ArtistInsertInput!]!): ArtistInsertResponse
+
+  """Adds one or more `Audiobook` records to the collection"""
+  insertIntoAudiobookCollection(objects: [AudiobookInsertInput!]!): AudiobookInsertResponse
+
+  """Adds one or more `AuthIdentity` records to the collection"""
+  insertIntoAuthIdentityCollection(objects: [AuthIdentityInsertInput!]!): AuthIdentityInsertResponse
+
+  """Adds one or more `Author` records to the collection"""
+  insertIntoAuthorCollection(objects: [AuthorInsertInput!]!): AuthorInsertResponse
+
+  """Adds one or more `BookmarkedTrack` records to the collection"""
+  insertIntoBookmarkedTrackCollection(objects: [BookmarkedTrackInsertInput!]!): BookmarkedTrackInsertResponse
+
+  """Adds one or more `Category` records to the collection"""
+  insertIntoCategoryCollection(objects: [CategoryInsertInput!]!): CategoryInsertResponse
+
+  """Adds one or more `Chapter` records to the collection"""
+  insertIntoChapterCollection(objects: [ChapterInsertInput!]!): ChapterInsertResponse
+
+  """Adds one or more `ChatMessage` records to the collection"""
+  insertIntoChatMessageCollection(objects: [ChatMessageInsertInput!]!): ChatMessageInsertResponse
+
+  """Adds one or more `CoverArt` records to the collection"""
+  insertIntoCoverArtCollection(objects: [CoverArtInsertInput!]!): CoverArtInsertResponse
+
+  """Adds one or more `Episode` records to the collection"""
+  insertIntoEpisodeCollection(objects: [EpisodeInsertInput!]!): EpisodeInsertResponse
+
+  """Adds one or more `FaqItem` records to the collection"""
+  insertIntoFaqItemCollection(objects: [FaqItemInsertInput!]!): FaqItemInsertResponse
+
+  """Adds one or more `FeatureHighlight` records to the collection"""
+  insertIntoFeatureHighlightCollection(objects: [FeatureHighlightInsertInput!]!): FeatureHighlightInsertResponse
+
+  """Adds one or more `HomeSection` records to the collection"""
+  insertIntoHomeSectionCollection(objects: [HomeSectionInsertInput!]!): HomeSectionInsertResponse
+
+  """Adds one or more `Instrument` records to the collection"""
+  insertIntoInstrumentCollection(objects: [InstrumentInsertInput!]!): InstrumentInsertResponse
+
+  """Adds one or more `JamSessionHistory` records to the collection"""
+  insertIntoJamSessionHistoryCollection(objects: [JamSessionHistoryInsertInput!]!): JamSessionHistoryInsertResponse
+
+  """Adds one or more `LikedTrack` records to the collection"""
+  insertIntoLikedTrackCollection(objects: [LikedTrackInsertInput!]!): LikedTrackInsertResponse
+
+  """Adds one or more `MusicCategory` records to the collection"""
+  insertIntoMusicCategoryCollection(objects: [MusicCategoryInsertInput!]!): MusicCategoryInsertResponse
+
+  """Adds one or more `MusicVideo` records to the collection"""
+  insertIntoMusicVideoCollection(objects: [MusicVideoInsertInput!]!): MusicVideoInsertResponse
+
+  """Adds one or more `PaymentHistory` records to the collection"""
+  insertIntoPaymentHistoryCollection(objects: [PaymentHistoryInsertInput!]!): PaymentHistoryInsertResponse
+
+  """Adds one or more `PlayHistory` records to the collection"""
+  insertIntoPlayHistoryCollection(objects: [PlayHistoryInsertInput!]!): PlayHistoryInsertResponse
+
+  """Adds one or more `Playlist` records to the collection"""
+  insertIntoPlaylistCollection(objects: [PlaylistInsertInput!]!): PlaylistInsertResponse
+
+  """Adds one or more `PlaylistEntry` records to the collection"""
+  insertIntoPlaylistEntryCollection(objects: [PlaylistEntryInsertInput!]!): PlaylistEntryInsertResponse
+
+  """Adds one or more `PodcastCategory` records to the collection"""
+  insertIntoPodcastCategoryCollection(objects: [PodcastCategoryInsertInput!]!): PodcastCategoryInsertResponse
+
+  """Adds one or more `Show` records to the collection"""
+  insertIntoShowCollection(objects: [ShowInsertInput!]!): ShowInsertResponse
+
+  """Adds one or more `SubscriptionFeature` records to the collection"""
+  insertIntoSubscriptionFeatureCollection(objects: [SubscriptionFeatureInsertInput!]!): SubscriptionFeatureInsertResponse
+
+  """Adds one or more `SubscriptionPlan` records to the collection"""
+  insertIntoSubscriptionPlanCollection(objects: [SubscriptionPlanInsertInput!]!): SubscriptionPlanInsertResponse
+
+  """Adds one or more `TrackArtist` records to the collection"""
+  insertIntoTrackArtistCollection(objects: [TrackArtistInsertInput!]!): TrackArtistInsertResponse
+
+  """Adds one or more `Track` records to the collection"""
+  insertIntoTrackCollection(objects: [TrackInsertInput!]!): TrackInsertResponse
+
+  """Adds one or more `User` records to the collection"""
+  insertIntoUserCollection(objects: [UserInsertInput!]!): UserInsertResponse
+
+  """Adds one or more `UserEpisodeProgress` records to the collection"""
+  insertIntoUserEpisodeProgressCollection(objects: [UserEpisodeProgressInsertInput!]!): UserEpisodeProgressInsertResponse
+
+  """Adds one or more `UserSettings` records to the collection"""
+  insertIntoUserSettingsCollection(objects: [UserSettingsInsertInput!]!): UserSettingsInsertResponse
+
+  """Updates zero or more records in the `AiPreset` collection"""
+  updateAiPresetCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: AiPresetUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: AiPresetFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): AiPresetUpdateResponse!
+
+  """Updates zero or more records in the `Album` collection"""
+  updateAlbumCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: AlbumUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: AlbumFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): AlbumUpdateResponse!
+
+  """Updates zero or more records in the `Artist` collection"""
+  updateArtistCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: ArtistUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: ArtistFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): ArtistUpdateResponse!
+
+  """Updates zero or more records in the `Audiobook` collection"""
+  updateAudiobookCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: AudiobookUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: AudiobookFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): AudiobookUpdateResponse!
+
+  """Updates zero or more records in the `AuthIdentity` collection"""
+  updateAuthIdentityCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: AuthIdentityUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: AuthIdentityFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): AuthIdentityUpdateResponse!
+
+  """Updates zero or more records in the `Author` collection"""
+  updateAuthorCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: AuthorUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: AuthorFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): AuthorUpdateResponse!
+
+  """Updates zero or more records in the `BookmarkedTrack` collection"""
+  updateBookmarkedTrackCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: BookmarkedTrackUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: BookmarkedTrackFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): BookmarkedTrackUpdateResponse!
+
+  """Updates zero or more records in the `Category` collection"""
+  updateCategoryCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: CategoryUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: CategoryFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): CategoryUpdateResponse!
+
+  """Updates zero or more records in the `Chapter` collection"""
+  updateChapterCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: ChapterUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: ChapterFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): ChapterUpdateResponse!
+
+  """Updates zero or more records in the `ChatMessage` collection"""
+  updateChatMessageCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: ChatMessageUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: ChatMessageFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): ChatMessageUpdateResponse!
+
+  """Updates zero or more records in the `CoverArt` collection"""
+  updateCoverArtCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: CoverArtUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: CoverArtFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): CoverArtUpdateResponse!
+
+  """Updates zero or more records in the `Episode` collection"""
+  updateEpisodeCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: EpisodeUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: EpisodeFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): EpisodeUpdateResponse!
+
+  """Updates zero or more records in the `FaqItem` collection"""
+  updateFaqItemCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: FaqItemUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: FaqItemFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): FaqItemUpdateResponse!
+
+  """Updates zero or more records in the `FeatureHighlight` collection"""
+  updateFeatureHighlightCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: FeatureHighlightUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: FeatureHighlightFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): FeatureHighlightUpdateResponse!
+
+  """Updates zero or more records in the `HomeSection` collection"""
+  updateHomeSectionCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: HomeSectionUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: HomeSectionFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): HomeSectionUpdateResponse!
+
+  """Updates zero or more records in the `Instrument` collection"""
+  updateInstrumentCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: InstrumentUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: InstrumentFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): InstrumentUpdateResponse!
+
+  """Updates zero or more records in the `JamSessionHistory` collection"""
+  updateJamSessionHistoryCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: JamSessionHistoryUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: JamSessionHistoryFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): JamSessionHistoryUpdateResponse!
+
+  """Updates zero or more records in the `LikedTrack` collection"""
+  updateLikedTrackCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: LikedTrackUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: LikedTrackFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): LikedTrackUpdateResponse!
+
+  """Updates zero or more records in the `MusicCategory` collection"""
+  updateMusicCategoryCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: MusicCategoryUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: MusicCategoryFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): MusicCategoryUpdateResponse!
+
+  """Updates zero or more records in the `MusicVideo` collection"""
+  updateMusicVideoCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: MusicVideoUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: MusicVideoFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): MusicVideoUpdateResponse!
+
+  """Updates zero or more records in the `PaymentHistory` collection"""
+  updatePaymentHistoryCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: PaymentHistoryUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: PaymentHistoryFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): PaymentHistoryUpdateResponse!
+
+  """Updates zero or more records in the `PlayHistory` collection"""
+  updatePlayHistoryCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: PlayHistoryUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: PlayHistoryFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): PlayHistoryUpdateResponse!
+
+  """Updates zero or more records in the `Playlist` collection"""
+  updatePlaylistCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: PlaylistUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: PlaylistFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): PlaylistUpdateResponse!
+
+  """Updates zero or more records in the `PlaylistEntry` collection"""
+  updatePlaylistEntryCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: PlaylistEntryUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: PlaylistEntryFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): PlaylistEntryUpdateResponse!
+
+  """Updates zero or more records in the `PodcastCategory` collection"""
+  updatePodcastCategoryCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: PodcastCategoryUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: PodcastCategoryFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): PodcastCategoryUpdateResponse!
+
+  """Updates zero or more records in the `Show` collection"""
+  updateShowCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: ShowUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: ShowFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): ShowUpdateResponse!
+
+  """Updates zero or more records in the `SubscriptionFeature` collection"""
+  updateSubscriptionFeatureCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: SubscriptionFeatureUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: SubscriptionFeatureFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): SubscriptionFeatureUpdateResponse!
+
+  """Updates zero or more records in the `SubscriptionPlan` collection"""
+  updateSubscriptionPlanCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: SubscriptionPlanUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: SubscriptionPlanFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): SubscriptionPlanUpdateResponse!
+
+  """Updates zero or more records in the `TrackArtist` collection"""
+  updateTrackArtistCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: TrackArtistUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: TrackArtistFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): TrackArtistUpdateResponse!
+
+  """Updates zero or more records in the `Track` collection"""
+  updateTrackCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: TrackUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: TrackFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): TrackUpdateResponse!
+
+  """Updates zero or more records in the `User` collection"""
+  updateUserCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: UserUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: UserFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): UserUpdateResponse!
+
+  """Updates zero or more records in the `UserEpisodeProgress` collection"""
+  updateUserEpisodeProgressCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: UserEpisodeProgressUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: UserEpisodeProgressFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): UserEpisodeProgressUpdateResponse!
+
+  """Updates zero or more records in the `UserSettings` collection"""
+  updateUserSettingsCollection(
+    """
+    Fields that are set will be updated for all records matching the `filter`
+    """
+    set: UserSettingsUpdateInput!
+
+    """Restricts the mutation's impact to records matching the criteria"""
+    filter: UserSettingsFilter
+
+    """
+    The maximum number of records in the collection permitted to be affected
+    """
+    atMost: Int! = 1
+  ): UserSettingsUpdateResponse!
+}
+
+interface Node {
+  """Retrieves a record by `ID`"""
+  nodeId: ID!
+}
+
+"""Any type not handled by the type system"""
+scalar Opaque
+
+"""
+Boolean expression comparing fields on type "Opaque"
+"""
+input OpaqueFilter {
+  eq: Opaque
+  is: FilterIs
+}
+
+"""Defines a per-field sorting order"""
+enum OrderByDirection {
+  """Ascending order, nulls first"""
+  AscNullsFirst
+
+  """Ascending order, nulls last"""
+  AscNullsLast
+
+  """Descending order, nulls first"""
+  DescNullsFirst
+
+  """Descending order, nulls last"""
+  DescNullsLast
+}
+
+type PageInfo {
+  endCursor: String
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  startCursor: String
+}
+
+type PaymentHistory implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  id: UUID!
+  userId: UUID!
+  amount: BigFloat!
+  currency: String!
+  status: String!
+  stripeInvoiceId: String
+  createdAt: Datetime!
+  user: User
+}
+
+type PaymentHistoryConnection {
+  edges: [PaymentHistoryEdge!]!
+  pageInfo: PageInfo!
+}
+
+type PaymentHistoryDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [PaymentHistory!]!
+}
+
+type PaymentHistoryEdge {
+  cursor: String!
+  node: PaymentHistory!
+}
+
+input PaymentHistoryFilter {
+  id: UUIDFilter
+  userId: UUIDFilter
+  amount: BigFloatFilter
+  currency: StringFilter
+  status: StringFilter
+  stripeInvoiceId: StringFilter
+  createdAt: DatetimeFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [PaymentHistoryFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [PaymentHistoryFilter!]
+
+  """Negates a filter"""
+  not: PaymentHistoryFilter
+}
+
+input PaymentHistoryInsertInput {
+  id: UUID
+  userId: UUID
+  amount: BigFloat
+  currency: String
+  status: String
+  stripeInvoiceId: String
+  createdAt: Datetime
+}
+
+type PaymentHistoryInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [PaymentHistory!]!
+}
+
+input PaymentHistoryOrderBy {
+  id: OrderByDirection
+  userId: OrderByDirection
+  amount: OrderByDirection
+  currency: OrderByDirection
+  status: OrderByDirection
+  stripeInvoiceId: OrderByDirection
+  createdAt: OrderByDirection
+}
+
+input PaymentHistoryUpdateInput {
+  id: UUID
+  userId: UUID
+  amount: BigFloat
+  currency: String
+  status: String
+  stripeInvoiceId: String
+  createdAt: Datetime
+}
+
+type PaymentHistoryUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [PaymentHistory!]!
+}
+
+type PlayHistory implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  userId: UUID!
+  trackId: UUID!
+  createdAt: Datetime!
+  user: User
+  track: Track
+}
+
+type PlayHistoryConnection {
+  edges: [PlayHistoryEdge!]!
+  pageInfo: PageInfo!
+}
+
+type PlayHistoryDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [PlayHistory!]!
+}
+
+type PlayHistoryEdge {
+  cursor: String!
+  node: PlayHistory!
+}
+
+input PlayHistoryFilter {
+  userId: UUIDFilter
+  trackId: UUIDFilter
+  createdAt: DatetimeFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [PlayHistoryFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [PlayHistoryFilter!]
+
+  """Negates a filter"""
+  not: PlayHistoryFilter
+}
+
+input PlayHistoryInsertInput {
+  userId: UUID
+  trackId: UUID
+  createdAt: Datetime
+}
+
+type PlayHistoryInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [PlayHistory!]!
+}
+
+input PlayHistoryOrderBy {
+  userId: OrderByDirection
+  trackId: OrderByDirection
+  createdAt: OrderByDirection
+}
+
+input PlayHistoryUpdateInput {
+  userId: UUID
+  trackId: UUID
+  createdAt: Datetime
+}
+
+type PlayHistoryUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [PlayHistory!]!
+}
+
+type Playlist implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  id: UUID!
+  name: String!
+  description: String
+  ownerId: UUID!
+  isPublic: Boolean!
+  isCollaborative: Boolean!
+  coverUrl: String
+  createdAt: Datetime!
+  owner: User
+  playlistEntryCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: PlaylistEntryFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [PlaylistEntryOrderBy!]
+  ): PlaylistEntryConnection
+}
+
+type PlaylistConnection {
+  edges: [PlaylistEdge!]!
+  pageInfo: PageInfo!
+}
+
+type PlaylistDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Playlist!]!
+}
+
+type PlaylistEdge {
+  cursor: String!
+  node: Playlist!
+}
+
+type PlaylistEntry implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  playlistId: UUID!
+  trackId: UUID!
+  addedById: UUID!
+  orderIndex: Int
+  addedAt: Datetime!
+  playlist: Playlist
+  track: Track
+  addedBy: User
+}
+
+type PlaylistEntryConnection {
+  edges: [PlaylistEntryEdge!]!
+  pageInfo: PageInfo!
+}
+
+type PlaylistEntryDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [PlaylistEntry!]!
+}
+
+type PlaylistEntryEdge {
+  cursor: String!
+  node: PlaylistEntry!
+}
+
+input PlaylistEntryFilter {
+  playlistId: UUIDFilter
+  trackId: UUIDFilter
+  addedById: UUIDFilter
+  orderIndex: IntFilter
+  addedAt: DatetimeFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [PlaylistEntryFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [PlaylistEntryFilter!]
+
+  """Negates a filter"""
+  not: PlaylistEntryFilter
+}
+
+input PlaylistEntryInsertInput {
+  playlistId: UUID
+  trackId: UUID
+  addedById: UUID
+  orderIndex: Int
+  addedAt: Datetime
+}
+
+type PlaylistEntryInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [PlaylistEntry!]!
+}
+
+input PlaylistEntryOrderBy {
+  playlistId: OrderByDirection
+  trackId: OrderByDirection
+  addedById: OrderByDirection
+  orderIndex: OrderByDirection
+  addedAt: OrderByDirection
+}
+
+input PlaylistEntryUpdateInput {
+  playlistId: UUID
+  trackId: UUID
+  addedById: UUID
+  orderIndex: Int
+  addedAt: Datetime
+}
+
+type PlaylistEntryUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [PlaylistEntry!]!
+}
+
+input PlaylistFilter {
+  id: UUIDFilter
+  name: StringFilter
+  description: StringFilter
+  ownerId: UUIDFilter
+  isPublic: BooleanFilter
+  isCollaborative: BooleanFilter
+  coverUrl: StringFilter
+  createdAt: DatetimeFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [PlaylistFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [PlaylistFilter!]
+
+  """Negates a filter"""
+  not: PlaylistFilter
+}
+
+input PlaylistInsertInput {
+  id: UUID
+  name: String
+  description: String
+  ownerId: UUID
+  isPublic: Boolean
+  isCollaborative: Boolean
+  coverUrl: String
+  createdAt: Datetime
+}
+
+type PlaylistInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Playlist!]!
+}
+
+input PlaylistOrderBy {
+  id: OrderByDirection
+  name: OrderByDirection
+  description: OrderByDirection
+  ownerId: OrderByDirection
+  isPublic: OrderByDirection
+  isCollaborative: OrderByDirection
+  coverUrl: OrderByDirection
+  createdAt: OrderByDirection
+}
+
+input PlaylistUpdateInput {
+  id: UUID
+  name: String
+  description: String
+  ownerId: UUID
+  isPublic: Boolean
+  isCollaborative: Boolean
+  coverUrl: String
+  createdAt: Datetime
+}
+
+type PlaylistUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Playlist!]!
+}
+
+type PodcastCategory implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  showId: UUID!
+  categoryId: UUID!
+  show: Show
+  category: Category
+}
+
+type PodcastCategoryConnection {
+  edges: [PodcastCategoryEdge!]!
+  pageInfo: PageInfo!
+}
+
+type PodcastCategoryDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [PodcastCategory!]!
+}
+
+type PodcastCategoryEdge {
+  cursor: String!
+  node: PodcastCategory!
+}
+
+input PodcastCategoryFilter {
+  showId: UUIDFilter
+  categoryId: UUIDFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [PodcastCategoryFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [PodcastCategoryFilter!]
+
+  """Negates a filter"""
+  not: PodcastCategoryFilter
+}
+
+input PodcastCategoryInsertInput {
+  showId: UUID
+  categoryId: UUID
+}
+
+type PodcastCategoryInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [PodcastCategory!]!
+}
+
+input PodcastCategoryOrderBy {
+  showId: OrderByDirection
+  categoryId: OrderByDirection
+}
+
+input PodcastCategoryUpdateInput {
+  showId: UUID
+  categoryId: UUID
+}
+
+type PodcastCategoryUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [PodcastCategory!]!
+}
+
+"""The root type for querying data"""
+type Query {
+  """Retrieve a record of type `AiPreset` by its primary key"""
+  aiPresetByPk(
+    """The record's `id` value"""
+    id: UUID!
+  ): AiPreset
+
+  """A pagable collection of type `AiPreset`"""
+  aiPresetCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: AiPresetFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [AiPresetOrderBy!]
+  ): AiPresetConnection!
+
+  """Retrieve a record of type `Album` by its primary key"""
+  albumByPk(
+    """The record's `id` value"""
+    id: UUID!
+  ): Album
+
+  """A pagable collection of type `Album`"""
+  albumCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: AlbumFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [AlbumOrderBy!]
+  ): AlbumConnection!
+
+  """Retrieve a record of type `Artist` by its primary key"""
+  artistByPk(
+    """The record's `id` value"""
+    id: UUID!
+  ): Artist
+
+  """A pagable collection of type `Artist`"""
+  artistCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: ArtistFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [ArtistOrderBy!]
+  ): ArtistConnection!
+
+  """Retrieve a record of type `Audiobook` by its primary key"""
+  audiobookByPk(
+    """The record's `id` value"""
+    id: UUID!
+  ): Audiobook
+
+  """A pagable collection of type `Audiobook`"""
+  audiobookCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: AudiobookFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [AudiobookOrderBy!]
+  ): AudiobookConnection!
+
+  """Retrieve a record of type `AuthIdentity` by its primary key"""
+  authIdentityByPk(
+    """The record's `provider` value"""
+    provider: String!
+
+    """The record's `providerSubject` value"""
+    providerSubject: String!
+  ): AuthIdentity
+
+  """A pagable collection of type `AuthIdentity`"""
+  authIdentityCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: AuthIdentityFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [AuthIdentityOrderBy!]
+  ): AuthIdentityConnection!
+
+  """Retrieve a record of type `Author` by its primary key"""
+  authorByPk(
+    """The record's `id` value"""
+    id: UUID!
+  ): Author
+
+  """A pagable collection of type `Author`"""
+  authorCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: AuthorFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [AuthorOrderBy!]
+  ): AuthorConnection!
+
+  """Retrieve a record of type `BookmarkedTrack` by its primary key"""
+  bookmarkedTrackByPk(
+    """The record's `userId` value"""
+    userId: UUID!
+
+    """The record's `trackId` value"""
+    trackId: UUID!
+  ): BookmarkedTrack
+
+  """A pagable collection of type `BookmarkedTrack`"""
+  bookmarkedTrackCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: BookmarkedTrackFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [BookmarkedTrackOrderBy!]
+  ): BookmarkedTrackConnection!
+
+  """Retrieve a record of type `Category` by its primary key"""
+  categoryByPk(
+    """The record's `id` value"""
+    id: UUID!
+  ): Category
+
+  """A pagable collection of type `Category`"""
+  categoryCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: CategoryFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [CategoryOrderBy!]
+  ): CategoryConnection!
+
+  """Retrieve a record of type `Chapter` by its primary key"""
+  chapterByPk(
+    """The record's `id` value"""
+    id: UUID!
+  ): Chapter
+
+  """A pagable collection of type `Chapter`"""
+  chapterCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: ChapterFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [ChapterOrderBy!]
+  ): ChapterConnection!
+
+  """Retrieve a record of type `ChatMessage` by its primary key"""
+  chatMessageByPk(
+    """The record's `id` value"""
+    id: UUID!
+  ): ChatMessage
+
+  """A pagable collection of type `ChatMessage`"""
+  chatMessageCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: ChatMessageFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [ChatMessageOrderBy!]
+  ): ChatMessageConnection!
+
+  """Retrieve a record of type `CoverArt` by its primary key"""
+  coverArtByPk(
+    """The record's `id` value"""
+    id: UUID!
+  ): CoverArt
+
+  """A pagable collection of type `CoverArt`"""
+  coverArtCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: CoverArtFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [CoverArtOrderBy!]
+  ): CoverArtConnection!
+
+  """Retrieve a record of type `Episode` by its primary key"""
+  episodeByPk(
+    """The record's `id` value"""
+    id: UUID!
+  ): Episode
+
+  """A pagable collection of type `Episode`"""
+  episodeCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: EpisodeFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [EpisodeOrderBy!]
+  ): EpisodeConnection!
+
+  """Retrieve a record of type `FaqItem` by its primary key"""
+  faqItemByPk(
+    """The record's `id` value"""
+    id: UUID!
+  ): FaqItem
+
+  """A pagable collection of type `FaqItem`"""
+  faqItemCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: FaqItemFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [FaqItemOrderBy!]
+  ): FaqItemConnection!
+
+  """Retrieve a record of type `FeatureHighlight` by its primary key"""
+  featureHighlightByPk(
+    """The record's `id` value"""
+    id: UUID!
+  ): FeatureHighlight
+
+  """A pagable collection of type `FeatureHighlight`"""
+  featureHighlightCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: FeatureHighlightFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [FeatureHighlightOrderBy!]
+  ): FeatureHighlightConnection!
+
+  """Retrieve a record of type `HomeSection` by its primary key"""
+  homeSectionByPk(
+    """The record's `id` value"""
+    id: UUID!
+  ): HomeSection
+
+  """A pagable collection of type `HomeSection`"""
+  homeSectionCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: HomeSectionFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [HomeSectionOrderBy!]
+  ): HomeSectionConnection!
+
+  """Retrieve a record of type `Instrument` by its primary key"""
+  instrumentByPk(
+    """The record's `name` value"""
+    name: String!
+  ): Instrument
+
+  """A pagable collection of type `Instrument`"""
+  instrumentCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: InstrumentFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [InstrumentOrderBy!]
+  ): InstrumentConnection!
+
+  """Retrieve a record of type `JamSessionHistory` by its primary key"""
+  jamSessionHistoryByPk(
+    """The record's `id` value"""
+    id: UUID!
+  ): JamSessionHistory
+
+  """A pagable collection of type `JamSessionHistory`"""
+  jamSessionHistoryCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: JamSessionHistoryFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [JamSessionHistoryOrderBy!]
+  ): JamSessionHistoryConnection!
+
+  """Retrieve a record of type `LikedTrack` by its primary key"""
+  likedTrackByPk(
+    """The record's `userId` value"""
+    userId: UUID!
+
+    """The record's `trackId` value"""
+    trackId: UUID!
+  ): LikedTrack
+
+  """A pagable collection of type `LikedTrack`"""
+  likedTrackCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: LikedTrackFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [LikedTrackOrderBy!]
+  ): LikedTrackConnection!
+
+  """Retrieve a record of type `MusicCategory` by its primary key"""
+  musicCategoryByPk(
+    """The record's `trackId` value"""
+    trackId: UUID!
+
+    """The record's `categoryId` value"""
+    categoryId: UUID!
+  ): MusicCategory
+
+  """A pagable collection of type `MusicCategory`"""
+  musicCategoryCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: MusicCategoryFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [MusicCategoryOrderBy!]
+  ): MusicCategoryConnection!
+
+  """Retrieve a record of type `MusicVideo` by its primary key"""
+  musicVideoByPk(
+    """The record's `id` value"""
+    id: UUID!
+  ): MusicVideo
+
+  """A pagable collection of type `MusicVideo`"""
+  musicVideoCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: MusicVideoFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [MusicVideoOrderBy!]
+  ): MusicVideoConnection!
+
+  """Retrieve a record by its `ID`"""
+  node(
+    """The record's `ID`"""
+    nodeId: ID!
+  ): Node
+
+  """Retrieve a record of type `PaymentHistory` by its primary key"""
+  paymentHistoryByPk(
+    """The record's `id` value"""
+    id: UUID!
+  ): PaymentHistory
+
+  """A pagable collection of type `PaymentHistory`"""
+  paymentHistoryCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: PaymentHistoryFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [PaymentHistoryOrderBy!]
+  ): PaymentHistoryConnection!
+
+  """A pagable collection of type `PlayHistory`"""
+  playHistoryCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: PlayHistoryFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [PlayHistoryOrderBy!]
+  ): PlayHistoryConnection!
+
+  """Retrieve a record of type `Playlist` by its primary key"""
+  playlistByPk(
+    """The record's `id` value"""
+    id: UUID!
+  ): Playlist
+
+  """A pagable collection of type `Playlist`"""
+  playlistCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: PlaylistFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [PlaylistOrderBy!]
+  ): PlaylistConnection!
+
+  """Retrieve a record of type `PlaylistEntry` by its primary key"""
+  playlistEntryByPk(
+    """The record's `playlistId` value"""
+    playlistId: UUID!
+
+    """The record's `trackId` value"""
+    trackId: UUID!
+  ): PlaylistEntry
+
+  """A pagable collection of type `PlaylistEntry`"""
+  playlistEntryCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: PlaylistEntryFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [PlaylistEntryOrderBy!]
+  ): PlaylistEntryConnection!
+
+  """Retrieve a record of type `PodcastCategory` by its primary key"""
+  podcastCategoryByPk(
+    """The record's `showId` value"""
+    showId: UUID!
+
+    """The record's `categoryId` value"""
+    categoryId: UUID!
+  ): PodcastCategory
+
+  """A pagable collection of type `PodcastCategory`"""
+  podcastCategoryCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: PodcastCategoryFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [PodcastCategoryOrderBy!]
+  ): PodcastCategoryConnection!
+
+  """Retrieve a record of type `Show` by its primary key"""
+  showByPk(
+    """The record's `id` value"""
+    id: UUID!
+  ): Show
+
+  """A pagable collection of type `Show`"""
+  showCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: ShowFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [ShowOrderBy!]
+  ): ShowConnection!
+
+  """Retrieve a record of type `SubscriptionFeature` by its primary key"""
+  subscriptionFeatureByPk(
+    """The record's `planId` value"""
+    planId: UUID!
+
+    """The record's `feature` value"""
+    feature: String!
+  ): SubscriptionFeature
+
+  """A pagable collection of type `SubscriptionFeature`"""
+  subscriptionFeatureCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: SubscriptionFeatureFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [SubscriptionFeatureOrderBy!]
+  ): SubscriptionFeatureConnection!
+
+  """Retrieve a record of type `SubscriptionPlan` by its primary key"""
+  subscriptionPlanByPk(
+    """The record's `id` value"""
+    id: UUID!
+  ): SubscriptionPlan
+
+  """A pagable collection of type `SubscriptionPlan`"""
+  subscriptionPlanCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: SubscriptionPlanFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [SubscriptionPlanOrderBy!]
+  ): SubscriptionPlanConnection!
+
+  """Retrieve a record of type `TrackArtist` by its primary key"""
+  trackArtistByPk(
+    """The record's `trackId` value"""
+    trackId: UUID!
+
+    """The record's `artistId` value"""
+    artistId: UUID!
+  ): TrackArtist
+
+  """A pagable collection of type `TrackArtist`"""
+  trackArtistCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: TrackArtistFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [TrackArtistOrderBy!]
+  ): TrackArtistConnection!
+
+  """Retrieve a record of type `Track` by its primary key"""
+  trackByPk(
+    """The record's `id` value"""
+    id: UUID!
+  ): Track
+
+  """A pagable collection of type `Track`"""
+  trackCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: TrackFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [TrackOrderBy!]
+  ): TrackConnection!
+
+  """Retrieve a record of type `User` by its primary key"""
+  userByPk(
+    """The record's `uid` value"""
+    uid: UUID!
+  ): User
+
+  """A pagable collection of type `User`"""
+  userCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: UserFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [UserOrderBy!]
+  ): UserConnection!
+
+  """Retrieve a record of type `UserEpisodeProgress` by its primary key"""
+  userEpisodeProgressByPk(
+    """The record's `userId` value"""
+    userId: UUID!
+
+    """The record's `episodeId` value"""
+    episodeId: UUID!
+  ): UserEpisodeProgress
+
+  """A pagable collection of type `UserEpisodeProgress`"""
+  userEpisodeProgressCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: UserEpisodeProgressFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [UserEpisodeProgressOrderBy!]
+  ): UserEpisodeProgressConnection!
+
+  """Retrieve a record of type `UserSettings` by its primary key"""
+  userSettingsByPk(
+    """The record's `userId` value"""
+    userId: UUID!
+  ): UserSettings
+
+  """A pagable collection of type `UserSettings`"""
+  userSettingsCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: UserSettingsFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [UserSettingsOrderBy!]
+  ): UserSettingsConnection!
+}
+
+type Show implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  id: UUID!
+  title: String!
+  publisher: String!
+  description: String
+  rssFeedUrl: String
+  coverUrl: String
+  isExclusive: Boolean!
+  storyContext: String
+  episodeCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: EpisodeFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [EpisodeOrderBy!]
+  ): EpisodeConnection
+  podcastCategoryCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: PodcastCategoryFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [PodcastCategoryOrderBy!]
+  ): PodcastCategoryConnection
+}
+
+type ShowConnection {
+  edges: [ShowEdge!]!
+  pageInfo: PageInfo!
+}
+
+type ShowDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Show!]!
+}
+
+type ShowEdge {
+  cursor: String!
+  node: Show!
+}
+
+input ShowFilter {
+  id: UUIDFilter
+  title: StringFilter
+  publisher: StringFilter
+  description: StringFilter
+  rssFeedUrl: StringFilter
+  coverUrl: StringFilter
+  isExclusive: BooleanFilter
+  storyContext: StringFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [ShowFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [ShowFilter!]
+
+  """Negates a filter"""
+  not: ShowFilter
+}
+
+input ShowInsertInput {
+  id: UUID
+  title: String
+  publisher: String
+  description: String
+  rssFeedUrl: String
+  coverUrl: String
+  isExclusive: Boolean
+  storyContext: String
+}
+
+type ShowInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Show!]!
+}
+
+input ShowOrderBy {
+  id: OrderByDirection
+  title: OrderByDirection
+  publisher: OrderByDirection
+  description: OrderByDirection
+  rssFeedUrl: OrderByDirection
+  coverUrl: OrderByDirection
+  isExclusive: OrderByDirection
+  storyContext: OrderByDirection
+}
+
+input ShowUpdateInput {
+  id: UUID
+  title: String
+  publisher: String
+  description: String
+  rssFeedUrl: String
+  coverUrl: String
+  isExclusive: Boolean
+  storyContext: String
+}
+
+type ShowUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Show!]!
+}
+
+"""
+Boolean expression comparing fields on type "String"
+"""
+input StringFilter {
+  eq: String
+  gt: String
+  gte: String
+  ilike: String
+  in: [String!]
+  iregex: String
+  is: FilterIs
+  like: String
+  lt: String
+  lte: String
+  neq: String
+  regex: String
+  startsWith: String
+}
+
+"""
+Boolean expression comparing fields on type "StringList"
+"""
+input StringListFilter {
+  containedBy: [String!]
+  contains: [String!]
+  eq: [String!]
+  is: FilterIs
+  overlaps: [String!]
+}
+
+enum subscription_tier {
+  FREE
+  PREMIUM
+  FAMILY
+}
+
+"""
+Boolean expression comparing fields on type "subscription_tier"
+"""
+input subscription_tierFilter {
+  eq: subscription_tier
+  in: [subscription_tier!]
+  is: FilterIs
+  neq: subscription_tier
+}
+
+type SubscriptionFeature implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  planId: UUID!
+  feature: String!
+  plan: SubscriptionPlan
+}
+
+type SubscriptionFeatureConnection {
+  edges: [SubscriptionFeatureEdge!]!
+  pageInfo: PageInfo!
+}
+
+type SubscriptionFeatureDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [SubscriptionFeature!]!
+}
+
+type SubscriptionFeatureEdge {
+  cursor: String!
+  node: SubscriptionFeature!
+}
+
+input SubscriptionFeatureFilter {
+  planId: UUIDFilter
+  feature: StringFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [SubscriptionFeatureFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [SubscriptionFeatureFilter!]
+
+  """Negates a filter"""
+  not: SubscriptionFeatureFilter
+}
+
+input SubscriptionFeatureInsertInput {
+  planId: UUID
+  feature: String
+}
+
+type SubscriptionFeatureInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [SubscriptionFeature!]!
+}
+
+input SubscriptionFeatureOrderBy {
+  planId: OrderByDirection
+  feature: OrderByDirection
+}
+
+input SubscriptionFeatureUpdateInput {
+  planId: UUID
+  feature: String
+}
+
+type SubscriptionFeatureUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [SubscriptionFeature!]!
+}
+
+type SubscriptionPlan implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  id: UUID!
+  name: String!
+  tier: subscription_tier!
+  priceMonthly: BigFloat!
+  priceAnnually: BigFloat!
+  description: String!
+  isActive: Boolean!
+  subscriptionFeatureCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: SubscriptionFeatureFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [SubscriptionFeatureOrderBy!]
+  ): SubscriptionFeatureConnection
+}
+
+type SubscriptionPlanConnection {
+  edges: [SubscriptionPlanEdge!]!
+  pageInfo: PageInfo!
+}
+
+type SubscriptionPlanDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [SubscriptionPlan!]!
+}
+
+type SubscriptionPlanEdge {
+  cursor: String!
+  node: SubscriptionPlan!
+}
+
+input SubscriptionPlanFilter {
+  id: UUIDFilter
+  name: StringFilter
+  tier: subscription_tierFilter
+  priceMonthly: BigFloatFilter
+  priceAnnually: BigFloatFilter
+  description: StringFilter
+  isActive: BooleanFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [SubscriptionPlanFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [SubscriptionPlanFilter!]
+
+  """Negates a filter"""
+  not: SubscriptionPlanFilter
+}
+
+input SubscriptionPlanInsertInput {
+  id: UUID
+  name: String
+  tier: subscription_tier
+  priceMonthly: BigFloat
+  priceAnnually: BigFloat
+  description: String
+  isActive: Boolean
+}
+
+type SubscriptionPlanInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [SubscriptionPlan!]!
+}
+
+input SubscriptionPlanOrderBy {
+  id: OrderByDirection
+  name: OrderByDirection
+  tier: OrderByDirection
+  priceMonthly: OrderByDirection
+  priceAnnually: OrderByDirection
+  description: OrderByDirection
+  isActive: OrderByDirection
+}
+
+input SubscriptionPlanUpdateInput {
+  id: UUID
+  name: String
+  tier: subscription_tier
+  priceMonthly: BigFloat
+  priceAnnually: BigFloat
+  description: String
+  isActive: Boolean
+}
+
+type SubscriptionPlanUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [SubscriptionPlan!]!
+}
+
+"""A time without date information"""
+scalar Time
+
+"""
+Boolean expression comparing fields on type "Time"
+"""
+input TimeFilter {
+  eq: Time
+  gt: Time
+  gte: Time
+  in: [Time!]
+  is: FilterIs
+  lt: Time
+  lte: Time
+  neq: Time
+}
+
+"""
+Boolean expression comparing fields on type "TimeList"
+"""
+input TimeListFilter {
+  containedBy: [Time!]
+  contains: [Time!]
+  eq: [Time!]
+  is: FilterIs
+  overlaps: [Time!]
+}
+
+type Track implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  id: UUID!
+  title: String!
+  albumId: UUID
+  durationMs: Int!
+  isrcCode: String
+  audioUrl: String!
+  coverUrl: String
+  playCount: BigInt!
+  prompt: String
+  videoUrl: String
+  lyrics: String
+  visibility: String!
+  ownerId: UUID!
+  isCommunity: Boolean!
+  createdAt: Datetime!
+  album: Album
+  owner: User
+  playlistEntryCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: PlaylistEntryFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [PlaylistEntryOrderBy!]
+  ): PlaylistEntryConnection
+  coverArtCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: CoverArtFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [CoverArtOrderBy!]
+  ): CoverArtConnection
+  musicVideoCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: MusicVideoFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [MusicVideoOrderBy!]
+  ): MusicVideoConnection
+  trackArtistCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: TrackArtistFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [TrackArtistOrderBy!]
+  ): TrackArtistConnection
+  likedTrackCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: LikedTrackFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [LikedTrackOrderBy!]
+  ): LikedTrackConnection
+  bookmarkedTrackCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: BookmarkedTrackFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [BookmarkedTrackOrderBy!]
+  ): BookmarkedTrackConnection
+  musicCategoryCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: MusicCategoryFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [MusicCategoryOrderBy!]
+  ): MusicCategoryConnection
+  playHistoryCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: PlayHistoryFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [PlayHistoryOrderBy!]
+  ): PlayHistoryConnection
+}
+
+type TrackArtist implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  trackId: UUID!
+  artistId: UUID!
+  role: String!
+  track: Track
+  artist: Artist
+}
+
+type TrackArtistConnection {
+  edges: [TrackArtistEdge!]!
+  pageInfo: PageInfo!
+}
+
+type TrackArtistDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [TrackArtist!]!
+}
+
+type TrackArtistEdge {
+  cursor: String!
+  node: TrackArtist!
+}
+
+input TrackArtistFilter {
+  trackId: UUIDFilter
+  artistId: UUIDFilter
+  role: StringFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [TrackArtistFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [TrackArtistFilter!]
+
+  """Negates a filter"""
+  not: TrackArtistFilter
+}
+
+input TrackArtistInsertInput {
+  trackId: UUID
+  artistId: UUID
+  role: String
+}
+
+type TrackArtistInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [TrackArtist!]!
+}
+
+input TrackArtistOrderBy {
+  trackId: OrderByDirection
+  artistId: OrderByDirection
+  role: OrderByDirection
+}
+
+input TrackArtistUpdateInput {
+  trackId: UUID
+  artistId: UUID
+  role: String
+}
+
+type TrackArtistUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [TrackArtist!]!
+}
+
+type TrackConnection {
+  edges: [TrackEdge!]!
+  pageInfo: PageInfo!
+}
+
+type TrackDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Track!]!
+}
+
+type TrackEdge {
+  cursor: String!
+  node: Track!
+}
+
+input TrackFilter {
+  id: UUIDFilter
+  title: StringFilter
+  albumId: UUIDFilter
+  durationMs: IntFilter
+  isrcCode: StringFilter
+  audioUrl: StringFilter
+  coverUrl: StringFilter
+  playCount: BigIntFilter
+  prompt: StringFilter
+  videoUrl: StringFilter
+  lyrics: StringFilter
+  visibility: StringFilter
+  ownerId: UUIDFilter
+  isCommunity: BooleanFilter
+  createdAt: DatetimeFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [TrackFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [TrackFilter!]
+
+  """Negates a filter"""
+  not: TrackFilter
+}
+
+input TrackInsertInput {
+  id: UUID
+  title: String
+  albumId: UUID
+  durationMs: Int
+  isrcCode: String
+  audioUrl: String
+  coverUrl: String
+  playCount: BigInt
+  prompt: String
+  videoUrl: String
+  lyrics: String
+  visibility: String
+  ownerId: UUID
+  isCommunity: Boolean
+  createdAt: Datetime
+}
+
+type TrackInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Track!]!
+}
+
+input TrackOrderBy {
+  id: OrderByDirection
+  title: OrderByDirection
+  albumId: OrderByDirection
+  durationMs: OrderByDirection
+  isrcCode: OrderByDirection
+  audioUrl: OrderByDirection
+  coverUrl: OrderByDirection
+  playCount: OrderByDirection
+  prompt: OrderByDirection
+  videoUrl: OrderByDirection
+  lyrics: OrderByDirection
+  visibility: OrderByDirection
+  ownerId: OrderByDirection
+  isCommunity: OrderByDirection
+  createdAt: OrderByDirection
+}
+
+input TrackUpdateInput {
+  id: UUID
+  title: String
+  albumId: UUID
+  durationMs: Int
+  isrcCode: String
+  audioUrl: String
+  coverUrl: String
+  playCount: BigInt
+  prompt: String
+  videoUrl: String
+  lyrics: String
+  visibility: String
+  ownerId: UUID
+  isCommunity: Boolean
+  createdAt: Datetime
+}
+
+type TrackUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [Track!]!
+}
+
+type User implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  uid: UUID!
+  username: String!
+  email: String!
+  displayName: String
+  avatarUrl: String
+  subscriptionTier: subscription_tier!
+  region: String
+  favoriteArtists: [String]
+  favoriteGenres: [String]
+  createdAt: Datetime!
+  authIdentityCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: AuthIdentityFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [AuthIdentityOrderBy!]
+  ): AuthIdentityConnection
+  userSettings: UserSettings
+  paymentHistoryCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: PaymentHistoryFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [PaymentHistoryOrderBy!]
+  ): PaymentHistoryConnection
+  playlistCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: PlaylistFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [PlaylistOrderBy!]
+  ): PlaylistConnection
+  trackCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: TrackFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [TrackOrderBy!]
+  ): TrackConnection
+  playlistEntryCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: PlaylistEntryFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [PlaylistEntryOrderBy!]
+  ): PlaylistEntryConnection
+  likedTrackCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: LikedTrackFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [LikedTrackOrderBy!]
+  ): LikedTrackConnection
+  bookmarkedTrackCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: BookmarkedTrackFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [BookmarkedTrackOrderBy!]
+  ): BookmarkedTrackConnection
+  userEpisodeProgressCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: UserEpisodeProgressFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [UserEpisodeProgressOrderBy!]
+  ): UserEpisodeProgressConnection
+  jamSessionHistoryCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: JamSessionHistoryFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [JamSessionHistoryOrderBy!]
+  ): JamSessionHistoryConnection
+  chatMessageCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: ChatMessageFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [ChatMessageOrderBy!]
+  ): ChatMessageConnection
+  playHistoryCollection(
+    """Query the first `n` records in the collection"""
+    first: Int
+
+    """Query the last `n` records in the collection"""
+    last: Int
+
+    """Query values in the collection before the provided cursor"""
+    before: Cursor
+
+    """Query values in the collection after the provided cursor"""
+    after: Cursor
+
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int
+
+    """Filters to apply to the results set when querying from the collection"""
+    filter: PlayHistoryFilter
+
+    """Sort order to apply to the collection"""
+    orderBy: [PlayHistoryOrderBy!]
+  ): PlayHistoryConnection
+}
+
+type UserConnection {
+  edges: [UserEdge!]!
+  pageInfo: PageInfo!
+}
+
+type UserDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [User!]!
+}
+
+type UserEdge {
+  cursor: String!
+  node: User!
+}
+
+type UserEpisodeProgress implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  userId: UUID!
+  episodeId: UUID!
+  progressMs: Int!
+  lastPlayedAt: Datetime!
+  user: User
+  episode: Episode
+}
+
+type UserEpisodeProgressConnection {
+  edges: [UserEpisodeProgressEdge!]!
+  pageInfo: PageInfo!
+}
+
+type UserEpisodeProgressDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [UserEpisodeProgress!]!
+}
+
+type UserEpisodeProgressEdge {
+  cursor: String!
+  node: UserEpisodeProgress!
+}
+
+input UserEpisodeProgressFilter {
+  userId: UUIDFilter
+  episodeId: UUIDFilter
+  progressMs: IntFilter
+  lastPlayedAt: DatetimeFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [UserEpisodeProgressFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [UserEpisodeProgressFilter!]
+
+  """Negates a filter"""
+  not: UserEpisodeProgressFilter
+}
+
+input UserEpisodeProgressInsertInput {
+  userId: UUID
+  episodeId: UUID
+  progressMs: Int
+  lastPlayedAt: Datetime
+}
+
+type UserEpisodeProgressInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [UserEpisodeProgress!]!
+}
+
+input UserEpisodeProgressOrderBy {
+  userId: OrderByDirection
+  episodeId: OrderByDirection
+  progressMs: OrderByDirection
+  lastPlayedAt: OrderByDirection
+}
+
+input UserEpisodeProgressUpdateInput {
+  userId: UUID
+  episodeId: UUID
+  progressMs: Int
+  lastPlayedAt: Datetime
+}
+
+type UserEpisodeProgressUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [UserEpisodeProgress!]!
+}
+
+input UserFilter {
+  uid: UUIDFilter
+  username: StringFilter
+  email: StringFilter
+  displayName: StringFilter
+  avatarUrl: StringFilter
+  subscriptionTier: subscription_tierFilter
+  region: StringFilter
+  favoriteArtists: StringListFilter
+  favoriteGenres: StringListFilter
+  createdAt: DatetimeFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [UserFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [UserFilter!]
+
+  """Negates a filter"""
+  not: UserFilter
+}
+
+input UserInsertInput {
+  uid: UUID
+  username: String
+  email: String
+  displayName: String
+  avatarUrl: String
+  subscriptionTier: subscription_tier
+  region: String
+  favoriteArtists: [String]
+  favoriteGenres: [String]
+  createdAt: Datetime
+}
+
+type UserInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [User!]!
+}
+
+input UserOrderBy {
+  uid: OrderByDirection
+  username: OrderByDirection
+  email: OrderByDirection
+  displayName: OrderByDirection
+  avatarUrl: OrderByDirection
+  subscriptionTier: OrderByDirection
+  region: OrderByDirection
+  createdAt: OrderByDirection
+}
+
+type UserSettings implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  userId: UUID!
+  isPremium: Boolean!
+  theme: String!
+  parentalControlsEnabled: Boolean!
+  notificationsEnabled: Boolean!
+  appsDevicesEnabled: Boolean!
+  offlineMode: Boolean!
+  stripeCustomerId: String
+  user: User
+}
+
+type UserSettingsConnection {
+  edges: [UserSettingsEdge!]!
+  pageInfo: PageInfo!
+}
+
+type UserSettingsDeleteResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [UserSettings!]!
+}
+
+type UserSettingsEdge {
+  cursor: String!
+  node: UserSettings!
+}
+
+input UserSettingsFilter {
+  userId: UUIDFilter
+  isPremium: BooleanFilter
+  theme: StringFilter
+  parentalControlsEnabled: BooleanFilter
+  notificationsEnabled: BooleanFilter
+  appsDevicesEnabled: BooleanFilter
+  offlineMode: BooleanFilter
+  stripeCustomerId: StringFilter
+  nodeId: IDFilter
+
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [UserSettingsFilter!]
+
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [UserSettingsFilter!]
+
+  """Negates a filter"""
+  not: UserSettingsFilter
+}
+
+input UserSettingsInsertInput {
+  userId: UUID
+  isPremium: Boolean
+  theme: String
+  parentalControlsEnabled: Boolean
+  notificationsEnabled: Boolean
+  appsDevicesEnabled: Boolean
+  offlineMode: Boolean
+  stripeCustomerId: String
+}
+
+type UserSettingsInsertResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [UserSettings!]!
+}
+
+input UserSettingsOrderBy {
+  userId: OrderByDirection
+  isPremium: OrderByDirection
+  theme: OrderByDirection
+  parentalControlsEnabled: OrderByDirection
+  notificationsEnabled: OrderByDirection
+  appsDevicesEnabled: OrderByDirection
+  offlineMode: OrderByDirection
+  stripeCustomerId: OrderByDirection
+}
+
+input UserSettingsUpdateInput {
+  userId: UUID
+  isPremium: Boolean
+  theme: String
+  parentalControlsEnabled: Boolean
+  notificationsEnabled: Boolean
+  appsDevicesEnabled: Boolean
+  offlineMode: Boolean
+  stripeCustomerId: String
+}
+
+type UserSettingsUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [UserSettings!]!
+}
+
+input UserUpdateInput {
+  uid: UUID
+  username: String
+  email: String
+  displayName: String
+  avatarUrl: String
+  subscriptionTier: subscription_tier
+  region: String
+  favoriteArtists: [String]
+  favoriteGenres: [String]
+  createdAt: Datetime
+}
+
+type UserUpdateResponse {
+  """Count of the records impacted by the mutation"""
+  affectedCount: Int!
+
+  """Array of records impacted by the mutation"""
+  records: [User!]!
+}
+
+"""A universally unique identifier"""
+scalar UUID
+
+"""
+Boolean expression comparing fields on type "UUID"
+"""
+input UUIDFilter {
+  eq: UUID
+  in: [UUID!]
+  is: FilterIs
+  neq: UUID
+}
+
+"""
+Boolean expression comparing fields on type "UUIDList"
+"""
+input UUIDListFilter {
+  containedBy: [UUID!]
+  contains: [UUID!]
+  eq: [UUID!]
+  is: FilterIs
+  overlaps: [UUID!]
+}
+

@@ -9,8 +9,8 @@ import com.example.jetcaster.tv.model.CategorySelection
 import com.example.jetcaster.tv.model.CategorySelectionList
 import com.example.jetcaster.tv.model.PodcastList
 import com.musically.studio.data.repository.DataConnectRepository
-import com.musically.studio.dataconnect.GetCategoriesQuery
-import com.musically.studio.dataconnect.GetPodcastsQuery
+import com.musically.studio.network.MaveCategory
+import com.musically.studio.network.MavePodcast
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -48,12 +48,14 @@ class SearchScreenViewModel @Inject constructor(
 
     @OptIn(ExperimentalCoroutinesApi::class)
     private val searchResultFlow = searchConditionFlow.flatMapLatest { condition ->
-        dataConnectRepository.getPodcasts().map { list ->
-            val mapped = list.map { it.toPodcastInfo() }
-            if (condition.keyword.isNotBlank()) {
-                mapped.filter { it.title.contains(condition.keyword, ignoreCase = true) }
-            } else {
-                mapped
+        if (condition.keyword.isNotBlank()) {
+            kotlinx.coroutines.flow.flow {
+                val list = dataConnectRepository.searchPodcasts(condition.keyword)
+                emit(list.map { it.toPodcastInfo() })
+            }
+        } else {
+            dataConnectRepository.getPodcasts().map { list ->
+                list.map { it.toPodcastInfo() }
             }
         }
     }.stateIn(
@@ -109,15 +111,15 @@ class SearchScreenViewModel @Inject constructor(
         }
     }
 
-    private fun GetPodcastsQuery.Data.ShowsItem.toPodcastInfo() = PodcastInfo(
+    private fun MavePodcast.toPodcastInfo() = PodcastInfo(
         uri = id,
-        title = title,
+        title = name,
         author = publisher,
-        imageUrl = coverUrl ?: "",
+        imageUrl = imageUrl ?: "",
         description = description ?: "",
     )
 
-    private fun GetCategoriesQuery.Data.CategoriesItem.toCategoryInfo() = CategoryInfo(
+    private fun MaveCategory.toCategoryInfo() = CategoryInfo(
         id = id,
         name = name,
     )

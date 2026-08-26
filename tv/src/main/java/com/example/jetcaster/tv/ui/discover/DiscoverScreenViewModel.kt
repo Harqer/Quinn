@@ -10,8 +10,9 @@ import com.example.jetcaster.tv.model.CategoryInfoList
 import com.example.jetcaster.tv.model.EpisodeList
 import com.example.jetcaster.tv.model.PodcastList
 import com.musically.studio.data.repository.DataConnectRepository
-import com.musically.studio.dataconnect.GetCategoriesQuery
-import com.musically.studio.dataconnect.GetPodcastsQuery
+import com.musically.studio.network.MaveCategory
+import com.musically.studio.network.MavePodcast
+import com.musically.studio.network.MaveEpisode
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -52,7 +53,9 @@ class DiscoverScreenViewModel @Inject constructor(
         list.map { it.toPodcastInfo() }
     }
 
-    private val latestEpisodeFlow = flowOf(emptyList<PlayerEpisode>())
+    private val latestEpisodeFlow = dataConnectRepository.getLatestEpisodes().map { list ->
+        list.map { it.toPlayerEpisode() }
+    }
 
     val uiState = combine(
         categoryListFlow,
@@ -84,17 +87,37 @@ class DiscoverScreenViewModel @Inject constructor(
         episodePlayer.play(playerEpisode)
     }
 
-    private fun GetPodcastsQuery.Data.ShowsItem.toPodcastInfo() = PodcastInfo(
+    private fun MavePodcast.toPodcastInfo() = PodcastInfo(
         uri = id,
-        title = title,
+        title = name,
         author = publisher,
-        imageUrl = coverUrl ?: "",
+        imageUrl = imageUrl ?: "",
         description = description ?: "",
     )
 
-    private fun GetCategoriesQuery.Data.CategoriesItem.toCategoryInfo() = CategoryInfo(
+    private fun MaveCategory.toCategoryInfo() = CategoryInfo(
         id = id,
         name = name,
+    )
+
+    private fun MaveEpisode.toPlayerEpisode() = PlayerEpisode(
+        podcastInfo = com.musically.studio.ui.jetcaster.core.model.PodcastInfo(
+            uri = show.id,
+            title = show.name,
+            author = show.publisher,
+            imageUrl = show.imageUrl ?: "",
+            description = show.description ?: ""
+        ),
+        episodeInfo = com.musically.studio.ui.jetcaster.core.model.EpisodeInfo(
+            uri = id,
+            podcastUri = show.id,
+            title = title,
+            summary = description ?: "",
+            published = java.time.OffsetDateTime.now(),
+            duration = java.time.Duration.ofMillis(durationMs),
+            author = show.publisher,
+            mediaUrls = listOfNotNull(audioUrl)
+        )
     )
 }
 

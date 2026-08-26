@@ -5,6 +5,8 @@
 
 package com.musically.studio.ui.screens
 
+import androidx.compose.material3.MaterialTheme
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -21,9 +23,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.musically.studio.ui.*
 import com.musically.studio.ui.MainViewModel
-import com.musically.studio.ui.components.molecules.*
-import com.musically.studio.ui.components.organisms.*
 import kotlinx.coroutines.launch
+import com.musically.studio.ui.components.feed.ChatBubble
+import com.musically.studio.ui.components.core.ThinkingBubble
+import com.musically.studio.ui.components.media.EmptySessionState
+import com.musically.studio.ui.components.media.SessionWaitingState
+import com.musically.studio.ui.components.media.LiveSessionBottomBar
+import com.musically.studio.ui.components.media.LiveSessionTopBar
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -40,6 +47,8 @@ fun LiveSessionScreen(
     val generatedPrompts by viewModel.generatedPrompts.collectAsStateWithLifecycle()
     val isWearableConnected by viewModel.isWearableConnected.collectAsStateWithLifecycle()
     val isWearableStreamingEnabled by viewModel.isWearableFrameStreamingEnabled.collectAsStateWithLifecycle()
+    val wearableConnectionStatus by viewModel.wearableConnectionStatus.collectAsStateWithLifecycle()
+    val wearableBatteryLevel by viewModel.wearableBatteryLevel.collectAsStateWithLifecycle()
     val messages = viewModel.messages
 
     var inputText by remember { mutableStateOf("") }
@@ -64,7 +73,7 @@ fun LiveSessionScreen(
     }
 
     val backgroundGradient = Brush.verticalGradient(
-        colors = listOf(com.musically.studio.ui.theme.MaveGray800, com.musically.studio.ui.theme.MaveBackgroundVariant5, com.musically.studio.ui.theme.MaveGray850)
+        colors = listOf(androidx.compose.material3.MaterialTheme.colorScheme.surfaceVariant, androidx.compose.material3.MaterialTheme.colorScheme.surfaceVariant, androidx.compose.material3.MaterialTheme.colorScheme.surfaceVariant)
     )
 
     Scaffold(
@@ -77,6 +86,8 @@ fun LiveSessionScreen(
                 isLiveSessionActive = isLiveSessionActive,
                 isWearableConnected = isWearableConnected,
                 isWearableStreamingEnabled = isWearableStreamingEnabled,
+                wearableConnectionStatus = wearableConnectionStatus,
+                wearableBatteryLevel = wearableBatteryLevel,
                 generatedPrompts = generatedPrompts,
                 onNavigateBack = onNavigateBack,
                 onMoreOptionsClick = onMoreOptionsClick
@@ -109,9 +120,8 @@ fun LiveSessionScreen(
                         isRefreshing = isRefreshing,
                         onRefresh = { 
                             isRefreshing = true
-                            // TODO: Add refresh history logic to viewModel
                             coroutineScope.launch { 
-                                kotlinx.coroutines.delay(1000)
+                                viewModel.refreshLiveSessionHistory()
                                 isRefreshing = false 
                             }
                         },

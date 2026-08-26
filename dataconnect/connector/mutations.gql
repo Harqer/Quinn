@@ -188,7 +188,7 @@ mutation SeedAIPreset(
   $promptFragment: String!,
   $imageUrl: String
 ) @auth(level: PUBLIC) {
-  aIPreset_insert(data: {
+  aiPreset_insert(data: {
     name: $name,
     promptFragment: $promptFragment,
     imageUrl: $imageUrl,
@@ -333,5 +333,26 @@ mutation SaveUserEpisodeProgress(
     userUid_expr: "auth.uid",
     episodeId: $episodeId,
     progressMs: $progressMs
+  })
+}
+
+mutation AddChatMessage(
+  $userId: String!,
+  $sender: String!,
+  $text: String!
+) @auth(level: USER) {
+  chatMessage_insert(data: {
+    userUid: $userId,
+    sender: $sender,
+    text: $text
+  })
+}
+
+mutation RecordPlay(
+  $trackId: String!
+) @auth(level: USER) {
+  playHistory_insert(data: {
+    userUid_expr: "auth.uid",
+    trackId: $trackId
   })
 }

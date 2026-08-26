@@ -1,15 +1,15 @@
 import React from 'react';
-import { Carousel } from '../../components/organisms/Carousel';
+import { Carousel } from '../../components/media/Carousel';
 import { useNavigate } from '../../App';
 import { useAppContext } from '../../contexts/AppContext';
 import { logger } from '../../lib/logger';
-import { Typography } from '../../components/atoms/Typography';
-import { Icon } from '../../components/atoms/Icon';
+import { Typography } from '../../components/core/Typography';
+import { Icon } from '../../components/core/Icon';
 import { useTracks } from '../../hooks/useTracks';
 import { getAuth } from 'firebase/auth';
-import { Shimmer } from '../../components/atoms/Shimmer';
+import { Shimmer } from '../../components/core/Shimmer';
 import maveLogoDark from '../../assets/mave_brand_dark.png';
-import { ErrorAlert } from '../../components/molecules/ErrorAlert';
+import { ErrorAlert } from '../../components/core/ErrorAlert';
 import { usePlayerContext } from '../../contexts/PlayerContext';
 
 export const HomeScreen: React.FC = () => {

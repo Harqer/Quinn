@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Typography } from '../../components/atoms/Typography';
-import { Icon } from '../../components/atoms/Icon';
-import { TrackListItem } from '../../components/molecules/TrackListItem';
-import { EmptyState } from '../../components/molecules/EmptyState';
-import { ErrorAlert } from '../../components/molecules/ErrorAlert';
-import { TrackListSkeleton } from '../../components/molecules/TrackListSkeleton';
+import { Typography } from '../../components/core/Typography';
+import { Icon } from '../../components/core/Icon';
+import { TrackListItem } from '../../components/media/TrackListItem';
+import { EmptyState } from '../../components/core/EmptyState';
+import { ErrorAlert } from '../../components/core/ErrorAlert';
+import { TrackListSkeleton } from '../../components/media/TrackListSkeleton';
 import { useAppContext } from '../../contexts/AppContext';
 import { logger } from "../../lib/logger";
 import { musicService, Track } from '../../services/MusicService';

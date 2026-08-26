@@ -18,9 +18,7 @@ import androidx.activity.compose.LocalActivity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.google.firebase.FirebaseException
-import com.google.firebase.auth.PhoneAuthCredential
-import com.google.firebase.auth.PhoneAuthProvider
+
 import com.musically.studio.ui.MainViewModel
 import com.musically.studio.ui.enrollMfaPhoneNumber
 import com.musically.studio.ui.verifyMfaCodeAndEnroll
@@ -91,24 +89,15 @@ fun MfaEnrollmentScreen(
                     onClick = {
                         isSending = true
                         error = null
-                        viewModel.enrollMfaPhoneNumber(phoneNumber, context, object : PhoneAuthProvider.OnVerificationStateChangedCallbacks() {
-                            override fun onVerificationCompleted(credential: PhoneAuthCredential) {
-                                // Handled automatically on some devices
+                        viewModel.enrollMfaPhoneNumber(phoneNumber) { success, factorIdOrError ->
+                            isSending = false
+                            if (success) {
+                                // factorIdOrError is the factorId on success
+                                verificationId = factorIdOrError
+                            } else {
+                                error = factorIdOrError ?: "Failed to send code. Check the phone number and try again."
                             }
-
-                            override fun onVerificationFailed(e: FirebaseException) {
-                                isSending = false
-                                error = e.message
-                            }
-
-                            override fun onCodeSent(
-                                backendVerificationId: String,
-                                token: PhoneAuthProvider.ForceResendingToken
-                            ) {
-                                isSending = false
-                                verificationId = backendVerificationId
-                            }
-                        })
+                        }
                     },
                     modifier = Modifier.fillMaxWidth(),
                     enabled = !isSending && phoneNumber.isNotBlank()

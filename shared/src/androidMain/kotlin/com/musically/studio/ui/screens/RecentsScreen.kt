@@ -22,7 +22,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 import com.musically.studio.ui.MainViewModel
 import com.musically.studio.ui.playTrack
-import com.musically.studio.ui.components.molecules.RecentTrackItem
+import com.musically.studio.ui.components.media.RecentTrackItem
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.Icons
 

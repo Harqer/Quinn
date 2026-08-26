@@ -17,4 +17,5 @@
 
 <resources>
     <color name="ic_launcher_background">#121212</color>
+    <color name="light_purple">#FFECDCFF</color>
 </resources>

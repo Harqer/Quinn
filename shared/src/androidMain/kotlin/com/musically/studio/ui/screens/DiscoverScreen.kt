@@ -4,6 +4,7 @@
  */
 
 package com.musically.studio.ui.screens
+import com.musically.studio.ui.components.media.featuredPlaylistsSection
 import androidx.compose.material3.MaterialTheme
 
 import androidx.compose.foundation.background
@@ -27,19 +28,19 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.musically.studio.ui.MainViewModel
 import com.musically.studio.ui.*
 import com.musically.studio.ui.theme.FormFactorPreviews
-import com.musically.studio.ui.components.atoms.MaveLogo
-import com.musically.studio.ui.components.atoms.MaveTextField
-import com.musically.studio.ui.components.atoms.MaveButton
-import com.musically.studio.ui.components.organisms.DiscoverCategoriesGrid
-import com.musically.studio.ui.components.organisms.FreshReleasesSection
-import com.musically.studio.ui.components.organisms.TooltipTourOverlay
-import com.musically.studio.ui.components.organisms.featuredPlaylistsSection
+import com.musically.studio.ui.components.core.MaveLogo
+import com.musically.studio.ui.components.core.MaveTextField
+import com.musically.studio.ui.components.core.MaveButton
+import com.musically.studio.ui.components.camera.DiscoverCategoriesGrid
+import com.musically.studio.ui.components.core.FreshReleasesSection
+import com.musically.studio.ui.components.core.TooltipTourOverlay
+import com.musically.studio.ui.components.auth.UserAvatarButton
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DiscoverScreen(
     viewModel: MainViewModel,
-    isWearableConnected: Boolean = false,
     onNavigateToSettings: () -> Unit = {},
     onNavigateToLibrary: () -> Unit = {},
     onNavigateToDevices: () -> Unit = {},
@@ -56,6 +57,8 @@ fun DiscoverScreen(
     val categories by viewModel.categories.collectAsStateWithLifecycle()
     val playlists by viewModel.playlists.collectAsStateWithLifecycle()
     val errorMessage by viewModel.catalogErrorMessage.collectAsStateWithLifecycle()
+    val wearableStatus by viewModel.wearableConnectionStatus.collectAsStateWithLifecycle()
+    val isWearableConnected = wearableStatus == "Connected"
     var searchQuery by remember { mutableStateOf("") }
     val hasSeenTooltipTour by viewModel.hasSeenTooltipTour.collectAsStateWithLifecycle()
     val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
@@ -77,11 +80,22 @@ fun DiscoverScreen(
                     title = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             MaveLogo(size = 100)
+                            if (isWearableConnected) {
+                                androidx.compose.foundation.layout.Spacer(modifier = Modifier.width(8.dp))
+                                androidx.compose.material3.AssistChip(
+                                    onClick = { },
+                                    label = { Text("Glasses Connected", style = MaterialTheme.typography.labelSmall) },
+                                    colors = androidx.compose.material3.AssistChipDefaults.assistChipColors(
+                                        containerColor = MaterialTheme.colorScheme.primaryContainer,
+                                        labelColor = MaterialTheme.colorScheme.onPrimaryContainer
+                                    )
+                                )
+                            }
                         }
                     },
                     navigationIcon = {
                         Box(modifier = Modifier.padding(start = 16.dp)) {
-                            com.musically.studio.ui.components.atoms.UserAvatarButton(
+                            com.musically.studio.ui.components.auth.UserAvatarButton(
                                 photoUrl = viewModel.getUserPhotoUrl(),
                                 displayName = viewModel.getUserDisplayName(),
                                 onClick = onNavigateToSettings

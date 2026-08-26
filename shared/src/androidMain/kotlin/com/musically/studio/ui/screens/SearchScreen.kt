@@ -25,9 +25,9 @@ import androidx.compose.ui.unit.dp
 import com.musically.studio.ui.MainViewModel
 import com.musically.studio.ui.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.musically.studio.ui.components.organisms.SearchCategoryGrid
-import com.musically.studio.ui.components.organisms.SearchResultsGrid
-import com.musically.studio.ui.components.organisms.SearchTopBar
+import com.musically.studio.ui.components.camera.SearchCategoryGrid
+import com.musically.studio.ui.components.camera.SearchResultsGrid
+import com.musically.studio.ui.components.feed.SearchTopBar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -42,16 +42,16 @@ fun SearchScreen(
     val categories by viewModel.categories.collectAsStateWithLifecycle()
 
     val colors = listOf(
-        com.musically.studio.ui.theme.MaveDeepOrange500, com.musically.studio.ui.theme.MaveGreen500, com.musically.studio.ui.theme.MavePink500, com.musically.studio.ui.theme.MaveBlue500,
-        com.musically.studio.ui.theme.MaveAmber500, com.musically.studio.ui.theme.MavePurple700, com.musically.studio.ui.theme.MaveCyanMaterial500, com.musically.studio.ui.theme.MaveLightGreen500,
-        com.musically.studio.ui.theme.MaveLime500, com.musically.studio.ui.theme.MaveOrange500, com.musically.studio.ui.theme.MaveDeepPurple500, com.musically.studio.ui.theme.MaveIndigo500
+        androidx.compose.ui.graphics.Color(0xFFFF5722), androidx.compose.ui.graphics.Color(0xFF4CAF50), androidx.compose.ui.graphics.Color(0xFFE91E63), androidx.compose.ui.graphics.Color(0xFF2196F3),
+        androidx.compose.ui.graphics.Color(0xFFFFC107), androidx.compose.ui.graphics.Color(0xFF7B1FA2), androidx.compose.ui.graphics.Color(0xFF00BCD4), androidx.compose.ui.graphics.Color(0xFF8BC34A),
+        androidx.compose.ui.graphics.Color(0xFFCDDC39), androidx.compose.ui.graphics.Color(0xFFFF9800), androidx.compose.ui.graphics.Color(0xFF673AB7), androidx.compose.ui.graphics.Color(0xFF3F51B5)
     )
 
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-        containerColor = com.musically.studio.ui.theme.MaveBackground,
+        containerColor = androidx.compose.material3.MaterialTheme.colorScheme.background,
         contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
             SearchTopBar(

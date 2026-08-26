@@ -1,0 +1,46 @@
+{
+  "domain": "Data Safety and Privacy",
+  "findings": [
+    {
+      "psl_constant": "AUDIO",
+      "policy_id": "data_safety_section",
+      "issue_summary": "User-Initiated Collection",
+      "severity": "IMPORTANT",
+      "files_involved": [
+        "app/src/main/java/com/musically/studio/MainActivity.kt",
+        "app/src/main/AndroidManifest.xml",
+        "app/src/main/java/com/musically/studio/auto/LyriaCarScreen.kt",
+        "app/src/main/java/com/musically/studio/appfunctions/MaveAppFunctionService.kt"
+      ],
+      "evidence": "MainActivity.kt:281-294 (checkPermissions) requests Manifest.permission.RECORD_AUDIO bundled with CAMERA/BLUETOOTH, and MainActivity.kt:72-82 sets permissionsGranted=true only after the microphone grant, gating wearable/voice features. AndroidManifest.xml:13 declares RECORD_AUDIO, line 10 declares FOREGROUND_SERVICE_MICROPHONE, and lines 40-44 define .WearableStreamingService with android:foregroundServiceType=\"camera|microphone|mediaPlayback\" while line 7 grants INTERNET. LyriaCarScreen.kt:23-31 shows the user tapping \"Talk\" triggers WearableStreamingService.startVoiceRecording(), and MaveAppFunctionService.kt:152-165 (startLiveSession) launches the same mic foreground service for a \"hands-free interactive voice session with the Genkit AI agent\". A microphone foreground-service voice session with a server-side AI agent means mic audio leaves the device to the developer's Genkit/Gemini backend once the user initiates the session. Caveat per evidentiary standard: the WearableStreamingService implementation body is not present in the audited snapshot, so the exact upload endpoint could not be inspected; destination classified first-party under the ambiguity mandate.",
+      "recommendation": "Declare this in the Play Store Data Safety form (Data type: Audio - 'Voice or sound recordings'; Collected: Yes; Purpose: App functionality), since user-initiated transfers are exempt from prominent disclosure but NOT exempt from declaration. Ensure recording begins only after the explicit RECORD_AUDIO runtime grant and only while the foreground service is active, and state voice-data retention/deletion terms in the privacy policy. Double-check the hidden WearableStreamingService upload path (TLS, payload retention) before submission.",
+      "is_transferred": true,
+      "user_initiated": true,
+      "is_third_party": false,
+      "prominent_disclosure_status": "EXEMPT",
+      "purpose": "App functionality",
+      "linked_to_user": true
+    },
+    {
+      "psl_constant": "APP_INTERACTIONS",
+      "policy_id": "data_safety_section",
+      "issue_summary": "Data Safety Compliant (Local-Only)",
+      "severity": "SUGGESTION",
+      "files_involved": [
+        "wear/src/main/java/com/example/jetcaster/ui/components/MediaContent.kt",
+        "wear/src/main/java/com/example/jetcaster/ui/latest_episodes/LatestEpisodesScreen.kt",
+        "wear/src/main/java/com/example/jetcaster/ui/podcast/PodcastDetailsScreen.kt",
+        "wear/src/main/java/com/example/jetcaster/WearApp.kt",
+        "wear/src/main/java/com/example/jetcaster/ui/JetcasterNavController.kt"
+      ],
+      "evidence": "MediaContent.kt:70-78: the FilledTonalButton onClick simply invokes onItemClick(episode) locally. LatestEpisodesScreen.kt:214-226 wires onItemClick to onPlayButtonClick() + onPlayEpisode(episode) (local playback via LatestEpisodeViewModel). PodcastDetailsScreen.kt:210-220 passes onEpisodeItemClick through to MediaContent; WearApp.kt:130 resolves it to navController.navigateToEpisode(it.episodeInfo.uri), which executes local in-app navigation via JetcasterNavController.kt:44 navigate(\"episode/$episodeUri\"). None of these tap signals reach any network, analytics, or logging sink: gradle/libs.versions.toml declares no analytics/ads/tracking SDK, no FirebaseAnalytics/logEvent calls exist in the modules, and the Timber CrashlyticsTree (MyApplication.kt:35-37, planted only after privacy-policy acceptance) receives no episode-click payloads. Interaction data stays on-device.",
+      "recommendation": "No action required for policy compliance: local-only UI interactions are exempt from Data Safety collection declarations and prominent disclosure. If an analytics SDK (e.g., Firebase Analytics) is added later, re-audit these onItemClick paths and declare App Interactions accordingly.",
+      "is_transferred": false,
+      "user_initiated": false,
+      "is_third_party": false,
+      "prominent_disclosure_status": "EXEMPT",
+      "purpose": "Local functionality only",
+      "linked_to_user": false
+    }
+  ]
+}

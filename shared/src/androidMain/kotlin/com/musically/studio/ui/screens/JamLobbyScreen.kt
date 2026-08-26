@@ -24,6 +24,9 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.musically.studio.network.GameMode
 import com.musically.studio.network.SessionStatus
+import com.musically.studio.ui.components.media.JamLobbyJoinOrganism
+import com.musically.studio.ui.components.media.JamLobbyRoomOrganism
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -66,7 +69,7 @@ fun JamLobbyScreen(
         ) {
             if (uiState.currentRoomCode == null) {
                 // Not in a room yet
-                com.musically.studio.ui.components.organisms.JamLobbyJoinOrganism(
+                com.musically.studio.ui.components.media.JamLobbyJoinOrganism(
                     isLoading = uiState.isLoading,
                     error = uiState.error,
                     onJoinGame = { pin -> viewModel.joinGame(pin) },
@@ -74,7 +77,7 @@ fun JamLobbyScreen(
                 )
             } else {
                 // In a room
-                com.musically.studio.ui.components.organisms.JamLobbyRoomOrganism(
+                com.musically.studio.ui.components.media.JamLobbyRoomOrganism(
                     roomCode = uiState.currentRoomCode ?: "",
                     gameMode = uiState.session?.gameMode ?: "",
                     triviaCategory = uiState.session?.triviaCategory ?: "All",

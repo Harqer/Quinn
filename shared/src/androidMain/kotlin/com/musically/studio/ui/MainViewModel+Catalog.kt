@@ -21,48 +21,22 @@ fun MainViewModel.searchCatalog(query: String) {
     }
     viewModelScope.launch {
         _isLoading.value = true
-        combine(
-            dataConnectRepository.searchTracks(query),
-            dataConnectRepository.searchPodcasts(query),
-            dataConnectRepository.searchAudiobooks(query)
-        ) { tracks, podcasts, audiobooks ->
-            val mappedTracks = tracks.map { item ->
-                MaveTrack(
-                    id = item.id,
-                    name = item.title,
-                    album = MaveAlbum(
-                        id = item.album?.id ?: "",
-                        name = item.album?.title ?: "",
-                        artists = listOf(
-                            MaveArtist(
-                                id = item.album?.primaryArtist?.id ?: "",
-                                name = item.album?.primaryArtist?.name ?: ""
-                            )
-                        ),
-                        images = listOf(
-                            MaveImage(url = item.coverUrl ?: "")
-                        )
-                    ),
-                    artists = listOf(
-                        MaveArtist(
-                            id = item.album?.primaryArtist?.id ?: "",
-                            name = item.album?.primaryArtist?.name ?: ""
-                        )
-                    ),
-                    audioUrl = item.audioUrl ?: ""
-                )
-            }
+        try {
+            val tracks = dataConnectRepository.searchTracks(query)
+            val podcasts = dataConnectRepository.searchPodcasts(query)
+            val audiobooks = dataConnectRepository.searchAudiobooks(query)
+
             val mappedPodcasts = podcasts.map { item ->
                 MaveTrack(
                     id = item.id,
-                    name = item.title,
+                    name = item.name,
                     album = MaveAlbum(
                         id = item.id,
                         name = "Podcast",
-                        artists = listOf(MaveArtist(id = "publisher", name = item.publisher ?: "Unknown")),
-                        images = listOf(MaveImage(url = item.coverUrl ?: ""))
+                        artists = listOf(MaveArtist(id = "publisher", name = item.publisher)),
+                        images = listOf(MaveImage(url = item.imageUrl ?: ""))
                     ),
-                    artists = listOf(MaveArtist(id = "publisher", name = item.publisher ?: "Unknown")),
+                    artists = listOf(MaveArtist(id = "publisher", name = item.publisher)),
                     audioUrl = ""
                 )
             }
@@ -73,16 +47,17 @@ fun MainViewModel.searchCatalog(query: String) {
                     album = MaveAlbum(
                         id = item.id,
                         name = "Audiobook",
-                        artists = listOf(MaveArtist(id = item.author?.id ?: "", name = item.author?.name ?: "Unknown")),
-                        images = listOf(MaveImage(url = item.coverUrl ?: ""))
+                        artists = listOf(MaveArtist(id = "author", name = item.author)),
+                        images = listOf(MaveImage(url = item.imageUrl ?: ""))
                     ),
-                    artists = listOf(MaveArtist(id = item.author?.id ?: "", name = item.author?.name ?: "Unknown")),
-                    audioUrl = ""
+                    artists = listOf(MaveArtist(id = "author", name = item.author)),
+                    audioUrl = item.audioUrl
                 )
             }
-            mappedTracks + mappedPodcasts + mappedAudiobooks
-        }.collect { combinedResults ->
-            _searchResults.value = combinedResults
+            _searchResults.value = tracks + mappedPodcasts + mappedAudiobooks
+        } catch (e: Exception) {
+            _searchResults.value = emptyList()
+        } finally {
             _isLoading.value = false
         }
     }

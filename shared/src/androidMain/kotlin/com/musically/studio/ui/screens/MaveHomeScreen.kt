@@ -5,6 +5,8 @@
 
 package com.musically.studio.ui.screens
 
+import androidx.compose.material3.MaterialTheme
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -23,9 +25,13 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.musically.studio.ui.MainViewModel
 import com.musically.studio.ui.*
-import com.musically.studio.ui.components.organisms.*
-import com.musically.studio.ui.components.molecules.MediaCard
-import com.musically.studio.ui.components.organisms.MediaCarousel
+import com.musically.studio.ui.components.media.MediaCard
+import com.musically.studio.ui.components.media.MediaCarousel
+import com.musically.studio.ui.components.feed.HomeLoadingOrganism
+import com.musically.studio.ui.components.feed.HomeSuccessOrganism
+import com.musically.studio.ui.components.feed.HomeErrorOrganism
+import com.musically.studio.ui.components.feed.MaveHomeTopBar
+
 // Note: DataConnect is accessed via ViewModel, not directly from the UI layer.
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -54,7 +60,7 @@ fun MaveHomeScreen(
     val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
     val errorMessage by viewModel.catalogErrorMessage.collectAsStateWithLifecycle()
 
-    var homeSections by remember { mutableStateOf(emptyList<com.musically.studio.dataconnect.ListHomeSectionsQuery.Data.HomeSectionsItem>()) }
+    var homeSections by remember { mutableStateOf(emptyList<com.musically.studio.network.MaveHomeSection>()) }
 
     LaunchedEffect(Unit) {
         viewModel.fetchUserTracks()

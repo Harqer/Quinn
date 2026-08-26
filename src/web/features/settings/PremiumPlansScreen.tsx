@@ -1,43 +1,39 @@
 import React, { useState } from 'react';
 import { useNavigate } from '../../App';
-import { getAuth } from 'firebase/auth';
+import { supabase } from '../../lib/supabase';
 
 export const PremiumPlansScreen: React.FC = () => {
   const navigate = useNavigate();
-  const auth = getAuth();
   const [loadingTier, setLoadingTier] = useState<string | null>(null);
 
   const handleSubscribe = async (tier: string) => {
     try {
       setLoadingTier(tier);
-      const user = auth.currentUser;
-      if (!user) {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
         navigate('login');
         return;
       }
-      const token = await user.getIdToken();
-      
       const res = await fetch('/api/stripe/checkout-session', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
+          Authorization: `Bearer ${session.access_token}`,
         },
-        body: JSON.stringify({ 
+        body: JSON.stringify({
           returnUrl: window.location.origin + '/settings',
-          tier 
-        })
+          tier,
+        }),
       });
-      
       const data = await res.json();
       if (data.url) {
         window.location.href = data.url;
       } else {
-        alert("Failed to start checkout");
+        alert(data.error ?? 'Failed to start checkout');
       }
     } catch (e) {
-      console.error(e);
-      alert("Error starting checkout");
+      console.error('[PremiumPlans] checkout error:', e);
+      alert('Error starting checkout. Please try again.');
     } finally {
       setLoadingTier(null);
     }

@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.progressSemantics
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -56,7 +57,7 @@ import kotlin.math.max
 @Composable
 fun Loading(
     modifier: Modifier = Modifier,
-    message: String = "Stub",
+    message: String = stringResource(R.string.message_loading),
     contentAlignment: Alignment = Alignment.Center,
     style: TextStyle = MaterialTheme.typography.displaySmall,
 ) {

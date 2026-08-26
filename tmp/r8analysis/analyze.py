@@ -41,9 +41,9 @@ def analyze(path):
     ]
     for line in result:
         print(line)
-    with open("tmp/r8analysis/analysis_result.txt", "w") as f:
+    with open("analysis_result.txt", "w") as f:
         f.write("\n".join(result))
 
 if __name__ == "__main__":
-    path = sys.argv[1] if len(sys.argv) > 1 else "tmp/r8analysis/keepruleradius.json"
+    path = sys.argv[1] if len(sys.argv) > 1 else "keepruleradius.json"
     analyze(path)

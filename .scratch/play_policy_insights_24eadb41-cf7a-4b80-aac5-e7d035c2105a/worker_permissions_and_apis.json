@@ -1,0 +1,54 @@
+{
+  "domain": "Permissions and APIs",
+  "findings": [
+    {
+      "policy_id": "location_access_policy",
+      "issue_summary": "The app obtains foreground location for concert search, but the apparent disclosure implementation only logs a message and marks the disclosure as seen; it does not present a user-facing prominent disclosure before collection.",
+      "severity": "IMPORTANT",
+      "files_involved": [
+        "/home/shaolin/lyria/app/src/main/AndroidManifest.xml",
+        "/home/shaolin/lyria/shared/src/androidMain/kotlin/com/musically/studio/location/LocationManager.kt",
+        "/home/shaolin/lyria/shared/src/androidMain/kotlin/com/musically/studio/ui/MainViewModel+Concerts.kt"
+      ],
+      "evidence": "AndroidManifest.xml requests ACCESS_COARSE_LOCATION. LocationManager.kt calls FusedLocationProviderClient.getCurrentLocation with PRIORITY_BALANCED_POWER_ACCURACY, and MainViewModel+Concerts.kt invokes it for fetchConcertsNearMe. The same file says a prominent disclosure dialog would be shown in a real UI, but only logs and persists has_seen_location_disclosure.",
+      "recommendation": "Show a real prominent in-app disclosure that clearly explains the location data collected and why, before requesting or accessing location, then request only the minimum foreground scope needed. Do not mark consent/disclosure complete without an actual user-visible flow."
+    },
+    {
+      "policy_id": "exact_alarm_policy",
+      "issue_summary": "The music and podcast app declares SCHEDULE_EXACT_ALARM even though its reminder feature uses an inexact repeating alarm and does not require precise timing.",
+      "severity": "IMPORTANT",
+      "files_involved": [
+        "/home/shaolin/lyria/app/src/main/AndroidManifest.xml",
+        "/home/shaolin/lyria/shared/src/androidMain/kotlin/com/musically/studio/notifications/NotificationReminderManager.kt"
+      ],
+      "evidence": "AndroidManifest.xml requests android.permission.SCHEDULE_EXACT_ALARM. NotificationReminderManager.scheduleDailyReminder() schedules a daily music/podcast notification with AlarmManager.setInexactRepeating, so the declared exact-alarm access is not used or justified by a down-to-the-second core function.",
+      "recommendation": "Remove SCHEDULE_EXACT_ALARM from the manifest. Keep the existing inexact repeating alarm or migrate the time-insensitive daily reminder to WorkManager if appropriate."
+    },
+    {
+      "policy_id": "foreground_services_policy",
+      "issue_summary": "Foreground services are declared and used for wearable camera, microphone, and media playback streaming; Play Console foreground-service declarations are therefore required for the declared service types.",
+      "severity": "SUGGESTION",
+      "files_involved": [
+        "/home/shaolin/lyria/app/src/main/AndroidManifest.xml",
+        "/home/shaolin/lyria/shared/src/androidMain/kotlin/com/musically/studio/WearableStreamingService.kt",
+        "/home/shaolin/lyria/shared/src/androidMain/kotlin/com/musically/studio/ui/MainViewModel+Wearable.kt",
+        "/home/shaolin/lyria/app/src/main/java/com/musically/studio/appfunctions/MaveAppFunctionService.kt"
+      ],
+      "evidence": "The manifest declares WearableStreamingService with camera|microphone|mediaPlayback and PlaybackService with mediaPlayback. WearableStreamingService calls startForeground with matching service-type flags and builds an ongoing user-facing notification; MainViewModel+Wearable.kt and MaveAppFunctionService.kt start the wearable service.",
+      "recommendation": "Complete the required Play Console Foreground Service declarations for each type used, with the functional description, user impact evidence, and specific use case. Keep the manifest types aligned with actual wearable streaming and playback behavior."
+    },
+    {
+      "policy_id": "audio_recording_policy",
+      "issue_summary": "The app requests broad RECORD_AUDIO access and uses AudioRecord in a foreground wearable service for voice capture, including a continuous read loop while recording is active.",
+      "severity": "IMPORTANT",
+      "files_involved": [
+        "/home/shaolin/lyria/app/src/main/AndroidManifest.xml",
+        "/home/shaolin/lyria/shared/src/androidMain/kotlin/com/musically/studio/WearableStreamingService.kt",
+        "/home/shaolin/lyria/shared/src/androidMain/kotlin/com/musically/studio/ui/MainViewModel+Wearable.kt",
+        "/home/shaolin/lyria/app/src/main/java/com/musically/studio/appfunctions/MaveAppFunctionService.kt"
+      ],
+      "evidence": "AndroidManifest.xml requests RECORD_AUDIO. WearableStreamingService starts AudioRecord only through startVoiceRecording(), reads microphone PCM data in a while (isRecording) loop, emits encoded audio frames, and stops/releases the recorder in stopAudioRecording(). MainViewModel+Wearable.kt maps a speak interaction to recordVoice, while MaveAppFunctionService starts the foreground service and voice recording. The service has an ongoing notification, so the evidence supports a visible user-facing session rather than an unprompted hidden recorder.",
+      "recommendation": "Constrain microphone capture to a clearly user-initiated, time-bounded voice session and maintain an unmistakable recording indicator. For temporary voice input on target SDK 37, evaluate the Android Microphone Button/system-managed API; otherwise ensure the permission request and in-app disclosure explicitly explain live audio capture and transmission."
+    }
+  ]
+}

@@ -8,8 +8,8 @@ import com.musically.studio.ui.jetcaster.core.model.PodcastInfo
 import com.musically.studio.ui.jetcaster.core.player.EpisodePlayer
 import com.musically.studio.ui.jetcaster.core.player.model.PlayerEpisode
 import com.musically.studio.data.repository.DataConnectRepository
-import com.musically.studio.dataconnect.GetPodcastsQuery
-import com.musically.studio.dataconnect.GetEpisodesForShowQuery
+import com.musically.studio.network.MavePodcast
+import com.musically.studio.network.MaveEpisode
 import com.google.android.horologist.annotations.ExperimentalHorologistApi
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -62,27 +62,27 @@ class PodcastDetailsViewModel @Inject constructor(
     }
 }
 
-private fun GetPodcastsQuery.Data.ShowsItem.toPodcastInfo() = PodcastInfo(
+private fun MavePodcast.toPodcastInfo() = PodcastInfo(
     uri = id,
-    title = title,
+    title = name,
     author = publisher,
-    imageUrl = coverUrl ?: "",
+    imageUrl = imageUrl ?: "",
     description = description ?: "",
     isSubscribed = true
 )
 
-private fun GetEpisodesForShowQuery.Data.EpisodesItem.toPlayerEpisode(show: GetPodcastsQuery.Data.ShowsItem) = PlayerEpisode(
+private fun MaveEpisode.toPlayerEpisode(show: MavePodcast) = PlayerEpisode(
     podcastInfo = show.toPodcastInfo(),
     episodeInfo = com.musically.studio.ui.jetcaster.core.model.EpisodeInfo(
         uri = id,
         podcastUri = show.id,
         title = title,
-        subTitle = show.title,
+        subTitle = show.name,
         summary = description ?: "",
         author = show.publisher,
         published = OffsetDateTime.now(),
-        duration = Duration.ofMillis(durationMs.toLong()),
-        mediaUrls = listOf(audioUrl),
+        duration = Duration.ofMillis(durationMs),
+        mediaUrls = listOfNotNull(audioUrl),
     )
 )
 

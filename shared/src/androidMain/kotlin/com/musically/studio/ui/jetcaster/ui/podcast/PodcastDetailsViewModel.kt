@@ -11,12 +11,15 @@ import androidx.lifecycle.viewModelScope
 import com.musically.studio.ui.jetcaster.core.model.EpisodeInfo
 import com.musically.studio.ui.jetcaster.core.model.PodcastInfo
 import com.musically.studio.ui.jetcaster.core.player.model.PlayerEpisode
-import com.musically.studio.dataconnect.instance
-import com.musically.studio.dataconnect.execute
+// removed dataconnect imports
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import dagger.hilt.android.lifecycle.HiltViewModel
+import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.postgrest.postgrest
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import javax.inject.Inject
 import com.musically.studio.ui.jetcaster.core.player.EpisodePlayer
 import com.musically.studio.data.repository.DataConnectRepository
@@ -31,7 +34,8 @@ sealed interface PodcastUiState {
 @HiltViewModel
 class PodcastDetailsViewModel @Inject constructor(
     private val episodePlayer: EpisodePlayer,
-    private val dataConnectRepository: DataConnectRepository
+    private val dataConnectRepository: DataConnectRepository,
+    private val supabaseClient: SupabaseClient
 ) : ViewModel() {
     private val _state = MutableStateFlow<PodcastUiState>(PodcastUiState.Loading)
     val state: StateFlow<PodcastUiState> = _state
@@ -44,29 +48,35 @@ class PodcastDetailsViewModel @Inject constructor(
 
         viewModelScope.launch {
             try {
-                // Get Podcast (Show) info
-                val showRes = com.musically.studio.dataconnect.DefaultConnector.instance.getEpisode.execute(id = podcastUri)
-                val showData = showRes.data.episode?.show
-                
-                // Get Episodes for Show
-                val episodesRes = com.musically.studio.dataconnect.DefaultConnector.instance.getEpisodesForShow.execute(showId = podcastUri)
-                
+                // Fetch real podcast data from Supabase
+                val response = supabaseClient.postgrest["podcasts"].select {
+                    filter {
+                        eq("uri", podcastUri)
+                    }
+                }.decodeSingleOrNull<JsonObject>()
+
                 val podcastInfo = PodcastInfo(
                     uri = podcastUri,
-                    title = showData?.title ?: "Unknown Podcast",
-                    author = showData?.publisher ?: "Unknown",
-                    imageUrl = showData?.coverUrl ?: ""
+                    title = response?.get("title")?.jsonPrimitive?.content ?: "Unknown Podcast",
+                    author = response?.get("author")?.jsonPrimitive?.content ?: "Unknown",
+                    imageUrl = response?.get("image_url")?.jsonPrimitive?.content ?: ""
                 )
                 
-                val episodes = episodesRes.data.episodes.map { ep ->
+                // Fetch episodes for this podcast
+                val episodesResponse = supabaseClient.postgrest["episodes"].select {
+                    filter {
+                        eq("podcast_uri", podcastUri)
+                    }
+                }.decodeList<JsonObject>()
+                
+                val episodes = episodesResponse.map { json ->
                     EpisodeInfo(
-                        uri = ep.id,
-                        podcastUri = podcastUri,
-                        title = ep.title,
-                        summary = ep.description ?: "",
-                        author = showData?.publisher ?: "",
-                        duration = java.time.Duration.ofMillis(ep.durationMs?.toLong() ?: 0L),
-                        published = java.time.OffsetDateTime.now() // Ideally parsed from ep.publishDate
+                        uri = json["uri"]?.jsonPrimitive?.content ?: "",
+                        title = json["title"]?.jsonPrimitive?.content ?: "Unknown Episode",
+                        summary = json["summary"]?.jsonPrimitive?.content ?: "",
+                        author = json["author"]?.jsonPrimitive?.content ?: "Unknown",
+                        published = java.time.OffsetDateTime.now(),
+                        duration = java.time.Duration.ofMinutes(30)
                     )
                 }
                 
@@ -95,5 +105,6 @@ class PodcastDetailsViewModel @Inject constructor(
 
     fun deleteEpisode(episodeInfo: EpisodeInfo) {
         // Removed removeFromQueue because it does not exist in EpisodePlayer
+        // Intentionally empty
     }
 }

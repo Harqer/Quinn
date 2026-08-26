@@ -1,0 +1,116 @@
+{
+    "APP_DIR": "/home/shaolin/lyria/.scratch/policy-audit-app",
+    "APP_NAME": "Mave",
+    "GOAL_NAME": "data_safety_part_2",
+    "PACKAGE_NAME": "com.example.jetcaster.tv",
+    "REPO_ROOT": "/home/shaolin/.config/opencode/skills/play-policy-insights",
+    "TARGET_SDK": 37,
+    "TEMP_DIR": "/home/shaolin/lyria/.scratch/play_policy_insights_8363010b-6477-4549-baf6-b0cfddc1e9ce",
+    "data_sources": {
+        "CRASH_LOGS": {
+            "description": "Crash log data from your app. For example, the number of times your app has crashed, stack traces, or other information directly related to a crash.",
+            "findings": [
+                "app/src/main/java/com/musically/studio/MyApplication.kt (Pattern: Crashlytics)"
+            ]
+        },
+        "PERFORMANCE_DIAGNOSTICS": {
+            "description": "Information about the performance of your app. For example battery life, loading time, latency, framerate, or any technical diagnostics.",
+            "findings": [
+                "app/src/main/java/com/musically/studio/MyApplication.kt (Pattern: Debug)"
+            ]
+        },
+        "RACE_ETHNICITY": {
+            "description": "Information about a user\u2019s race or ethnicity.",
+            "findings": [
+                "app/src/main/java/com/musically/studio/appfunctions/MaveAppFunctionService.kt (Pattern: race)",
+                "wear/src/main/java/com/example/jetcaster/ui/podcasts/PodcastsScreen.kt (Pattern: race)"
+            ]
+        },
+        "USER_ACCOUNT": {
+            "description": "Identifiers that relate to an identifiable person. For example, an account ID, account number, or account name.",
+            "findings": [
+                "app/src/main/java/com/musically/studio/MainActivity.kt (Pattern: CredentialManager)",
+                "app/src/main/res/values/themes.xml (Pattern: FirebaseAuth)"
+            ]
+        }
+    },
+    "disclosure": [
+        "app/src/main/java/com/musically/studio/MainActivity.kt (Pattern: collect)",
+        "app/src/main/java/com/musically/studio/MyApplication.kt (Pattern: Accept)",
+        "tv/src/main/java/com/example/jetcaster/tv/MaveTvApp.kt (Pattern: collect)",
+        "tv/src/main/java/com/example/jetcaster/tv/ui/component/Seekbar.kt (Pattern: collect)",
+        "tv/src/main/java/com/example/jetcaster/tv/ui/discover/DiscoverScreen.kt (Pattern: collect)",
+        "tv/src/main/java/com/example/jetcaster/tv/ui/episode/EpisodeScreen.kt (Pattern: collect)",
+        "tv/src/main/java/com/example/jetcaster/tv/ui/library/LibraryScreen.kt (Pattern: collect)",
+        "tv/src/main/java/com/example/jetcaster/tv/ui/player/PlayerScreen.kt (Pattern: collect)",
+        "tv/src/main/java/com/example/jetcaster/tv/ui/podcast/PodcastDetailsScreen.kt (Pattern: collect)",
+        "tv/src/main/java/com/example/jetcaster/tv/ui/search/SearchScreen.kt (Pattern: collect)",
+        "wear/src/main/java/com/example/jetcaster/MaveWearApp.kt (Pattern: collect)",
+        "wear/src/main/java/com/example/jetcaster/WearApp.kt (Pattern: collect)",
+        "wear/src/main/java/com/example/jetcaster/ui/episode/EpisodeScreen.kt (Pattern: AlertDialog)",
+        "wear/src/main/java/com/example/jetcaster/ui/latest_episodes/LatestEpisodesScreen.kt (Pattern: AlertDialog)",
+        "wear/src/main/java/com/example/jetcaster/ui/library/LibraryScreen.kt (Pattern: collect)",
+        "wear/src/main/java/com/example/jetcaster/ui/player/PlayerScreen.kt (Pattern: collect)",
+        "wear/src/main/java/com/example/jetcaster/ui/podcast/PodcastDetailsScreen.kt (Pattern: AlertDialog)",
+        "wear/src/main/java/com/example/jetcaster/ui/podcasts/PodcastsScreen.kt (Pattern: AlertDialog)",
+        "wear/src/main/java/com/example/jetcaster/ui/queue/QueueScreen.kt (Pattern: AlertDialog)"
+    ],
+    "foreground_service": [
+        "app/src/main/java/com/musically/studio/appfunctions/MaveAppFunctionService.kt (Pattern: startForeground)"
+    ],
+    "found_urls": [],
+    "network_transmission": {
+        "-": [
+            "app/src/main/java/com/musically/studio/MyApplication.kt (Pattern: fetch)",
+            "wear/src/main/res/values/strings.xml (Pattern: fetch)"
+        ]
+    },
+    "requested_permissions": {
+        "AUDIO": [
+            "android.permission.RECORD_AUDIO"
+        ],
+        "LOCATION": [
+            "android.permission.ACCESS_COARSE_LOCATION"
+        ],
+        "PHOTOS": [
+            "android.permission.CAMERA"
+        ],
+        "VIDEOS": [
+            "android.permission.CAMERA",
+            "android.permission.RECORD_AUDIO"
+        ],
+        "exact_alarm": [
+            "android.permission.SCHEDULE_EXACT_ALARM"
+        ],
+        "foreground_service": [
+            "android.permission.FOREGROUND_SERVICE"
+        ]
+    },
+    "semantic_files": {
+        "MUSIC": [
+            "PlayerScreen.kt",
+            "PlayerScreenViewModel.kt",
+            "ic_library_music.xml",
+            "ic_playlist_add.xml",
+            "PlayerScreen.kt",
+            "PlayerViewModel.kt",
+            "ic_playlist_add.xml",
+            "music.xml"
+        ],
+        "OTHER_AUDIO": [
+            "PodcastList.kt",
+            "PodcastCard.kt",
+            "PodcastDetailsScreen.kt",
+            "PodcastDetailsScreenViewModel.kt",
+            "PodcastDetailsScreen.kt",
+            "PodcastDetailsViewModel.kt",
+            "PodcastsScreen.kt",
+            "PodcastsViewModel.kt",
+            "WearPreviewPodcasts.kt",
+            "podcast.xml"
+        ],
+        "VIDEOS": [
+            "ic_video_library.xml"
+        ]
+    }
+}

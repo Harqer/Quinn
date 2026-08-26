@@ -23,4 +23,6 @@ __exportStar(require("./external"), exports);
 __exportStar(require("./agents/orchestrator"), exports);
 __exportStar(require("./billing"), exports);
 __exportStar(require("./spotifyTrends"), exports);
+__exportStar(require("./worker"), exports);
+__exportStar(require("./agents/chatAgent"), exports);
 //# sourceMappingURL=index.js.map

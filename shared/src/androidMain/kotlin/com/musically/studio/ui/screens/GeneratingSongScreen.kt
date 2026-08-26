@@ -17,7 +17,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.musically.studio.ui.components.utils.shimmerEffect
 import com.musically.studio.ui.MainViewModel
 import com.musically.studio.ui.generateMusicPrompts
 import com.musically.studio.ui.startLiveSession
@@ -62,7 +64,7 @@ fun GeneratingSongScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(com.musically.studio.ui.theme.MaveBackground),
+            .background(androidx.compose.material3.MaterialTheme.colorScheme.background),
         contentAlignment = Alignment.Center
     ) {
         if (decodedBitmap != null) {
@@ -116,9 +118,11 @@ fun GeneratingSongScreen(
             verticalArrangement = Arrangement.Center,
             modifier = Modifier.padding(32.dp)
         ) {
-            CircularProgressIndicator(
-                color = com.musically.studio.ui.theme.MaveBrand,
-                modifier = Modifier.size(64.dp)
+            // Shimmering album placeholder
+            Box(
+                modifier = Modifier
+                    .size(200.dp)
+                    .shimmerEffect()
             )
             
             Spacer(modifier = Modifier.height(32.dp))

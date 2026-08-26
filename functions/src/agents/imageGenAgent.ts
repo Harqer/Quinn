@@ -1,11 +1,8 @@
 import { z } from "genkit";
 import { ai } from "./genkit";
-import { getStorage } from "firebase-admin/storage";
 import { executeMutation } from "../dataconnect";
-import * as path from "path";
-import * as os from "os";
-import * as fs from "fs";
 import * as logger from "firebase-functions/logger";
+import { requireText, saveGeneratedMedia } from "../storage";
 
 export interface ArtDesignTemplate {
   name: string;
@@ -84,7 +81,15 @@ Output ONLY the raw image generation prompt string. No conversational filler.`;
     const response = await ai.generate({
       model: "googleai/gemini-3.5-flash",
       system: systemInstruction,
-      prompt: `Create an expert artistic album cover prompt for: "${basePrompt}"`
+      prompt: `Create an expert artistic album cover prompt for: "${basePrompt}"`,
+      config: {
+        safetySettings: [
+          { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+          { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+          { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+          { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' }
+        ]
+      } as any
     });
 
     return response.text?.trim() || `${basePrompt}, golden ratio composition, rule of thirds, volumetric neon lighting, f/1.4 bokeh`;
@@ -101,7 +106,7 @@ export const imageGenAgent = ai.defineTool(
     inputSchema: z.object({
       prompt: z.string().describe("The description of the cover art to generate."),
       preset: z.string().optional().describe("Art design template key (e.g. golden_harmony_minimalist, surrealist_dynamic_neovibe)."),
-      trackId: z.string().describe("The ID of the track to update with the new cover image.")
+      trackId: z.string().optional().describe("Optional track ID to update with the new cover image.")
     }),
     outputSchema: z.object({
       result: z.string(),
@@ -112,16 +117,22 @@ export const imageGenAgent = ai.defineTool(
   async (input, options) => {
     const { uid, apiKey } = options?.context || {};
     if (!uid || !apiKey) throw new Error("Missing auth context (uid, apiKey) for tool execution.");
-    const artisticPrompt = await buildExpertArtPrompt(apiKey, input.prompt, input.preset);
+    const artisticPrompt = await buildExpertArtPrompt(apiKey, requireText(input.prompt, "prompt", 1000), input.preset);
     logger.info(`Generating expert artistic cover image with Imagen 3 for prompt: ${artisticPrompt}`);
     
     const response = await ai.generate({
-      model: "googleai/nano-bana-2",
+      model: "googleai/imagen-3.0-generate-001",
       prompt: artisticPrompt,
       output: { format: "media" },
       config: {
-        aspectRatio: "1:1"
-      }
+        aspectRatio: "1:1",
+        safetySettings: [
+          { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+          { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+          { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+          { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' }
+        ]
+      } as any
     });
     
     const media = response.media;
@@ -130,22 +141,11 @@ export const imageGenAgent = ai.defineTool(
     }
     
     const base64Image = media.url.includes(",") ? media.url.split(",")[1] : media.url;
-    const imageBuffer = Buffer.from(base64Image, "base64");
-    const filename = `cover_${Date.now()}.jpg`;
-    const tempFilePath = path.join(os.tmpdir(), filename);
-    fs.writeFileSync(tempFilePath, imageBuffer);
+    const { url } = await saveGeneratedMedia(uid, "cover", "jpg", "image/jpeg", Buffer.from(base64Image, "base64"));
     
-    const bucket = getStorage().bucket();
-    await bucket.upload(tempFilePath, { destination: `generated_images/${filename}`, metadata: { contentType: 'image/jpeg' } });
-    
-    const fileRef = bucket.file(`generated_images/${filename}`);
-    await fileRef.makePublic();
-    const url = `https://storage.googleapis.com/${bucket.name}/generated_images/${filename}`;
-    
-    await executeMutation("UpdateTrackCover", {
-      id: input.trackId,
-      coverUrl: url
-    });
+    if (input.trackId) {
+      await executeMutation("UpdateTrackCover", { id: input.trackId, coverUrl: url });
+    }
     
     return { result: "success", imageUrl: url, promptUsed: artisticPrompt };
   }

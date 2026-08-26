@@ -28,3 +28,28 @@ export async function checkFreeQuota(uid: string) {
     transaction.set(quotaRef, { generations: FieldValue.increment(1) }, { merge: true });
   });
 }
+
+export async function checkGenerationRateLimit(uid: string, operation: string) {
+  const ref = db.collection("generation_rate_limits").doc(`${uid}_${operation}`);
+  const now = Date.now();
+  const windowMs = 60_000;
+  const maxRequests = 3;
+
+  await db.runTransaction(async (transaction) => {
+    const doc = await transaction.get(ref);
+    const data = doc.exists ? doc.data() : undefined;
+    const windowStart = typeof data?.windowStart === "number" ? data.windowStart : now;
+    const count = typeof data?.count === "number" ? data.count : 0;
+    const inWindow = now - windowStart < windowMs;
+
+    if (inWindow && count >= maxRequests) {
+      throw new HttpsError("resource-exhausted", "Generation rate limit exceeded. Try again shortly.");
+    }
+
+    transaction.set(ref, {
+      windowStart: inWindow ? windowStart : now,
+      count: inWindow ? count + 1 : 1,
+      updatedAt: FieldValue.serverTimestamp(),
+    });
+  });
+}

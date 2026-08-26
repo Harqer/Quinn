@@ -4,12 +4,6 @@ import android.app.Application
 import com.meta.wearable.dat.core.Wearables
 import com.musically.studio.logging.CrashlyticsTree
 import dagger.hilt.android.HiltAndroidApp
-import com.google.firebase.FirebaseApp
-import com.google.firebase.appcheck.FirebaseAppCheck
-import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory
-import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
-import com.google.firebase.analytics.FirebaseAnalytics
-import com.google.firebase.crashlytics.FirebaseCrashlytics
 import timber.log.Timber
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
@@ -33,30 +27,21 @@ class MyApplication : Application() {
         val prefs = getSharedPreferences("mave_prefs", android.content.Context.MODE_PRIVATE)
         val hasAcceptedPrivacy = prefs.getBoolean("has_accepted_privacy_policy", false)
         
-        FirebaseApp.initializeApp(this)
-        val firebaseAppCheck = FirebaseAppCheck.getInstance()
-        
         if (isDebug) {
-            firebaseAppCheck.installAppCheckProviderFactory(DebugAppCheckProviderFactory.getInstance())
             Timber.plant(Timber.DebugTree())
-        } else {
-            firebaseAppCheck.installAppCheckProviderFactory(PlayIntegrityAppCheckProviderFactory.getInstance())
         }
         
-        // Always plant CrashlyticsTree for non-fatal reporting and Crashlytics logs
-        Timber.plant(CrashlyticsTree())
-
+        // Plant CrashlyticsTree only after the user has accepted the privacy policy 
         if (hasAcceptedPrivacy) {
-            FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(true)
-            FirebaseAnalytics.getInstance(this).setAnalyticsCollectionEnabled(true)
-        } else {
-            FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(false)
-            FirebaseAnalytics.getInstance(this).setAnalyticsCollectionEnabled(false)
+            Timber.plant(CrashlyticsTree())
         }
-
-        val result = Wearables.initialize(this)
-        result.onFailure { error ->
-            Timber.e("Failed to initialize DAT: $error")
+        try {
+            val result = Wearables.initialize(this)
+            result.onFailure { error ->
+                Timber.e("Failed to initialize DAT: $error")
+            }
+        } catch (e: Exception) {
+            Timber.e(e, "Exception during Wearables.initialize")
         }
 
         

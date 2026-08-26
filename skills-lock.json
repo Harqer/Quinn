@@ -43,6 +43,12 @@
       "skillPath": "skills/cybersecurity-analyst/SKILL.md",
       "computedHash": "4f804565a002629ad80e311b460d710783af11bfddda5ddecee18c4b8f54cc0e"
     },
+    "dat-conventions": {
+      "source": "facebook/meta-wearables-dat-android",
+      "sourceType": "github",
+      "skillPath": "plugins/mwdat-android/skills/dat-conventions/SKILL.md",
+      "computedHash": "81ccb8f7e5d18dde36372553e87fb687253be668040e943f63311d0f46d090ef"
+    },
     "deploy-to-vercel": {
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",
@@ -55,6 +61,12 @@
       "skillPath": "skills/engineering/diagnosing-bugs/SKILL.md",
       "computedHash": "fd6c99466b7ba43be624e6e66ed6d7af2796ded7218f24c83820823977819e22"
     },
+    "getting-started": {
+      "source": "facebook/meta-wearables-dat-android",
+      "sourceType": "github",
+      "skillPath": "plugins/mwdat-android/skills/getting-started/SKILL.md",
+      "computedHash": "a229ce22d33d5cd0163d00a86c6edb7078e991bffae3167f5e846903bf0c5183"
+    },
     "owasp-mobile-security-checker": {
       "source": "harishwarrior/flutter-claude-skills",
       "sourceType": "github",
@@ -66,6 +78,24 @@
       "sourceType": "github",
       "skillPath": "python-cybersecurity-tool-development/SKILL.md",
       "computedHash": "5b64dbf6251565912a65eea6e180a5a73751a021d1fb8d81386a6bb099abac7e"
+    },
+    "sample-app-guide": {
+      "source": "facebook/meta-wearables-dat-android",
+      "sourceType": "github",
+      "skillPath": "plugins/mwdat-android/skills/sample-app-guide/SKILL.md",
+      "computedHash": "72f616143485a5a76e95e03344b6afc65f9655a09804ab1416e0c2f75e016ed5"
+    },
+    "supabase": {
+      "source": "supabase/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/supabase/SKILL.md",
+      "computedHash": "583344c20e90f3654dbb0632f088d89fd9f1dde8ac85e8a644dd12eee59b1380"
+    },
+    "supabase-postgres-best-practices": {
+      "source": "supabase/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/supabase-postgres-best-practices/SKILL.md",
+      "computedHash": "e14e276241805c97dbcfe40dcbea1a3035269cc7293cac4b1832dda41a835e60"
     },
     "systematic-debugging": {
       "source": "obra/superpowers",

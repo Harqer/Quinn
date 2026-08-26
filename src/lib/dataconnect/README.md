@@ -19,15 +19,12 @@ This README will guide you through the process of using the generated JavaScript
   - [*GetPaymentHistory*](#getpaymenthistory)
   - [*GetLikedTracks*](#getlikedtracks)
   - [*GetBookmarkedTracks*](#getbookmarkedtracks)
-  - [*GetUserCameraCaptures*](#getusercameracaptures)
-  - [*GetUserVideoDigestions*](#getuservideodigestions)
   - [*GetPlaylistTracks*](#getplaylisttracks)
   - [*GetCategoryTracks*](#getcategorytracks)
   - [*GetAlbumTracks*](#getalbumtracks)
   - [*SearchTracks*](#searchtracks)
   - [*SearchPodcasts*](#searchpodcasts)
   - [*SearchAudiobooks*](#searchaudiobooks)
-  - [*ListChatMessages*](#listchatmessages)
   - [*ListSubscriptionPlans*](#listsubscriptionplans)
   - [*ListFaqItems*](#listfaqitems)
   - [*ListAIPresets*](#listaipresets)
@@ -40,6 +37,8 @@ This README will guide you through the process of using the generated JavaScript
   - [*ListInstruments*](#listinstruments)
   - [*GetCoverArtForTrack*](#getcoverartfortrack)
   - [*GetMusicVideoForTrack*](#getmusicvideofortrack)
+  - [*GetLatestEpisodes*](#getlatestepisodes)
+  - [*ListChatMessages*](#listchatmessages)
 - [**Mutations**](#mutations)
   - [*CreateTrack*](#createtrack)
   - [*UpsertUser*](#upsertuser)
@@ -52,11 +51,7 @@ This README will guide you through the process of using the generated JavaScript
   - [*LikeTrack*](#liketrack)
   - [*RemoveLikedTrack*](#removelikedtrack)
   - [*BookmarkTrack*](#bookmarktrack)
-  - [*RecordPlay*](#recordplay)
   - [*RemoveBookmarkedTrack*](#removebookmarkedtrack)
-  - [*CreateCameraCapture*](#createcameracapture)
-  - [*CreateVideoDigestion*](#createvideodigestion)
-  - [*AddChatMessage*](#addchatmessage)
   - [*SeedTrack*](#seedtrack)
   - [*SeedUser*](#seeduser)
   - [*SeedAIPreset*](#seedaipreset)
@@ -73,6 +68,8 @@ This README will guide you through the process of using the generated JavaScript
   - [*CreateMusicVideo*](#createmusicvideo)
   - [*CreateJamSessionHistory*](#createjamsessionhistory)
   - [*SaveUserEpisodeProgress*](#saveuserepisodeprogress)
+  - [*AddChatMessage*](#addchatmessage)
+  - [*RecordPlay*](#recordplay)
 
 # Accessing the connector
 A connector is a collection of Queries and Mutations. One SDK is generated for each connector - this SDK is generated for the connector `default`. You can find more information about connectors in the [Data Connect documentation](https://firebase.google.com/docs/data-connect#how-does).
@@ -1253,212 +1250,6 @@ executeQuery(ref).then((response) => {
 });
 ```
 
-## GetUserCameraCaptures
-You can execute the `GetUserCameraCaptures` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect/index.d.ts](./index.d.ts):
-```typescript
-getUserCameraCaptures(options?: ExecuteQueryOptions): QueryPromise<GetUserCameraCapturesData, undefined>;
-
-interface GetUserCameraCapturesRef {
-  ...
-  /* Allow users to create refs without passing in DataConnect */
-  (): QueryRef<GetUserCameraCapturesData, undefined>;
-}
-export const getUserCameraCapturesRef: GetUserCameraCapturesRef;
-```
-You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
-```typescript
-getUserCameraCaptures(dc: DataConnect, options?: ExecuteQueryOptions): QueryPromise<GetUserCameraCapturesData, undefined>;
-
-interface GetUserCameraCapturesRef {
-  ...
-  (dc: DataConnect): QueryRef<GetUserCameraCapturesData, undefined>;
-}
-export const getUserCameraCapturesRef: GetUserCameraCapturesRef;
-```
-
-If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the getUserCameraCapturesRef:
-```typescript
-const name = getUserCameraCapturesRef.operationName;
-console.log(name);
-```
-
-### Variables
-The `GetUserCameraCaptures` query has no variables.
-### Return Type
-Recall that executing the `GetUserCameraCaptures` query returns a `QueryPromise` that resolves to an object with a `data` property.
-
-The `data` property is an object of type `GetUserCameraCapturesData`, which is defined in [dataconnect/index.d.ts](./index.d.ts). It has the following fields:
-```typescript
-export interface GetUserCameraCapturesData {
-  cameraCaptures: ({
-    id: string;
-    imageUrl?: string | null;
-    videoUrl?: string | null;
-    environmentData?: string | null;
-    createdAt: TimestampString;
-    generatedTrack?: {
-      id: string;
-      title: string;
-      coverUrl?: string | null;
-      audioUrl: string;
-    } & Track_Key;
-  } & CameraCapture_Key)[];
-}
-```
-### Using `GetUserCameraCaptures`'s action shortcut function
-
-```typescript
-import { getDataConnect } from 'firebase/data-connect';
-import { connectorConfig, getUserCameraCaptures } from '@musically/dataconnect';
-
-
-// Call the `getUserCameraCaptures()` function to execute the query.
-// You can use the `await` keyword to wait for the promise to resolve.
-const { data } = await getUserCameraCaptures();
-
-// You can also pass in a `DataConnect` instance to the action shortcut function.
-const dataConnect = getDataConnect(connectorConfig);
-const { data } = await getUserCameraCaptures(dataConnect);
-
-console.log(data.cameraCaptures);
-
-// Or, you can use the `Promise` API.
-getUserCameraCaptures().then((response) => {
-  const data = response.data;
-  console.log(data.cameraCaptures);
-});
-```
-
-### Using `GetUserCameraCaptures`'s `QueryRef` function
-
-```typescript
-import { getDataConnect, executeQuery } from 'firebase/data-connect';
-import { connectorConfig, getUserCameraCapturesRef } from '@musically/dataconnect';
-
-
-// Call the `getUserCameraCapturesRef()` function to get a reference to the query.
-const ref = getUserCameraCapturesRef();
-
-// You can also pass in a `DataConnect` instance to the `QueryRef` function.
-const dataConnect = getDataConnect(connectorConfig);
-const ref = getUserCameraCapturesRef(dataConnect);
-
-// Call `executeQuery()` on the reference to execute the query.
-// You can use the `await` keyword to wait for the promise to resolve.
-const { data } = await executeQuery(ref);
-
-console.log(data.cameraCaptures);
-
-// Or, you can use the `Promise` API.
-executeQuery(ref).then((response) => {
-  const data = response.data;
-  console.log(data.cameraCaptures);
-});
-```
-
-## GetUserVideoDigestions
-You can execute the `GetUserVideoDigestions` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect/index.d.ts](./index.d.ts):
-```typescript
-getUserVideoDigestions(options?: ExecuteQueryOptions): QueryPromise<GetUserVideoDigestionsData, undefined>;
-
-interface GetUserVideoDigestionsRef {
-  ...
-  /* Allow users to create refs without passing in DataConnect */
-  (): QueryRef<GetUserVideoDigestionsData, undefined>;
-}
-export const getUserVideoDigestionsRef: GetUserVideoDigestionsRef;
-```
-You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
-```typescript
-getUserVideoDigestions(dc: DataConnect, options?: ExecuteQueryOptions): QueryPromise<GetUserVideoDigestionsData, undefined>;
-
-interface GetUserVideoDigestionsRef {
-  ...
-  (dc: DataConnect): QueryRef<GetUserVideoDigestionsData, undefined>;
-}
-export const getUserVideoDigestionsRef: GetUserVideoDigestionsRef;
-```
-
-If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the getUserVideoDigestionsRef:
-```typescript
-const name = getUserVideoDigestionsRef.operationName;
-console.log(name);
-```
-
-### Variables
-The `GetUserVideoDigestions` query has no variables.
-### Return Type
-Recall that executing the `GetUserVideoDigestions` query returns a `QueryPromise` that resolves to an object with a `data` property.
-
-The `data` property is an object of type `GetUserVideoDigestionsData`, which is defined in [dataconnect/index.d.ts](./index.d.ts). It has the following fields:
-```typescript
-export interface GetUserVideoDigestionsData {
-  videoDigestions: ({
-    id: string;
-    videoUrl: string;
-    extractedAudioUrl?: string | null;
-    atmosphereSummary?: string | null;
-    createdAt: TimestampString;
-    generatedTrack?: {
-      id: string;
-      title: string;
-      coverUrl?: string | null;
-      audioUrl: string;
-    } & Track_Key;
-  } & VideoDigestion_Key)[];
-}
-```
-### Using `GetUserVideoDigestions`'s action shortcut function
-
-```typescript
-import { getDataConnect } from 'firebase/data-connect';
-import { connectorConfig, getUserVideoDigestions } from '@musically/dataconnect';
-
-
-// Call the `getUserVideoDigestions()` function to execute the query.
-// You can use the `await` keyword to wait for the promise to resolve.
-const { data } = await getUserVideoDigestions();
-
-// You can also pass in a `DataConnect` instance to the action shortcut function.
-const dataConnect = getDataConnect(connectorConfig);
-const { data } = await getUserVideoDigestions(dataConnect);
-
-console.log(data.videoDigestions);
-
-// Or, you can use the `Promise` API.
-getUserVideoDigestions().then((response) => {
-  const data = response.data;
-  console.log(data.videoDigestions);
-});
-```
-
-### Using `GetUserVideoDigestions`'s `QueryRef` function
-
-```typescript
-import { getDataConnect, executeQuery } from 'firebase/data-connect';
-import { connectorConfig, getUserVideoDigestionsRef } from '@musically/dataconnect';
-
-
-// Call the `getUserVideoDigestionsRef()` function to get a reference to the query.
-const ref = getUserVideoDigestionsRef();
-
-// You can also pass in a `DataConnect` instance to the `QueryRef` function.
-const dataConnect = getDataConnect(connectorConfig);
-const ref = getUserVideoDigestionsRef(dataConnect);
-
-// Call `executeQuery()` on the reference to execute the query.
-// You can use the `await` keyword to wait for the promise to resolve.
-const { data } = await executeQuery(ref);
-
-console.log(data.videoDigestions);
-
-// Or, you can use the `Promise` API.
-executeQuery(ref).then((response) => {
-  const data = response.data;
-  console.log(data.videoDigestions);
-});
-```
-
 ## GetPlaylistTracks
 You can execute the `GetPlaylistTracks` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect/index.d.ts](./index.d.ts):
 ```typescript
@@ -2201,120 +1992,6 @@ executeQuery(ref).then((response) => {
 });
 ```
 
-## ListChatMessages
-You can execute the `ListChatMessages` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect/index.d.ts](./index.d.ts):
-```typescript
-listChatMessages(vars: ListChatMessagesVariables, options?: ExecuteQueryOptions): QueryPromise<ListChatMessagesData, ListChatMessagesVariables>;
-
-interface ListChatMessagesRef {
-  ...
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: ListChatMessagesVariables): QueryRef<ListChatMessagesData, ListChatMessagesVariables>;
-}
-export const listChatMessagesRef: ListChatMessagesRef;
-```
-You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
-```typescript
-listChatMessages(dc: DataConnect, vars: ListChatMessagesVariables, options?: ExecuteQueryOptions): QueryPromise<ListChatMessagesData, ListChatMessagesVariables>;
-
-interface ListChatMessagesRef {
-  ...
-  (dc: DataConnect, vars: ListChatMessagesVariables): QueryRef<ListChatMessagesData, ListChatMessagesVariables>;
-}
-export const listChatMessagesRef: ListChatMessagesRef;
-```
-
-If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the listChatMessagesRef:
-```typescript
-const name = listChatMessagesRef.operationName;
-console.log(name);
-```
-
-### Variables
-The `ListChatMessages` query requires an argument of type `ListChatMessagesVariables`, which is defined in [dataconnect/index.d.ts](./index.d.ts). It has the following fields:
-
-```typescript
-export interface ListChatMessagesVariables {
-  userId: string;
-}
-```
-### Return Type
-Recall that executing the `ListChatMessages` query returns a `QueryPromise` that resolves to an object with a `data` property.
-
-The `data` property is an object of type `ListChatMessagesData`, which is defined in [dataconnect/index.d.ts](./index.d.ts). It has the following fields:
-```typescript
-export interface ListChatMessagesData {
-  chatMessages: ({
-    id: string;
-    sender: string;
-    text: string;
-    createdAt: TimestampString;
-  } & ChatMessage_Key)[];
-}
-```
-### Using `ListChatMessages`'s action shortcut function
-
-```typescript
-import { getDataConnect } from 'firebase/data-connect';
-import { connectorConfig, listChatMessages, ListChatMessagesVariables } from '@musically/dataconnect';
-
-// The `ListChatMessages` query requires an argument of type `ListChatMessagesVariables`:
-const listChatMessagesVars: ListChatMessagesVariables = {
-  userId: ..., 
-};
-
-// Call the `listChatMessages()` function to execute the query.
-// You can use the `await` keyword to wait for the promise to resolve.
-const { data } = await listChatMessages(listChatMessagesVars);
-// Variables can be defined inline as well.
-const { data } = await listChatMessages({ userId: ..., });
-
-// You can also pass in a `DataConnect` instance to the action shortcut function.
-const dataConnect = getDataConnect(connectorConfig);
-const { data } = await listChatMessages(dataConnect, listChatMessagesVars);
-
-console.log(data.chatMessages);
-
-// Or, you can use the `Promise` API.
-listChatMessages(listChatMessagesVars).then((response) => {
-  const data = response.data;
-  console.log(data.chatMessages);
-});
-```
-
-### Using `ListChatMessages`'s `QueryRef` function
-
-```typescript
-import { getDataConnect, executeQuery } from 'firebase/data-connect';
-import { connectorConfig, listChatMessagesRef, ListChatMessagesVariables } from '@musically/dataconnect';
-
-// The `ListChatMessages` query requires an argument of type `ListChatMessagesVariables`:
-const listChatMessagesVars: ListChatMessagesVariables = {
-  userId: ..., 
-};
-
-// Call the `listChatMessagesRef()` function to get a reference to the query.
-const ref = listChatMessagesRef(listChatMessagesVars);
-// Variables can be defined inline as well.
-const ref = listChatMessagesRef({ userId: ..., });
-
-// You can also pass in a `DataConnect` instance to the `QueryRef` function.
-const dataConnect = getDataConnect(connectorConfig);
-const ref = listChatMessagesRef(dataConnect, listChatMessagesVars);
-
-// Call `executeQuery()` on the reference to execute the query.
-// You can use the `await` keyword to wait for the promise to resolve.
-const { data } = await executeQuery(ref);
-
-console.log(data.chatMessages);
-
-// Or, you can use the `Promise` API.
-executeQuery(ref).then((response) => {
-  const data = response.data;
-  console.log(data.chatMessages);
-});
-```
-
 ## ListSubscriptionPlans
 You can execute the `ListSubscriptionPlans` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect/index.d.ts](./index.d.ts):
 ```typescript
@@ -2548,12 +2225,12 @@ Recall that executing the `ListAIPresets` query returns a `QueryPromise` that re
 The `data` property is an object of type `ListAiPresetsData`, which is defined in [dataconnect/index.d.ts](./index.d.ts). It has the following fields:
 ```typescript
 export interface ListAiPresetsData {
-  aIPresets: ({
+  aiPresets: ({
     id: string;
     name: string;
     promptFragment: string;
     imageUrl?: string | null;
-  } & AIPreset_Key)[];
+  } & AiPreset_Key)[];
 }
 ```
 ### Using `ListAIPresets`'s action shortcut function
@@ -2571,12 +2248,12 @@ const { data } = await listAiPresets();
 const dataConnect = getDataConnect(connectorConfig);
 const { data } = await listAiPresets(dataConnect);
 
-console.log(data.aIPresets);
+console.log(data.aiPresets);
 
 // Or, you can use the `Promise` API.
 listAiPresets().then((response) => {
   const data = response.data;
-  console.log(data.aIPresets);
+  console.log(data.aiPresets);
 });
 ```
 
@@ -2598,12 +2275,12 @@ const ref = listAiPresetsRef(dataConnect);
 // You can use the `await` keyword to wait for the promise to resolve.
 const { data } = await executeQuery(ref);
 
-console.log(data.aIPresets);
+console.log(data.aiPresets);
 
 // Or, you can use the `Promise` API.
 executeQuery(ref).then((response) => {
   const data = response.data;
-  console.log(data.aIPresets);
+  console.log(data.aiPresets);
 });
 ```
 
@@ -3590,6 +3267,225 @@ console.log(data.musicVideos);
 executeQuery(ref).then((response) => {
   const data = response.data;
   console.log(data.musicVideos);
+});
+```
+
+## GetLatestEpisodes
+You can execute the `GetLatestEpisodes` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect/index.d.ts](./index.d.ts):
+```typescript
+getLatestEpisodes(options?: ExecuteQueryOptions): QueryPromise<GetLatestEpisodesData, undefined>;
+
+interface GetLatestEpisodesRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<GetLatestEpisodesData, undefined>;
+}
+export const getLatestEpisodesRef: GetLatestEpisodesRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+getLatestEpisodes(dc: DataConnect, options?: ExecuteQueryOptions): QueryPromise<GetLatestEpisodesData, undefined>;
+
+interface GetLatestEpisodesRef {
+  ...
+  (dc: DataConnect): QueryRef<GetLatestEpisodesData, undefined>;
+}
+export const getLatestEpisodesRef: GetLatestEpisodesRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the getLatestEpisodesRef:
+```typescript
+const name = getLatestEpisodesRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `GetLatestEpisodes` query has no variables.
+### Return Type
+Recall that executing the `GetLatestEpisodes` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `GetLatestEpisodesData`, which is defined in [dataconnect/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface GetLatestEpisodesData {
+  episodes: ({
+    id: string;
+    title: string;
+    description?: string | null;
+    publishDate?: TimestampString | null;
+    durationMs: number;
+    audioUrl: string;
+    coverUrl?: string | null;
+    show: {
+      id: string;
+      title: string;
+      publisher: string;
+      coverUrl?: string | null;
+    } & Show_Key;
+  } & Episode_Key)[];
+}
+```
+### Using `GetLatestEpisodes`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, getLatestEpisodes } from '@musically/dataconnect';
+
+
+// Call the `getLatestEpisodes()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await getLatestEpisodes();
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await getLatestEpisodes(dataConnect);
+
+console.log(data.episodes);
+
+// Or, you can use the `Promise` API.
+getLatestEpisodes().then((response) => {
+  const data = response.data;
+  console.log(data.episodes);
+});
+```
+
+### Using `GetLatestEpisodes`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, getLatestEpisodesRef } from '@musically/dataconnect';
+
+
+// Call the `getLatestEpisodesRef()` function to get a reference to the query.
+const ref = getLatestEpisodesRef();
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = getLatestEpisodesRef(dataConnect);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.episodes);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.episodes);
+});
+```
+
+## ListChatMessages
+You can execute the `ListChatMessages` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect/index.d.ts](./index.d.ts):
+```typescript
+listChatMessages(vars: ListChatMessagesVariables, options?: ExecuteQueryOptions): QueryPromise<ListChatMessagesData, ListChatMessagesVariables>;
+
+interface ListChatMessagesRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: ListChatMessagesVariables): QueryRef<ListChatMessagesData, ListChatMessagesVariables>;
+}
+export const listChatMessagesRef: ListChatMessagesRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+listChatMessages(dc: DataConnect, vars: ListChatMessagesVariables, options?: ExecuteQueryOptions): QueryPromise<ListChatMessagesData, ListChatMessagesVariables>;
+
+interface ListChatMessagesRef {
+  ...
+  (dc: DataConnect, vars: ListChatMessagesVariables): QueryRef<ListChatMessagesData, ListChatMessagesVariables>;
+}
+export const listChatMessagesRef: ListChatMessagesRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the listChatMessagesRef:
+```typescript
+const name = listChatMessagesRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `ListChatMessages` query requires an argument of type `ListChatMessagesVariables`, which is defined in [dataconnect/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface ListChatMessagesVariables {
+  userId: string;
+}
+```
+### Return Type
+Recall that executing the `ListChatMessages` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `ListChatMessagesData`, which is defined in [dataconnect/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface ListChatMessagesData {
+  chatMessages: ({
+    id: string;
+    sender: string;
+    text: string;
+    createdAt: TimestampString;
+  } & ChatMessage_Key)[];
+}
+```
+### Using `ListChatMessages`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, listChatMessages, ListChatMessagesVariables } from '@musically/dataconnect';
+
+// The `ListChatMessages` query requires an argument of type `ListChatMessagesVariables`:
+const listChatMessagesVars: ListChatMessagesVariables = {
+  userId: ..., 
+};
+
+// Call the `listChatMessages()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await listChatMessages(listChatMessagesVars);
+// Variables can be defined inline as well.
+const { data } = await listChatMessages({ userId: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await listChatMessages(dataConnect, listChatMessagesVars);
+
+console.log(data.chatMessages);
+
+// Or, you can use the `Promise` API.
+listChatMessages(listChatMessagesVars).then((response) => {
+  const data = response.data;
+  console.log(data.chatMessages);
+});
+```
+
+### Using `ListChatMessages`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, listChatMessagesRef, ListChatMessagesVariables } from '@musically/dataconnect';
+
+// The `ListChatMessages` query requires an argument of type `ListChatMessagesVariables`:
+const listChatMessagesVars: ListChatMessagesVariables = {
+  userId: ..., 
+};
+
+// Call the `listChatMessagesRef()` function to get a reference to the query.
+const ref = listChatMessagesRef(listChatMessagesVars);
+// Variables can be defined inline as well.
+const ref = listChatMessagesRef({ userId: ..., });
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = listChatMessagesRef(dataConnect, listChatMessagesVars);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.chatMessages);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.chatMessages);
 });
 ```
 
@@ -4887,115 +4783,6 @@ executeMutation(ref).then((response) => {
 });
 ```
 
-## RecordPlay
-You can execute the `RecordPlay` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect/index.d.ts](./index.d.ts):
-```typescript
-recordPlay(vars: RecordPlayVariables): MutationPromise<RecordPlayData, RecordPlayVariables>;
-
-interface RecordPlayRef {
-  ...
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: RecordPlayVariables): MutationRef<RecordPlayData, RecordPlayVariables>;
-}
-export const recordPlayRef: RecordPlayRef;
-```
-You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
-```typescript
-recordPlay(dc: DataConnect, vars: RecordPlayVariables): MutationPromise<RecordPlayData, RecordPlayVariables>;
-
-interface RecordPlayRef {
-  ...
-  (dc: DataConnect, vars: RecordPlayVariables): MutationRef<RecordPlayData, RecordPlayVariables>;
-}
-export const recordPlayRef: RecordPlayRef;
-```
-
-If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the recordPlayRef:
-```typescript
-const name = recordPlayRef.operationName;
-console.log(name);
-```
-
-### Variables
-The `RecordPlay` mutation requires an argument of type `RecordPlayVariables`, which is defined in [dataconnect/index.d.ts](./index.d.ts). It has the following fields:
-
-```typescript
-export interface RecordPlayVariables {
-  trackId: string;
-}
-```
-### Return Type
-Recall that executing the `RecordPlay` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
-
-The `data` property is an object of type `RecordPlayData`, which is defined in [dataconnect/index.d.ts](./index.d.ts). It has the following fields:
-```typescript
-export interface RecordPlayData {
-  playHistory_insert: PlayHistory_Key;
-}
-```
-### Using `RecordPlay`'s action shortcut function
-
-```typescript
-import { getDataConnect } from 'firebase/data-connect';
-import { connectorConfig, recordPlay, RecordPlayVariables } from '@musically/dataconnect';
-
-// The `RecordPlay` mutation requires an argument of type `RecordPlayVariables`:
-const recordPlayVars: RecordPlayVariables = {
-  trackId: ..., 
-};
-
-// Call the `recordPlay()` function to execute the mutation.
-// You can use the `await` keyword to wait for the promise to resolve.
-const { data } = await recordPlay(recordPlayVars);
-// Variables can be defined inline as well.
-const { data } = await recordPlay({ trackId: ..., });
-
-// You can also pass in a `DataConnect` instance to the action shortcut function.
-const dataConnect = getDataConnect(connectorConfig);
-const { data } = await recordPlay(dataConnect, recordPlayVars);
-
-console.log(data.playHistory_insert);
-
-// Or, you can use the `Promise` API.
-recordPlay(recordPlayVars).then((response) => {
-  const data = response.data;
-  console.log(data.playHistory_insert);
-});
-```
-
-### Using `RecordPlay`'s `MutationRef` function
-
-```typescript
-import { getDataConnect, executeMutation } from 'firebase/data-connect';
-import { connectorConfig, recordPlayRef, RecordPlayVariables } from '@musically/dataconnect';
-
-// The `RecordPlay` mutation requires an argument of type `RecordPlayVariables`:
-const recordPlayVars: RecordPlayVariables = {
-  trackId: ..., 
-};
-
-// Call the `recordPlayRef()` function to get a reference to the mutation.
-const ref = recordPlayRef(recordPlayVars);
-// Variables can be defined inline as well.
-const ref = recordPlayRef({ trackId: ..., });
-
-// You can also pass in a `DataConnect` instance to the `MutationRef` function.
-const dataConnect = getDataConnect(connectorConfig);
-const ref = recordPlayRef(dataConnect, recordPlayVars);
-
-// Call `executeMutation()` on the reference to execute the mutation.
-// You can use the `await` keyword to wait for the promise to resolve.
-const { data } = await executeMutation(ref);
-
-console.log(data.playHistory_insert);
-
-// Or, you can use the `Promise` API.
-executeMutation(ref).then((response) => {
-  const data = response.data;
-  console.log(data.playHistory_insert);
-});
-```
-
 ## RemoveBookmarkedTrack
 You can execute the `RemoveBookmarkedTrack` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect/index.d.ts](./index.d.ts):
 ```typescript
@@ -5102,361 +4889,6 @@ console.log(data.bookmarkedTrack_delete);
 executeMutation(ref).then((response) => {
   const data = response.data;
   console.log(data.bookmarkedTrack_delete);
-});
-```
-
-## CreateCameraCapture
-You can execute the `CreateCameraCapture` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect/index.d.ts](./index.d.ts):
-```typescript
-createCameraCapture(vars?: CreateCameraCaptureVariables): MutationPromise<CreateCameraCaptureData, CreateCameraCaptureVariables>;
-
-interface CreateCameraCaptureRef {
-  ...
-  /* Allow users to create refs without passing in DataConnect */
-  (vars?: CreateCameraCaptureVariables): MutationRef<CreateCameraCaptureData, CreateCameraCaptureVariables>;
-}
-export const createCameraCaptureRef: CreateCameraCaptureRef;
-```
-You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
-```typescript
-createCameraCapture(dc: DataConnect, vars?: CreateCameraCaptureVariables): MutationPromise<CreateCameraCaptureData, CreateCameraCaptureVariables>;
-
-interface CreateCameraCaptureRef {
-  ...
-  (dc: DataConnect, vars?: CreateCameraCaptureVariables): MutationRef<CreateCameraCaptureData, CreateCameraCaptureVariables>;
-}
-export const createCameraCaptureRef: CreateCameraCaptureRef;
-```
-
-If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the createCameraCaptureRef:
-```typescript
-const name = createCameraCaptureRef.operationName;
-console.log(name);
-```
-
-### Variables
-The `CreateCameraCapture` mutation has an optional argument of type `CreateCameraCaptureVariables`, which is defined in [dataconnect/index.d.ts](./index.d.ts). It has the following fields:
-
-```typescript
-export interface CreateCameraCaptureVariables {
-  imageUrl?: string | null;
-  videoUrl?: string | null;
-  environmentData?: string | null;
-  generatedTrackId?: string | null;
-}
-```
-### Return Type
-Recall that executing the `CreateCameraCapture` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
-
-The `data` property is an object of type `CreateCameraCaptureData`, which is defined in [dataconnect/index.d.ts](./index.d.ts). It has the following fields:
-```typescript
-export interface CreateCameraCaptureData {
-  cameraCapture_insert: CameraCapture_Key;
-}
-```
-### Using `CreateCameraCapture`'s action shortcut function
-
-```typescript
-import { getDataConnect } from 'firebase/data-connect';
-import { connectorConfig, createCameraCapture, CreateCameraCaptureVariables } from '@musically/dataconnect';
-
-// The `CreateCameraCapture` mutation has an optional argument of type `CreateCameraCaptureVariables`:
-const createCameraCaptureVars: CreateCameraCaptureVariables = {
-  imageUrl: ..., // optional
-  videoUrl: ..., // optional
-  environmentData: ..., // optional
-  generatedTrackId: ..., // optional
-};
-
-// Call the `createCameraCapture()` function to execute the mutation.
-// You can use the `await` keyword to wait for the promise to resolve.
-const { data } = await createCameraCapture(createCameraCaptureVars);
-// Variables can be defined inline as well.
-const { data } = await createCameraCapture({ imageUrl: ..., videoUrl: ..., environmentData: ..., generatedTrackId: ..., });
-// Since all variables are optional for this mutation, you can omit the `CreateCameraCaptureVariables` argument.
-const { data } = await createCameraCapture();
-
-// You can also pass in a `DataConnect` instance to the action shortcut function.
-const dataConnect = getDataConnect(connectorConfig);
-const { data } = await createCameraCapture(dataConnect, createCameraCaptureVars);
-
-console.log(data.cameraCapture_insert);
-
-// Or, you can use the `Promise` API.
-createCameraCapture(createCameraCaptureVars).then((response) => {
-  const data = response.data;
-  console.log(data.cameraCapture_insert);
-});
-```
-
-### Using `CreateCameraCapture`'s `MutationRef` function
-
-```typescript
-import { getDataConnect, executeMutation } from 'firebase/data-connect';
-import { connectorConfig, createCameraCaptureRef, CreateCameraCaptureVariables } from '@musically/dataconnect';
-
-// The `CreateCameraCapture` mutation has an optional argument of type `CreateCameraCaptureVariables`:
-const createCameraCaptureVars: CreateCameraCaptureVariables = {
-  imageUrl: ..., // optional
-  videoUrl: ..., // optional
-  environmentData: ..., // optional
-  generatedTrackId: ..., // optional
-};
-
-// Call the `createCameraCaptureRef()` function to get a reference to the mutation.
-const ref = createCameraCaptureRef(createCameraCaptureVars);
-// Variables can be defined inline as well.
-const ref = createCameraCaptureRef({ imageUrl: ..., videoUrl: ..., environmentData: ..., generatedTrackId: ..., });
-// Since all variables are optional for this mutation, you can omit the `CreateCameraCaptureVariables` argument.
-const ref = createCameraCaptureRef();
-
-// You can also pass in a `DataConnect` instance to the `MutationRef` function.
-const dataConnect = getDataConnect(connectorConfig);
-const ref = createCameraCaptureRef(dataConnect, createCameraCaptureVars);
-
-// Call `executeMutation()` on the reference to execute the mutation.
-// You can use the `await` keyword to wait for the promise to resolve.
-const { data } = await executeMutation(ref);
-
-console.log(data.cameraCapture_insert);
-
-// Or, you can use the `Promise` API.
-executeMutation(ref).then((response) => {
-  const data = response.data;
-  console.log(data.cameraCapture_insert);
-});
-```
-
-## CreateVideoDigestion
-You can execute the `CreateVideoDigestion` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect/index.d.ts](./index.d.ts):
-```typescript
-createVideoDigestion(vars: CreateVideoDigestionVariables): MutationPromise<CreateVideoDigestionData, CreateVideoDigestionVariables>;
-
-interface CreateVideoDigestionRef {
-  ...
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: CreateVideoDigestionVariables): MutationRef<CreateVideoDigestionData, CreateVideoDigestionVariables>;
-}
-export const createVideoDigestionRef: CreateVideoDigestionRef;
-```
-You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
-```typescript
-createVideoDigestion(dc: DataConnect, vars: CreateVideoDigestionVariables): MutationPromise<CreateVideoDigestionData, CreateVideoDigestionVariables>;
-
-interface CreateVideoDigestionRef {
-  ...
-  (dc: DataConnect, vars: CreateVideoDigestionVariables): MutationRef<CreateVideoDigestionData, CreateVideoDigestionVariables>;
-}
-export const createVideoDigestionRef: CreateVideoDigestionRef;
-```
-
-If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the createVideoDigestionRef:
-```typescript
-const name = createVideoDigestionRef.operationName;
-console.log(name);
-```
-
-### Variables
-The `CreateVideoDigestion` mutation requires an argument of type `CreateVideoDigestionVariables`, which is defined in [dataconnect/index.d.ts](./index.d.ts). It has the following fields:
-
-```typescript
-export interface CreateVideoDigestionVariables {
-  videoUrl: string;
-  extractedAudioUrl?: string | null;
-  atmosphereSummary?: string | null;
-  generatedTrackId?: string | null;
-}
-```
-### Return Type
-Recall that executing the `CreateVideoDigestion` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
-
-The `data` property is an object of type `CreateVideoDigestionData`, which is defined in [dataconnect/index.d.ts](./index.d.ts). It has the following fields:
-```typescript
-export interface CreateVideoDigestionData {
-  videoDigestion_insert: VideoDigestion_Key;
-}
-```
-### Using `CreateVideoDigestion`'s action shortcut function
-
-```typescript
-import { getDataConnect } from 'firebase/data-connect';
-import { connectorConfig, createVideoDigestion, CreateVideoDigestionVariables } from '@musically/dataconnect';
-
-// The `CreateVideoDigestion` mutation requires an argument of type `CreateVideoDigestionVariables`:
-const createVideoDigestionVars: CreateVideoDigestionVariables = {
-  videoUrl: ..., 
-  extractedAudioUrl: ..., // optional
-  atmosphereSummary: ..., // optional
-  generatedTrackId: ..., // optional
-};
-
-// Call the `createVideoDigestion()` function to execute the mutation.
-// You can use the `await` keyword to wait for the promise to resolve.
-const { data } = await createVideoDigestion(createVideoDigestionVars);
-// Variables can be defined inline as well.
-const { data } = await createVideoDigestion({ videoUrl: ..., extractedAudioUrl: ..., atmosphereSummary: ..., generatedTrackId: ..., });
-
-// You can also pass in a `DataConnect` instance to the action shortcut function.
-const dataConnect = getDataConnect(connectorConfig);
-const { data } = await createVideoDigestion(dataConnect, createVideoDigestionVars);
-
-console.log(data.videoDigestion_insert);
-
-// Or, you can use the `Promise` API.
-createVideoDigestion(createVideoDigestionVars).then((response) => {
-  const data = response.data;
-  console.log(data.videoDigestion_insert);
-});
-```
-
-### Using `CreateVideoDigestion`'s `MutationRef` function
-
-```typescript
-import { getDataConnect, executeMutation } from 'firebase/data-connect';
-import { connectorConfig, createVideoDigestionRef, CreateVideoDigestionVariables } from '@musically/dataconnect';
-
-// The `CreateVideoDigestion` mutation requires an argument of type `CreateVideoDigestionVariables`:
-const createVideoDigestionVars: CreateVideoDigestionVariables = {
-  videoUrl: ..., 
-  extractedAudioUrl: ..., // optional
-  atmosphereSummary: ..., // optional
-  generatedTrackId: ..., // optional
-};
-
-// Call the `createVideoDigestionRef()` function to get a reference to the mutation.
-const ref = createVideoDigestionRef(createVideoDigestionVars);
-// Variables can be defined inline as well.
-const ref = createVideoDigestionRef({ videoUrl: ..., extractedAudioUrl: ..., atmosphereSummary: ..., generatedTrackId: ..., });
-
-// You can also pass in a `DataConnect` instance to the `MutationRef` function.
-const dataConnect = getDataConnect(connectorConfig);
-const ref = createVideoDigestionRef(dataConnect, createVideoDigestionVars);
-
-// Call `executeMutation()` on the reference to execute the mutation.
-// You can use the `await` keyword to wait for the promise to resolve.
-const { data } = await executeMutation(ref);
-
-console.log(data.videoDigestion_insert);
-
-// Or, you can use the `Promise` API.
-executeMutation(ref).then((response) => {
-  const data = response.data;
-  console.log(data.videoDigestion_insert);
-});
-```
-
-## AddChatMessage
-You can execute the `AddChatMessage` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect/index.d.ts](./index.d.ts):
-```typescript
-addChatMessage(vars: AddChatMessageVariables): MutationPromise<AddChatMessageData, AddChatMessageVariables>;
-
-interface AddChatMessageRef {
-  ...
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: AddChatMessageVariables): MutationRef<AddChatMessageData, AddChatMessageVariables>;
-}
-export const addChatMessageRef: AddChatMessageRef;
-```
-You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
-```typescript
-addChatMessage(dc: DataConnect, vars: AddChatMessageVariables): MutationPromise<AddChatMessageData, AddChatMessageVariables>;
-
-interface AddChatMessageRef {
-  ...
-  (dc: DataConnect, vars: AddChatMessageVariables): MutationRef<AddChatMessageData, AddChatMessageVariables>;
-}
-export const addChatMessageRef: AddChatMessageRef;
-```
-
-If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the addChatMessageRef:
-```typescript
-const name = addChatMessageRef.operationName;
-console.log(name);
-```
-
-### Variables
-The `AddChatMessage` mutation requires an argument of type `AddChatMessageVariables`, which is defined in [dataconnect/index.d.ts](./index.d.ts). It has the following fields:
-
-```typescript
-export interface AddChatMessageVariables {
-  userId: string;
-  sender: string;
-  text: string;
-}
-```
-### Return Type
-Recall that executing the `AddChatMessage` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
-
-The `data` property is an object of type `AddChatMessageData`, which is defined in [dataconnect/index.d.ts](./index.d.ts). It has the following fields:
-```typescript
-export interface AddChatMessageData {
-  chatMessage_insert: ChatMessage_Key;
-}
-```
-### Using `AddChatMessage`'s action shortcut function
-
-```typescript
-import { getDataConnect } from 'firebase/data-connect';
-import { connectorConfig, addChatMessage, AddChatMessageVariables } from '@musically/dataconnect';
-
-// The `AddChatMessage` mutation requires an argument of type `AddChatMessageVariables`:
-const addChatMessageVars: AddChatMessageVariables = {
-  userId: ..., 
-  sender: ..., 
-  text: ..., 
-};
-
-// Call the `addChatMessage()` function to execute the mutation.
-// You can use the `await` keyword to wait for the promise to resolve.
-const { data } = await addChatMessage(addChatMessageVars);
-// Variables can be defined inline as well.
-const { data } = await addChatMessage({ userId: ..., sender: ..., text: ..., });
-
-// You can also pass in a `DataConnect` instance to the action shortcut function.
-const dataConnect = getDataConnect(connectorConfig);
-const { data } = await addChatMessage(dataConnect, addChatMessageVars);
-
-console.log(data.chatMessage_insert);
-
-// Or, you can use the `Promise` API.
-addChatMessage(addChatMessageVars).then((response) => {
-  const data = response.data;
-  console.log(data.chatMessage_insert);
-});
-```
-
-### Using `AddChatMessage`'s `MutationRef` function
-
-```typescript
-import { getDataConnect, executeMutation } from 'firebase/data-connect';
-import { connectorConfig, addChatMessageRef, AddChatMessageVariables } from '@musically/dataconnect';
-
-// The `AddChatMessage` mutation requires an argument of type `AddChatMessageVariables`:
-const addChatMessageVars: AddChatMessageVariables = {
-  userId: ..., 
-  sender: ..., 
-  text: ..., 
-};
-
-// Call the `addChatMessageRef()` function to get a reference to the mutation.
-const ref = addChatMessageRef(addChatMessageVars);
-// Variables can be defined inline as well.
-const ref = addChatMessageRef({ userId: ..., sender: ..., text: ..., });
-
-// You can also pass in a `DataConnect` instance to the `MutationRef` function.
-const dataConnect = getDataConnect(connectorConfig);
-const ref = addChatMessageRef(dataConnect, addChatMessageVars);
-
-// Call `executeMutation()` on the reference to execute the mutation.
-// You can use the `await` keyword to wait for the promise to resolve.
-const { data } = await executeMutation(ref);
-
-console.log(data.chatMessage_insert);
-
-// Or, you can use the `Promise` API.
-executeMutation(ref).then((response) => {
-  const data = response.data;
-  console.log(data.chatMessage_insert);
 });
 ```
 
@@ -5747,7 +5179,7 @@ Recall that executing the `SeedAIPreset` mutation returns a `MutationPromise` th
 The `data` property is an object of type `SeedAiPresetData`, which is defined in [dataconnect/index.d.ts](./index.d.ts). It has the following fields:
 ```typescript
 export interface SeedAiPresetData {
-  aIPreset_insert: AIPreset_Key;
+  aiPreset_insert: AiPreset_Key;
 }
 ```
 ### Using `SeedAIPreset`'s action shortcut function
@@ -5773,12 +5205,12 @@ const { data } = await seedAiPreset({ name: ..., promptFragment: ..., imageUrl: 
 const dataConnect = getDataConnect(connectorConfig);
 const { data } = await seedAiPreset(dataConnect, seedAiPresetVars);
 
-console.log(data.aIPreset_insert);
+console.log(data.aiPreset_insert);
 
 // Or, you can use the `Promise` API.
 seedAiPreset(seedAiPresetVars).then((response) => {
   const data = response.data;
-  console.log(data.aIPreset_insert);
+  console.log(data.aiPreset_insert);
 });
 ```
 
@@ -5808,12 +5240,12 @@ const ref = seedAiPresetRef(dataConnect, seedAiPresetVars);
 // You can use the `await` keyword to wait for the promise to resolve.
 const { data } = await executeMutation(ref);
 
-console.log(data.aIPreset_insert);
+console.log(data.aiPreset_insert);
 
 // Or, you can use the `Promise` API.
 executeMutation(ref).then((response) => {
   const data = response.data;
-  console.log(data.aIPreset_insert);
+  console.log(data.aiPreset_insert);
 });
 ```
 
@@ -7318,6 +6750,230 @@ console.log(data.userEpisodeProgress_upsert);
 executeMutation(ref).then((response) => {
   const data = response.data;
   console.log(data.userEpisodeProgress_upsert);
+});
+```
+
+## AddChatMessage
+You can execute the `AddChatMessage` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect/index.d.ts](./index.d.ts):
+```typescript
+addChatMessage(vars: AddChatMessageVariables): MutationPromise<AddChatMessageData, AddChatMessageVariables>;
+
+interface AddChatMessageRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: AddChatMessageVariables): MutationRef<AddChatMessageData, AddChatMessageVariables>;
+}
+export const addChatMessageRef: AddChatMessageRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+addChatMessage(dc: DataConnect, vars: AddChatMessageVariables): MutationPromise<AddChatMessageData, AddChatMessageVariables>;
+
+interface AddChatMessageRef {
+  ...
+  (dc: DataConnect, vars: AddChatMessageVariables): MutationRef<AddChatMessageData, AddChatMessageVariables>;
+}
+export const addChatMessageRef: AddChatMessageRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the addChatMessageRef:
+```typescript
+const name = addChatMessageRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `AddChatMessage` mutation requires an argument of type `AddChatMessageVariables`, which is defined in [dataconnect/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface AddChatMessageVariables {
+  userId: string;
+  sender: string;
+  text: string;
+}
+```
+### Return Type
+Recall that executing the `AddChatMessage` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `AddChatMessageData`, which is defined in [dataconnect/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface AddChatMessageData {
+  chatMessage_insert: ChatMessage_Key;
+}
+```
+### Using `AddChatMessage`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, addChatMessage, AddChatMessageVariables } from '@musically/dataconnect';
+
+// The `AddChatMessage` mutation requires an argument of type `AddChatMessageVariables`:
+const addChatMessageVars: AddChatMessageVariables = {
+  userId: ..., 
+  sender: ..., 
+  text: ..., 
+};
+
+// Call the `addChatMessage()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await addChatMessage(addChatMessageVars);
+// Variables can be defined inline as well.
+const { data } = await addChatMessage({ userId: ..., sender: ..., text: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await addChatMessage(dataConnect, addChatMessageVars);
+
+console.log(data.chatMessage_insert);
+
+// Or, you can use the `Promise` API.
+addChatMessage(addChatMessageVars).then((response) => {
+  const data = response.data;
+  console.log(data.chatMessage_insert);
+});
+```
+
+### Using `AddChatMessage`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, addChatMessageRef, AddChatMessageVariables } from '@musically/dataconnect';
+
+// The `AddChatMessage` mutation requires an argument of type `AddChatMessageVariables`:
+const addChatMessageVars: AddChatMessageVariables = {
+  userId: ..., 
+  sender: ..., 
+  text: ..., 
+};
+
+// Call the `addChatMessageRef()` function to get a reference to the mutation.
+const ref = addChatMessageRef(addChatMessageVars);
+// Variables can be defined inline as well.
+const ref = addChatMessageRef({ userId: ..., sender: ..., text: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = addChatMessageRef(dataConnect, addChatMessageVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.chatMessage_insert);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.chatMessage_insert);
+});
+```
+
+## RecordPlay
+You can execute the `RecordPlay` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect/index.d.ts](./index.d.ts):
+```typescript
+recordPlay(vars: RecordPlayVariables): MutationPromise<RecordPlayData, RecordPlayVariables>;
+
+interface RecordPlayRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: RecordPlayVariables): MutationRef<RecordPlayData, RecordPlayVariables>;
+}
+export const recordPlayRef: RecordPlayRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+recordPlay(dc: DataConnect, vars: RecordPlayVariables): MutationPromise<RecordPlayData, RecordPlayVariables>;
+
+interface RecordPlayRef {
+  ...
+  (dc: DataConnect, vars: RecordPlayVariables): MutationRef<RecordPlayData, RecordPlayVariables>;
+}
+export const recordPlayRef: RecordPlayRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the recordPlayRef:
+```typescript
+const name = recordPlayRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `RecordPlay` mutation requires an argument of type `RecordPlayVariables`, which is defined in [dataconnect/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface RecordPlayVariables {
+  trackId: string;
+}
+```
+### Return Type
+Recall that executing the `RecordPlay` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `RecordPlayData`, which is defined in [dataconnect/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface RecordPlayData {
+  playHistory_insert: PlayHistory_Key;
+}
+```
+### Using `RecordPlay`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, recordPlay, RecordPlayVariables } from '@musically/dataconnect';
+
+// The `RecordPlay` mutation requires an argument of type `RecordPlayVariables`:
+const recordPlayVars: RecordPlayVariables = {
+  trackId: ..., 
+};
+
+// Call the `recordPlay()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await recordPlay(recordPlayVars);
+// Variables can be defined inline as well.
+const { data } = await recordPlay({ trackId: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await recordPlay(dataConnect, recordPlayVars);
+
+console.log(data.playHistory_insert);
+
+// Or, you can use the `Promise` API.
+recordPlay(recordPlayVars).then((response) => {
+  const data = response.data;
+  console.log(data.playHistory_insert);
+});
+```
+
+### Using `RecordPlay`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, recordPlayRef, RecordPlayVariables } from '@musically/dataconnect';
+
+// The `RecordPlay` mutation requires an argument of type `RecordPlayVariables`:
+const recordPlayVars: RecordPlayVariables = {
+  trackId: ..., 
+};
+
+// Call the `recordPlayRef()` function to get a reference to the mutation.
+const ref = recordPlayRef(recordPlayVars);
+// Variables can be defined inline as well.
+const ref = recordPlayRef({ trackId: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = recordPlayRef(dataConnect, recordPlayVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.playHistory_insert);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.playHistory_insert);
 });
 ```
 

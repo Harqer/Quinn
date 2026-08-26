@@ -2,11 +2,11 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from '../../App';
 import { useMave } from '../../hooks/useMave';
 import { usePlayerContext } from '../../contexts/PlayerContext';
-import { LiveSessionHeader } from '../../components/molecules/LiveSessionHeader';
-import { LiveCameraView } from '../../components/organisms/LiveCameraView';
-import { LiveSessionInput } from '../../components/organisms/LiveSessionInput';
-import { LiveChatMessage } from '../../components/molecules/LiveChatMessage';
-import { Typography } from '../../components/atoms/Typography';
+import { LiveSessionHeader } from '../../components/live/LiveSessionHeader';
+import { LiveCameraView } from '../../components/live/LiveCameraView';
+import { LiveSessionInput } from '../../components/live/LiveSessionInput';
+import { LiveChatMessage } from '../../components/chat/LiveChatMessage';
+import { Typography } from '../../components/core/Typography';
 
 export const LiveSessionScreen: React.FC = () => {
   const [input, setInput] = useState('');
@@ -84,6 +84,10 @@ export const LiveSessionScreen: React.FC = () => {
   const captureAndSendFrame = (isAuto: boolean | React.MouseEvent = false) => {
     const isAutomatic = isAuto === true;
     if (!videoRef.current || !showCamera || isGenerating) return;
+    if (videoRef.current.readyState < HTMLMediaElement.HAVE_CURRENT_DATA || !videoRef.current.videoWidth) {
+      if (!isAutomatic) window.dispatchEvent(new CustomEvent('show-toast', { detail: 'Camera is still starting. Try again in a moment.' }));
+      return;
+    }
     
     const canvas = document.createElement('canvas');
     canvas.width = videoRef.current.videoWidth;
@@ -95,9 +99,7 @@ export const LiveSessionScreen: React.FC = () => {
     const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
     sendVisionFrame(dataUrl);
     
-    if (isAutomatic) {
-       sendText("Tweak the instrumentation based on this new visual.");
-    } else {
+    if (!isAutomatic) {
        sendText("Make a song based on this picture");
        toggleCamera();
     }
@@ -121,7 +123,7 @@ export const LiveSessionScreen: React.FC = () => {
         isConnected={isConnected} 
         onNavigateHome={() => navigate('home')} 
         onClose={() => navigate('home')}
-        onMoreOptions={() => {}}
+        onMoreOptions={() => window.dispatchEvent(new CustomEvent('show-options-menu', { detail: 'live' }))}
       />
 
       <LiveCameraView 
@@ -145,6 +147,7 @@ export const LiveSessionScreen: React.FC = () => {
           <LiveChatMessage 
              key={msg.id} 
              msg={msg} 
+             onPlayTrack={playTrack}
              isGenerating={isGenerating} 
              isFirst={index === 0} 
           />

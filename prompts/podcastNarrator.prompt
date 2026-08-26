@@ -7,6 +7,7 @@ input:
     systemInstruction: string
     previousContext?: string
     targetEpisodes?: integer
+    outputLanguage?: string
 output:
   format: json
   schema:
@@ -40,6 +41,9 @@ Even in a non-fiction or conversational format, you must treat the script as a c
 
 You are generating a narrative series. To ensure cohesive storytelling, you must first conceptualize an overarching narrative arc that will span {{targetEpisodes}} episodes (default to 3 if not specified). 
 Once you have formulated this narrative arc, you must output EXACTLY ONE episode (the current episode) in your JSON array output. Do not output all episodes at once. Your `episodes` array must contain only 1 item, which is the script for the current episode. The script should be comprehensive but limit yourself to approximately 1000 to 2500 words per episode.
+{{#if outputLanguage}}
+IMPORTANT: You MUST write the episode script and title entirely in the following language: {{outputLanguage}}.
+{{/if}}
 {{#if previousContext}}
 PREVIOUS STORY CONTEXT:
 {{previousContext}}

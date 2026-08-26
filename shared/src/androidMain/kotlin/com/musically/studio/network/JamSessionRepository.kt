@@ -1,13 +1,20 @@
 package com.musically.studio.network
 
-import com.google.firebase.database.DataSnapshot
-import com.google.firebase.database.DatabaseError
-import com.google.firebase.database.FirebaseDatabase
-import com.google.firebase.database.ValueEventListener
-import kotlinx.coroutines.channels.awaitClose
+import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.postgrest.postgrest
+import io.github.jan.supabase.realtime.realtime
+import io.github.jan.supabase.realtime.channel
+import io.github.jan.supabase.realtime.postgresChangeFlow
+import io.github.jan.supabase.realtime.PostgresAction
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.callbackFlow
-import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.flow.mapNotNull
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.catch
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.decodeFromJsonElement
+import kotlinx.serialization.json.encodeToJsonElement
+import kotlinx.serialization.json.jsonObject
 import javax.inject.Inject
 import javax.inject.Singleton
 import timber.log.Timber
@@ -32,6 +39,7 @@ enum class TriviaState {
     NONE
 }
 
+@Serializable
 data class JamParticipant(
     val uid: String = "",
     val displayName: String = "",
@@ -39,6 +47,7 @@ data class JamParticipant(
     val score: Int = 0
 )
 
+@Serializable
 data class JamQueueItem(
     val id: String = "",
     val trackId: String = "",
@@ -48,15 +57,14 @@ data class JamQueueItem(
     val timestamp: Long = 0L
 )
 
+@Serializable
 data class JamSession(
     val roomId: String = "",
     val hostId: String = "",
     val gameMode: String = GameMode.REMIX.name,
     val status: String = SessionStatus.LOBBY.name,
     val participants: Map<String, JamParticipant> = emptyMap(),
-    // Used in Remix mode to store layers (e.g., "Bass", "Drums")
     val tracks: Map<String, String> = emptyMap(),
-    // Used in Trivia mode to store the current target song/snippet
     val currentTriviaTrack: String = "",
     val triviaCategory: String = "All",
     val requiredNotes: Int = 0,
@@ -73,30 +81,11 @@ data class JamSession(
 
 @Singleton
 class JamSessionRepository @Inject constructor(
-    private val database: FirebaseDatabase
+    private val supabase: SupabaseClient
 ) {
-    private val jamRef = database.getReference("jam_sessions")
 
     suspend fun createRoom(hostId: String, hostName: String, hostAvatar: String, gameMode: GameMode, triviaCategory: String = "All"): String {
-        var roomCode = ""
-        var isUnique = false
-        var attempts = 0
-        val maxAttempts = 10
-
-        while (!isUnique && attempts < maxAttempts) {
-            roomCode = (10000..99999).random().toString()
-            val existing = jamRef.child(roomCode).get().await()
-            if (!existing.exists()) {
-                isUnique = true
-            }
-            attempts++
-        }
-
-        if (!isUnique) {
-            // Fallback to a push ID if we miraculously collide 10 times
-            roomCode = jamRef.push().key?.takeLast(5) ?: "99999"
-        }
-
+        var roomCode = (10000..99999).random().toString()
         val session = JamSession(
             roomId = roomCode,
             hostId = hostId,
@@ -107,18 +96,30 @@ class JamSessionRepository @Inject constructor(
                 hostId to JamParticipant(uid = hostId, displayName = hostName, avatarUrl = hostAvatar)
             )
         )
-
-        jamRef.child(roomCode).setValue(session).await()
+        try {
+            supabase.postgrest["jam_sessions"].insert(session)
+        } catch (e: Exception) {
+            Timber.e(e, "Failed to create room with explicit code, trying again")
+            roomCode = (10000..99999).random().toString()
+            val newSession = session.copy(roomId = roomCode)
+            supabase.postgrest["jam_sessions"].insert(newSession)
+        }
         return roomCode
     }
 
     suspend fun joinRoom(roomCode: String, uid: String, displayName: String, avatarUrl: String): Boolean {
         return try {
-            val roomSnapshot = jamRef.child(roomCode).get().await()
-            if (!roomSnapshot.exists()) return false
-
-            val participant = JamParticipant(uid = uid, displayName = displayName, avatarUrl = avatarUrl)
-            jamRef.child(roomCode).child("participants").child(uid).setValue(participant).await()
+            val session = supabase.postgrest["jam_sessions"]
+                .select { filter { eq("roomId", roomCode) } }
+                .decodeSingleOrNull<JamSession>() ?: return false
+            
+            val newParticipants = session.participants.toMutableMap()
+            newParticipants[uid] = JamParticipant(uid = uid, displayName = displayName, avatarUrl = avatarUrl)
+            
+            supabase.postgrest["jam_sessions"]
+                .update({ set("participants", newParticipants) }) {
+                    filter { eq("roomId", roomCode) }
+                }
             true
         } catch (e: Exception) {
             Timber.e(e, "Failed to join room $roomCode")
@@ -126,56 +127,81 @@ class JamSessionRepository @Inject constructor(
         }
     }
 
-    fun observeRoom(roomCode: String): Flow<JamSession?> = callbackFlow {
-        val ref = jamRef.child(roomCode)
-        val listener = object : ValueEventListener {
-            override fun onDataChange(snapshot: DataSnapshot) {
-                val session = snapshot.getValue(JamSession::class.java)
-                trySend(session)
+    fun observeRoom(roomCode: String): Flow<JamSession?> {
+        val channel = supabase.realtime.channel("public:jam_sessions:roomId=eq.$roomCode")
+        val flow = channel.postgresChangeFlow<PostgresAction>(schema = "public")
+            .mapNotNull {
+                supabase.postgrest["jam_sessions"]
+                    .select { filter { eq("roomId", roomCode) } }
+                    .decodeSingleOrNull<JamSession>()
             }
-
-            override fun onCancelled(error: DatabaseError) {
-                Timber.e(error.toException(), "Failed to observe Jam Session $roomCode")
-                close(error.toException())
+            .onStart { 
+                supabase.realtime.connect()
+                channel.subscribe() 
+                val initial = supabase.postgrest["jam_sessions"]
+                    .select { filter { eq("roomId", roomCode) } }
+                    .decodeSingleOrNull<JamSession>()
+                if (initial != null) {
+                    emit(initial)
+                }
             }
-        }
-
-        ref.addValueEventListener(listener)
-        awaitClose { ref.removeEventListener(listener) }
+            .catch { e -> Timber.e(e, "Error observing room") }
+        
+        return flow
     }
 
     suspend fun updateStatus(roomCode: String, status: SessionStatus) {
-        jamRef.child(roomCode).child("status").setValue(status.name).await()
+        supabase.postgrest["jam_sessions"].update({ set("status", status.name) }) {
+            filter { eq("roomId", roomCode) }
+        }
     }
 
     suspend fun addTrackLayer(roomCode: String, layerId: String, prompt: String) {
-        jamRef.child(roomCode).child("tracks").child(layerId).setValue(prompt).await()
+        val session = supabase.postgrest["jam_sessions"]
+            .select { filter { eq("roomId", roomCode) } }
+            .decodeSingleOrNull<JamSession>() ?: return
+        
+        val newTracks = session.tracks.toMutableMap()
+        newTracks[layerId] = prompt
+        
+        supabase.postgrest["jam_sessions"].update({ set("tracks", newTracks) }) {
+            filter { eq("roomId", roomCode) }
+        }
     }
 
     suspend fun setTriviaTarget(roomCode: String, trackId: String, notes: Int = 0) {
-        val updates = mapOf(
-            "currentTriviaTrack" to trackId,
-            "requiredNotes" to notes
-        )
-        jamRef.child(roomCode).updateChildren(updates).await()
+        supabase.postgrest["jam_sessions"].update(
+            {
+                set("currentTriviaTrack", trackId)
+                set("requiredNotes", notes)
+            }
+        ) { filter { eq("roomId", roomCode) } }
     }
     
     suspend fun updateTriviaState(roomCode: String, state: TriviaState) {
-        jamRef.child(roomCode).child("currentTriviaState").setValue(state.name).await()
+        supabase.postgrest["jam_sessions"].update({ set("currentTriviaState", state.name) }) {
+            filter { eq("roomId", roomCode) }
+        }
     }
 
     suspend fun submitTriviaGuess(roomCode: String, wasCorrect: Boolean, actualSong: String) {
-        val updates = mapOf(
-            "lastGuessCorrect" to wasCorrect,
-            "lastActualSong" to actualSong,
-            "currentTriviaState" to TriviaState.REVEAL.name
-        )
-        jamRef.child(roomCode).updateChildren(updates).await()
+        supabase.postgrest["jam_sessions"].update(
+            {
+                set("lastGuessCorrect", wasCorrect)
+                set("lastActualSong", actualSong)
+                set("currentTriviaState", TriviaState.REVEAL.name)
+            }
+        ) { filter { eq("roomId", roomCode) } }
     }
 
     suspend fun addTrackToQueue(roomCode: String, trackId: String, trackName: String, audioUrl: String, addedByUid: String) {
-        val queueId = jamRef.child(roomCode).child("sharedQueue").push().key ?: return
-        val item = JamQueueItem(
+        val session = supabase.postgrest["jam_sessions"]
+            .select { filter { eq("roomId", roomCode) } }
+            .decodeSingleOrNull<JamSession>() ?: return
+        
+        val newQueue = session.sharedQueue.toMutableMap()
+        val queueId = java.util.UUID.randomUUID().toString()
+        newQueue[queueId] = JamQueueItem(
             id = queueId,
             trackId = trackId,
             trackName = trackName,
@@ -183,6 +209,9 @@ class JamSessionRepository @Inject constructor(
             addedByUid = addedByUid,
             timestamp = System.currentTimeMillis()
         )
-        jamRef.child(roomCode).child("sharedQueue").child(queueId).setValue(item).await()
+        
+        supabase.postgrest["jam_sessions"].update({ set("sharedQueue", newQueue) }) {
+            filter { eq("roomId", roomCode) }
+        }
     }
 }

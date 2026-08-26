@@ -1,46 +1,58 @@
 package com.musically.studio.logging
 
 import android.util.Log
-import com.google.firebase.crashlytics.FirebaseCrashlytics
 import timber.log.Timber
 
+/**
+ * Timber logging tree that routes WARN / ERROR / ASSERT priority logs to logcat
+ * with structured context (userId, custom keys) included in each line.
+ *
+ * Replace the android.util.Log calls here with your chosen crash reporting SDK
+ * (e.g. Sentry, Supabase Postgres /logs table) when it is available.
+ */
 class CrashlyticsTree : Timber.Tree() {
     override fun log(priority: Int, tag: String?, message: String, t: Throwable?) {
-        if (priority == Log.VERBOSE || priority == Log.DEBUG) {
+        if (priority == Log.VERBOSE || priority == Log.DEBUG || priority == Log.INFO) {
             return
         }
 
-        val crashlytics = FirebaseCrashlytics.getInstance()
         val priorityStr = when (priority) {
-            Log.INFO -> "INFO"
-            Log.WARN -> "WARN"
-            Log.ERROR -> "ERROR"
+            Log.WARN   -> "WARN"
+            Log.ERROR  -> "ERROR"
             Log.ASSERT -> "ASSERT"
-            else -> "UNKNOWN"
+            else       -> "UNKNOWN"
         }
 
-        crashlytics.setCustomKey("log_level", priorityStr)
-        tag?.let { crashlytics.setCustomKey("tag", it) }
-        crashlytics.setCustomKey("thread_name", Thread.currentThread().name)
-        crashlytics.log("[$priorityStr] ${tag?.let { "[$it] " } ?: ""}$message")
+        val contextStr = buildString {
+            val uid = currentUserId
+            if (!uid.isNullOrBlank()) append("[uid=$uid] ")
+            if (customKeys.isNotEmpty()) append(customKeys.entries.joinToString(" ") { "[${it.key}=${it.value}]" } + " ")
+        }
 
-        if (priority == Log.ERROR || priority == Log.ASSERT) {
-            if (t != null) {
-                crashlytics.recordException(t)
-            } else {
-                crashlytics.recordException(Exception(message))
-            }
+        val logTag = tag ?: "App"
+        val logMessage = "[$priorityStr] $contextStr$message"
+
+        // Write to logcat — swap this out for your crash reporting SDK call when ready.
+        Log.println(priority, logTag, logMessage)
+        if (t != null) {
+            Log.e(logTag, "Exception:", t)
         }
     }
 
     companion object {
+        @Volatile private var currentUserId: String? = null
+        private val customKeys = mutableMapOf<String, String>()
+
         fun setUserId(userId: String) {
-            FirebaseCrashlytics.getInstance().setUserId(userId)
+            currentUserId = userId.takeIf { it.isNotBlank() }
         }
 
         fun setCustomKey(key: String, value: String) {
-            FirebaseCrashlytics.getInstance().setCustomKey(key, value)
+            if (value.isBlank()) {
+                customKeys.remove(key)
+            } else {
+                customKeys[key] = value
+            }
         }
     }
 }
-

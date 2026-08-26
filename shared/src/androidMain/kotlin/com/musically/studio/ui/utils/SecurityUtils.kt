@@ -24,6 +24,7 @@ object SecurityUtils {
     /**
      * Safely launches an external web browser intent only if the URL is valid.
      */
+    @android.annotation.SuppressLint("WearRecents")
     fun safeLaunchUrl(context: Context, url: String?) {
         if (!isValidWebUrl(url)) {
             Timber.w("Refusing to launch invalid or unsafe URL scheme: $url")

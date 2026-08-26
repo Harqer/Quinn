@@ -1,0 +1,60 @@
+{
+  "domain": "Data Safety and Privacy",
+  "findings": [
+    {
+      "psl_constant": "PERFORMANCE_DIAGNOSTICS",
+      "policy_id": "data_safety_section",
+      "issue_summary": "Data Safety Compliant (Local-Only)",
+      "severity": "SUGGESTION",
+      "files_involved": [
+        "tv/src/main/res/values/strings.xml",
+        "wear/src/main/java/com/example/jetcaster/JetcasterWearApplication.kt",
+        "app/src/main/java/com/musically/studio/MyApplication.kt"
+      ],
+      "evidence": "Forward trace of every provided source found no off-device transmission of performance diagnostics. (1) tv/src/main/res/values/strings.xml:61 defines 'elapsed_time' ('%1$s • %2$s') purely as a UI string resource used to render playback elapsed time in the player screens (consumed locally by ElapsedTime composable in tv PlayerScreen.kt); it is displayed on-screen and never serialized to any network payload or logger. (2) wear/src/main/java/com/example/jetcaster/JetcasterWearApplication.kt:20 imports android.os.StrictMode but never configures or enables it (no StrictMode.setThreadPolicy/setVmPolicy call, no penalty callback that could report diagnostics); it remains inert local-debug scaffolding. (3) The telemetry-like fields in app MainActivity (currentBatteryLevel, isWearDetected, lastLoggedGesture) are plain in-memory fields written by handleTelemetryUpdate/registerGesture and never passed to any sink. Build files (gradle/libs.versions.toml, app/build.gradle.kts, tv/build.gradle.kts) confirm no Firebase Analytics/Crashlytics, Ads, Mixpanel, Adjust or AppsFlyer SDK is integrated, so heuristic #2 (SDK siphoning) does not apply. One caution flag: MyApplication.kt:28-37 conditionally plants a custom Timber tree named 'CrashlyticsTree' gated behind the 'has_accepted_privacy_policy' SharedPreferences flag (privacy-consent gatekeeper present), but the class source (com.musically.studio.logging.CrashlyticsTree) is absent from the repository, so its upload behavior cannot be technically verified.",
+      "recommendation": "No declaration required for the elapsed-time UI string or the unused StrictMode import. As a double-check item: locate and review the missing com.musically.studio.logging.CrashlyticsTree implementation before release - if it uploads log/diagnostic payloads off-device, declare App performance diagnostics/Diagnostics -> Crash logs in the Play Store Data Safety form (it appears consent-gated via has_accepted_privacy_policy, satisfying prominent disclosure, but verify the writer of that flag shows the policy text before any telemetry fires), and confirm no user identifiers are attached to diagnostic payloads.",
+      "is_transferred": false,
+      "user_initiated": false,
+      "is_third_party": false,
+      "prominent_disclosure_status": "EXEMPT",
+      "purpose": "Local functionality only",
+      "linked_to_user": false
+    },
+    {
+      "psl_constant": "PHOTOS",
+      "policy_id": "data_safety_section",
+      "issue_summary": "Data Safety Compliant (Local-Only)",
+      "severity": "SUGGESTION",
+      "files_involved": [
+        "app/src/main/java/com/musically/studio/MainActivity.kt"
+      ],
+      "evidence": "The CAMERA-pattern evidence in app/src/main/java/com/musically/studio/MainActivity.kt resolves exclusively to runtime permission handling, not photo acquisition: lines 70-82 (ActivityResultContracts.RequestMultiplePermissions callback reading Manifest.permission.CAMERA) and lines 281-294 (checkPermissions() launching CAMERA, RECORD_AUDIO, POST_NOTIFICATIONS, BLUETOOTH_SCAN/CONNECT requests). A granted camera permission only flips the local 'permissionsGranted' MutableState (line 60, 80) which gates the MaveApp composable (lines 180-184); no image is captured, processed, stored or transmitted anywhere in the traced path. A bounded search of app/src/main for 'capturePhoto|addStream|videoStream' returned zero matches, so despite the mwdat-camera dependency in app/build.gradle.kts:130, no code path delivers glasses-camera frames/photos to any off-device sink. Requesting a permission is not itself collection of Photos under the PSL definition ('A user's photos'), so semantically this evidence does not establish a Photos data flow.",
+      "recommendation": "Compliant as written: permission prompts alone require no Data Safety declaration. Keep it that way or plan ahead: if Meta Wearables DAT camera frames or captured photos are ever persisted to Firebase Storage/Supabase or sent to a generation backend, declare 'Photos' in the Data Safety form, add prior prominent disclosure if the upload is automatic/background, and state retention/deletion controls.",
+      "is_transferred": false,
+      "user_initiated": false,
+      "is_third_party": false,
+      "prominent_disclosure_status": "EXEMPT",
+      "purpose": "App functionality",
+      "linked_to_user": false
+    },
+    {
+      "psl_constant": "VIDEOS",
+      "policy_id": "data_safety_section",
+      "issue_summary": "Data Safety Compliant (Local-Only)",
+      "severity": "SUGGESTION",
+      "files_involved": [
+        "app/src/main/java/com/musically/studio/MainActivity.kt",
+        "tv/src/main/java/com/example/jetcaster/tv/ui/player/PlayerScreen.kt",
+        "wear/src/main/java/com/example/jetcaster/ui/player/PlayerScreen.kt"
+      ],
+      "evidence": "Semantic grounding rules out a VIDEOS finding for every listed source: (1) app/src/main/java/com/musically/studio/MainActivity.kt:254-278 uses androidx.media3.session.MediaController bound to the app's own PlaybackService solely to observe play/pause state and drive Picture-in-Picture - on-device session control with no media data leaving the device. (2) tv/src/main/java/com/example/jetcaster/tv/ui/player/PlayerScreen.kt:159-171 and 538-551 build a local ExoPlayer (ProgressiveMediaSource.Factory(DefaultDataSource.Factory)) that loads the selected podcast episode's public media URI for playback when the user opens the player screen. (3) wear/src/main/java/com/example/jetcaster/ui/player/PlayerScreen.kt:155-167 and 270-280 replicate the same pattern for episode.episodeInfo.uri. In all three cases the streamed content is third-party-published podcast episode media fetched for immediate playback at the user's explicit request - it is not 'A user's videos' as defined by the PSL constant, and no recording, upload, or telemetry of playback media was observed. Even under the strictest reading, this is user-initiated consumption of public content (Case 4 analog), exempt from both disclosure and declaration.",
+      "recommendation": "No action required. If the product later records or uploads user-created video (e.g., glasses-captured clips persisted to cloud storage rather than merely streamed for playback), declare Videos in the Data Safety form and gate any background upload behind prominent disclosure and affirmative consent.",
+      "is_transferred": false,
+      "user_initiated": true,
+      "is_third_party": false,
+      "prominent_disclosure_status": "EXEMPT",
+      "purpose": "App functionality",
+      "linked_to_user": false
+    }
+  ]
+}

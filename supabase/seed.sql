@@ -1,0 +1,2 @@
+-- Seed data runs after migrations on `supabase db reset`.
+-- Add catalog seed rows here when ready.

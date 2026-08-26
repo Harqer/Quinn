@@ -1,5 +1,5 @@
 import React from 'react';
-import { Icon } from '../../../components/atoms/Icon';
+import { Icon } from '../../../components/core/Icon';
 
 export interface DeviceStatusCardProps {
   bluetoothEnabled: boolean;

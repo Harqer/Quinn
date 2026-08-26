@@ -51,7 +51,7 @@ fun CategoryViewScreen(
     val categoryName = categories.find { it.id == categoryId }?.name ?: categoryId.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() }
 
     Scaffold(
-        containerColor = com.musically.studio.ui.theme.MaveBackground,
+        containerColor = androidx.compose.material3.MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
                 title = { 
@@ -67,7 +67,7 @@ fun CategoryViewScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = com.musically.studio.ui.theme.MaveBackground
+                    containerColor = androidx.compose.material3.MaterialTheme.colorScheme.background
                 )
             )
         }

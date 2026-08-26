@@ -22,11 +22,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.musically.studio.ui.MainViewModel
-import com.musically.studio.ui.components.organisms.ConcertCard
+import com.musically.studio.ui.components.feed.ConcertCard
 import com.musically.studio.ui.concerts
 import com.musically.studio.ui.concertSearchError
 import com.musically.studio.ui.fetchConcertsNearMe
 import com.musically.studio.ui.isSearchingConcerts
+import com.musically.studio.ui.components.auth.UserAvatarButton
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -98,7 +100,7 @@ fun ConcertsScreen(
                 title = { Text("Concerts Near You") },
                 navigationIcon = {
                     Box(modifier = Modifier.padding(start = 16.dp)) {
-                        com.musically.studio.ui.components.atoms.UserAvatarButton(
+                        com.musically.studio.ui.components.auth.UserAvatarButton(
                             photoUrl = viewModel.getUserPhotoUrl(),
                             displayName = viewModel.getUserDisplayName(),
                             onClick = onMenuClick

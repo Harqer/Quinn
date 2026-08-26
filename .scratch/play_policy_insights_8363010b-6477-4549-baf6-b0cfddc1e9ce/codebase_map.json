@@ -1,0 +1,16 @@
+{
+    "key_files": {
+        "gradles": [
+            "/home/shaolin/lyria/.scratch/policy-audit-app/build.gradle.kts",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/settings.gradle.kts",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/app/build.gradle.kts",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/build.gradle.kts",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/build.gradle"
+        ],
+        "manifests": [
+            "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/AndroidManifest.xml",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/AndroidManifest.xml",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/AndroidManifest.xml"
+        ]
+    }
+}

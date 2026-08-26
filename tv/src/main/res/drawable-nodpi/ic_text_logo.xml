@@ -14,7 +14,7 @@
   ~ limitations under the License.
   -->
 
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
+<vector tools:ignore="UnusedResources" xmlns:tools="http://schemas.android.com/tools" xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="200dp"
     android:height="40dp"
     android:viewportWidth="510"

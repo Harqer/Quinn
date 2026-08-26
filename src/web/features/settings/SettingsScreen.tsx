@@ -50,7 +50,7 @@ export const SettingsScreen: React.FC = () => {
       </header>
 
       <main className="max-w-3xl mx-auto px-4 sm:px-6 py-8 w-full space-y-12">
-        <SubscriptionSection user={user} />
+        <SubscriptionSection />
         <PersonalInfoSection />
         <PreferencesSection />
         <SupportSection />

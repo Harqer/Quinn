@@ -15,7 +15,7 @@
 -->
 
 <resources>
-    <string name="app_name">JetCaster</string>
+    <string tools:ignore="UnusedResources" xmlns:tools="http://schemas.android.com/tools" name="app_name">JetCaster</string>
     <string name="message_not_available_feature">This feature is not available yet.</string>
     <string name="message_loading">Loading</string>
     <string name="display_no_subscribed_podcast">Let\'s discover the podcasts!</string>
@@ -54,7 +54,10 @@
     </plurals>
     <string name="updated_today">Updated today</string>
 
-    <string name="episode_date_duration">%1$s &#8226; %2$d mins</string>
+    <plurals name="episode_date_duration">
+        <item quantity="one">%1$s &#8226; %2$d min</item>
+        <item quantity="other">%1$s &#8226; %2$d mins</item>
+    </plurals>
     <string name="elapsed_time">%1$s &#8226; %2$s</string>
     <string name="minutes_seconds">%1$02d:%2$02d</string>
 </resources>

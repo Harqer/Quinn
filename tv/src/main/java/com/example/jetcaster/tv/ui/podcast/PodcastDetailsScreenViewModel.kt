@@ -8,7 +8,8 @@ import com.musically.studio.ui.jetcaster.core.player.EpisodePlayer
 import com.musically.studio.ui.jetcaster.core.player.model.PlayerEpisode
 import com.example.jetcaster.tv.model.EpisodeList
 import com.musically.studio.data.repository.DataConnectRepository
-import com.musically.studio.dataconnect.GetPodcastsQuery
+import com.musically.studio.network.MavePodcast
+import com.musically.studio.network.MaveTrack
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -48,9 +49,9 @@ class PodcastDetailsScreenViewModel @Inject constructor(
                     PlayerEpisode(
                         podcastInfo = PodcastInfo(
                             uri = ep.show.id,
-                            title = ep.show.title,
+                            title = ep.show.name,
                             author = ep.show.publisher,
-                            imageUrl = ep.show.coverUrl ?: "",
+                            imageUrl = ep.show.imageUrl ?: "",
                             description = ""
                         ),
                         episodeInfo = com.musically.studio.ui.jetcaster.core.model.EpisodeInfo(
@@ -59,9 +60,9 @@ class PodcastDetailsScreenViewModel @Inject constructor(
                             title = ep.title,
                             summary = ep.description ?: "",
                             published = java.time.OffsetDateTime.now(),
-                            duration = java.time.Duration.ofMillis(ep.durationMs.toLong()),
+                            duration = java.time.Duration.ofMillis(ep.durationMs),
                             author = ep.show.publisher,
-                            mediaUrls = listOf(ep.audioUrl)
+                            mediaUrls = listOfNotNull(ep.audioUrl)
                         )
                     )
                 }
@@ -94,10 +95,12 @@ class PodcastDetailsScreenViewModel @Inject constructor(
 
     fun subscribe(podcastInfo: PodcastInfo, isSubscribed: Boolean) {
         // DataConnect mutation not implemented
+        // Intentionally empty
     }
 
     fun unsubscribe(podcastInfo: PodcastInfo, isSubscribed: Boolean) {
         // DataConnect mutation not implemented
+        // Intentionally empty
     }
 
     fun play(playerEpisode: PlayerEpisode) {
@@ -108,11 +111,11 @@ class PodcastDetailsScreenViewModel @Inject constructor(
         episodePlayer.addToQueue(playerEpisode)
     }
 
-    private fun GetPodcastsQuery.Data.ShowsItem.toPodcastInfo() = PodcastInfo(
+    private fun MavePodcast.toPodcastInfo() = PodcastInfo(
         uri = id,
-        title = title,
+        title = name,
         author = publisher,
-        imageUrl = coverUrl ?: "",
+        imageUrl = imageUrl ?: "",
         description = description ?: "",
     )
 }

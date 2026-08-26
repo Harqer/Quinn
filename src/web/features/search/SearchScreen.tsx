@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { Typography } from '../../components/atoms/Typography';
-import { Icon } from '../../components/atoms/Icon';
+import { Typography } from '../../components/core/Typography';
+import { Icon } from '../../components/core/Icon';
 import { getAuth } from 'firebase/auth';
 import { logger } from '../../lib/logger';
 import { musicService, Category, Track } from '../../services/MusicService';
 import { usePlayerContext } from '../../contexts/PlayerContext';
-import { TrackListItem } from '../../components/molecules/TrackListItem';
-import { ErrorAlert } from '../../components/molecules/ErrorAlert';
+import { TrackListItem } from '../../components/media/TrackListItem';
+import { ErrorAlert } from '../../components/core/ErrorAlert';
 
 export const SearchScreen: React.FC = () => {
   const auth = getAuth();

@@ -46,9 +46,9 @@ class HomeViewModel(
                 val podcastList = shows.map { show ->
                     PodcastInfo(
                         uri = show.id,
-                        title = show.title,
+                        title = show.name,
                         author = show.publisher,
-                        imageUrl = show.coverUrl ?: "",
+                        imageUrl = show.imageUrl ?: "",
                         description = show.description ?: ""
                     )
                 }

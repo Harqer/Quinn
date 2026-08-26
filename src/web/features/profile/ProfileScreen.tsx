@@ -3,9 +3,9 @@ import { useNavigate } from '../../App';
 import { getAuth } from 'firebase/auth';
 import { useTracks } from '../../hooks/useTracks';
 import { useAppContext } from '../../contexts/AppContext';
-import { Typography } from '../../components/atoms/Typography';
-import { Shimmer } from '../../components/atoms/Shimmer';
-import { Icon } from '../../components/atoms/Icon';
+import { Typography } from '../../components/core/Typography';
+import { Shimmer } from '../../components/core/Shimmer';
+import { Icon } from '../../components/core/Icon';
 import { usePlayerContext } from '../../contexts/PlayerContext';
 
 export const ProfileScreen: React.FC = () => {

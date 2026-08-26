@@ -12,7 +12,10 @@ class LyriaCarAppService : CarAppService() {
         return if (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) {
             HostValidator.ALLOW_ALL_HOSTS_VALIDATOR
         } else {
-            HostValidator.ALLOW_ALL_HOSTS_VALIDATOR // Simplified for now
+            // Never expose the car surface to arbitrary third-party hosts in a
+            // release build. Add the signed Android Auto/Automotive host
+            // fingerprints to an explicit allowlist before enabling release use.
+            HostValidator.Builder(applicationContext).build()
         }
     }
 

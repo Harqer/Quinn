@@ -1,0 +1,43 @@
+{
+  "domain": "Data Safety and Privacy",
+  "findings": [
+    {
+      "psl_constant": "MUSIC",
+      "policy_id": "data_safety_section",
+      "issue_summary": "Data Safety Compliant (Local-Only)",
+      "severity": "SUGGESTION",
+      "files_involved": [
+        "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/MainActivity.kt",
+        "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/MyApplication.kt",
+        "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/appfunctions/MaveAppFunctionService.kt"
+      ],
+      "evidence": "Forward trace found no off-device sink for user music files. (1) MainActivity.kt:256-258 builds a MediaController from a SessionToken targeting the app's own PlaybackService (androidx.media3.session.MediaSessionService); this is in-app, on-device IPC used only to observe play/pause state (onPlayWhenReadyChanged -> mainViewModel.setPlayingState, MainActivity.kt:263-267) - no audio bytes or identifiers leave the device. (2) MyApplication.kt handles no music data; it plants a CrashlyticsTree only after the stored 'has_accepted_privacy_policy' preference is true (MyApplication.kt:27-37), and no music content or user identifier variable is passed to any Timber log call in the traced evidence. (3) MaveAppFunctionService.kt:167-178 startPlaybackService() dispatches an explicit-component Intent to the app's own PlaybackService carrying only an action string and a showId/episodeId for local playback control - same-app on-device IPC, not a cross-app or network transfer.",
+      "recommendation": "No action required for policy compliance: playback control and media session interaction are local-only. If a future change uploads user music files to any server, declare MUSIC in the Play Store Data Safety form and add prominent disclosure before background collection.",
+      "is_transferred": false,
+      "user_initiated": false,
+      "is_third_party": false,
+      "prominent_disclosure_status": "EXEMPT",
+      "purpose": "Local functionality only",
+      "linked_to_user": false
+    },
+    {
+      "psl_constant": "OTHER_AUDIO",
+      "policy_id": "data_safety_section",
+      "issue_summary": "Data Safety Compliant (Local-Only)",
+      "severity": "SUGGESTION",
+      "files_involved": [
+        "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/appfunctions/MaveAppFunctionService.kt",
+        "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/xml/app_metadata.xml",
+        "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/JetcasterApp.kt"
+      ],
+      "evidence": "No evidence of user-created or user-provided audio files being transmitted off-device. (1) MaveAppFunctionService.kt podcast functions operate on catalog metadata only: searchContent (lines 64-94) filters getPodcasts()/getAudiobooks()/searchTracks results by name/title via the DataConnectRepository (developer's first-party Firebase backend per app_metadata.xml line 9 'the app's Firebase backend'), returning ContentItem id/title/type to the invoking assistant - metadata lookups, not audio file transfer; playPodcast/playEpisode (lines 103-130) resolve an ID locally then start on-device playback via startPlaybackService(). generatePodcast (lines 200-203) passes a text prompt, not audio. (2) app_metadata.xml (lines 1-11) is static declarative AppFunction documentation XML; it contains no runtime data handling or transmission. (3) JetcasterApp.kt wires TV UI navigation callbacks (showPodcastDetails, playEpisode, lines 57-108); all podcast interactions are user-initiated local UI actions with no upload path. The DataConnectRepository/PlaybackService implementations are behind abstractions whose sources are absent; per presumption of compliance these are treated as standard compliant behavior. Advisory: WearableStreamingService.startVoiceRecording() (MaveAppFunctionService.kt:156-165) starts mic capture for Genkit live sessions; that flow is user-initiated and out of scope of the provided OTHER_AUDIO evidence anchors, but should be reflected in Data Safety declarations if session audio is processed server-side.",
+      "recommendation": "No disclosure violation found. As an informational check: confirm the Play Store Data Safety form accurately describes any audio streamed during user-initiated AI live sessions (Genkit/WearableStreamingService), since streaming captured audio to a backend would count as collection even though it is user-initiated and first-party.",
+      "is_transferred": false,
+      "user_initiated": false,
+      "is_third_party": false,
+      "prominent_disclosure_status": "EXEMPT",
+      "purpose": "App functionality",
+      "linked_to_user": false
+    }
+  ]
+}

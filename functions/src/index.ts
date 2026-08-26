@@ -7,3 +7,5 @@ export * from "./external";
 export * from "./agents/orchestrator";
 export * from "./billing";
 export * from "./spotifyTrends";
+export * from "./worker";
+export * from "./agents/chatAgent";

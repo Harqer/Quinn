@@ -1,0 +1,86 @@
+<problems>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/kotlin/com/example/jetcaster/util/PluralResources.kt</file>
+  <line>33</line>
+  <module>Mave.shared.main</module>
+  <package>com.example.jetcaster.util</package>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/kotlin/com/example/jetcaster/util/PluralResources.kt" />
+  <problem_class id="AndroidLintLocalContextResourcesRead" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Reading Resources using LocalContext.current.resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;Reading Resources using LocalContext.current.resources is not configuration-aware and may return stale values if the Configuration changes&lt;/html&gt;</description>
+  <highlighted_element>context.resources</highlighted_element>
+  <language>kotlin</language>
+  <offset>11</offset>
+  <length>17</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/kotlin/com/example/jetcaster/util/PluralResources.kt</file>
+  <line>33</line>
+  <module>Mave.shared.main</module>
+  <package>com.example.jetcaster.util</package>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/kotlin/com/example/jetcaster/util/PluralResources.kt" />
+  <problem_class id="AndroidLintLocalContextResourcesRead" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Reading Resources using LocalContext.current.resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;Reading Resources using LocalContext.current.resources is not configuration-aware and may return stale values if the Configuration changes&lt;/html&gt;</description>
+  <highlighted_element>context.resources</highlighted_element>
+  <language>kotlin</language>
+  <offset>11</offset>
+  <length>17</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/kotlin/com/example/jetcaster/util/PluralResources.kt</file>
+  <line>33</line>
+  <module>Mave.shared.main</module>
+  <package>com.example.jetcaster.util</package>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/kotlin/com/example/jetcaster/util/PluralResources.kt" />
+  <problem_class id="AndroidLintLocalContextResourcesRead" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Reading Resources using LocalContext.current.resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;Reading Resources using LocalContext.current.resources is not configuration-aware and may return stale values if the Configuration changes&lt;/html&gt;</description>
+  <highlighted_element>context.resources</highlighted_element>
+  <language>kotlin</language>
+  <offset>11</offset>
+  <length>17</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/kotlin/com/example/jetcaster/util/PluralResources.kt</file>
+  <line>47</line>
+  <module>Mave.shared.main</module>
+  <package>com.example.jetcaster.util</package>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/kotlin/com/example/jetcaster/util/PluralResources.kt" />
+  <problem_class id="AndroidLintLocalContextResourcesRead" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Reading Resources using LocalContext.current.resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;Reading Resources using LocalContext.current.resources is not configuration-aware and may return stale values if the Configuration changes&lt;/html&gt;</description>
+  <highlighted_element>context.resources</highlighted_element>
+  <language>kotlin</language>
+  <offset>11</offset>
+  <length>17</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/kotlin/com/example/jetcaster/util/PluralResources.kt</file>
+  <line>47</line>
+  <module>Mave.shared.main</module>
+  <package>com.example.jetcaster.util</package>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/kotlin/com/example/jetcaster/util/PluralResources.kt" />
+  <problem_class id="AndroidLintLocalContextResourcesRead" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Reading Resources using LocalContext.current.resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;Reading Resources using LocalContext.current.resources is not configuration-aware and may return stale values if the Configuration changes&lt;/html&gt;</description>
+  <highlighted_element>context.resources</highlighted_element>
+  <language>kotlin</language>
+  <offset>11</offset>
+  <length>17</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/kotlin/com/example/jetcaster/util/PluralResources.kt</file>
+  <line>47</line>
+  <module>Mave.shared.main</module>
+  <package>com.example.jetcaster.util</package>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/kotlin/com/example/jetcaster/util/PluralResources.kt" />
+  <problem_class id="AndroidLintLocalContextResourcesRead" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Reading Resources using LocalContext.current.resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;Reading Resources using LocalContext.current.resources is not configuration-aware and may return stale values if the Configuration changes&lt;/html&gt;</description>
+  <highlighted_element>context.resources</highlighted_element>
+  <language>kotlin</language>
+  <offset>11</offset>
+  <length>17</length>
+</problem>
+</problems>

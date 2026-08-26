@@ -19,14 +19,14 @@ const LiveSessionScreen = lazy(() => import('./features/live/LiveSessionScreen')
 const CategoryViewScreen = lazy(() => import('./features/discover/CategoryViewScreen').then(m => ({ default: m.CategoryViewScreen })));
 const PlaylistViewScreen = lazy(() => import('./features/library/PlaylistViewScreen').then(m => ({ default: m.PlaylistViewScreen })));
 
-import { BottomNav } from './components/organisms/BottomNav';
-import { PlayerBar } from './components/organisms/PlayerBar';
-import { MobilePlayerScreen } from './components/organisms/MobilePlayerScreen';
-import { ProfileSettingsButton } from './components/molecules/ProfileSettingsButton';
+import { BottomNav } from './components/navigation/BottomNav';
+import { PlayerBar } from './components/media/PlayerBar';
+import { MobilePlayerScreen } from './components/media/MobilePlayerScreen';
+import { ProfileSettingsButton } from './components/navigation/ProfileSettingsButton';
 import { useAppContext, AppProvider } from './contexts/AppContext';
 import { PlayerProvider, usePlayerContext } from './contexts/PlayerContext';
 import { MoodAdScreenWrapper } from './features/onboarding/MoodAdScreenWrapper';
-import { PlayerBarWrapper } from './components/organisms/PlayerBarWrapper';
+import { PlayerBarWrapper } from './components/media/PlayerBarWrapper';
 
 type Route = 'welcome' | 'login' | 'home' | 'search' | 'library' | 'album' | 'podcast' | 'devices' | 'delete-account' | 'chat' | 'profile' | 'settings' | 'premium' | 'discover' | 'live' | 'category' | 'playlist';
 

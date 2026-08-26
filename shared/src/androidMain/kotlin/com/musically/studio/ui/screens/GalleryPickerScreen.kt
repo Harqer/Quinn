@@ -5,6 +5,8 @@
 
 package com.musically.studio.ui.screens
 
+import androidx.compose.material3.MaterialTheme
+
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.ImageDecoder
@@ -73,7 +75,7 @@ fun GalleryPickerScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(com.musically.studio.ui.theme.MaveGray800),
+            .background(androidx.compose.material3.MaterialTheme.colorScheme.surfaceVariant),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -83,14 +85,14 @@ fun GalleryPickerScreen(
             Icon(
                 Icons.Default.PhotoLibrary,
                 contentDescription = null,
-                tint = com.musically.studio.ui.theme.MaveGray600,
+                tint = androidx.compose.material3.MaterialTheme.colorScheme.surfaceVariant,
                 modifier = Modifier.size(64.dp)
             )
             Spacer(modifier = Modifier.height(16.dp))
             Text(
                 text = "Opening gallery…",
                 style = MaterialTheme.typography.bodyLarge,
-                color = com.musically.studio.ui.theme.MaveBlueGray400,
+                color = androidx.compose.material3.MaterialTheme.colorScheme.surfaceVariant,
                 textAlign = TextAlign.Center
             )
         }

@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
-import { Typography } from '../../components/atoms/Typography';
+import { Typography } from '../../components/core/Typography';
 import { useNavigate } from '../../App';
 import { useAppContext } from '../../contexts/AppContext';
 import { logger } from '../../lib/logger';
-import { Icon } from '../../components/atoms/Icon';
-import { TrackListItem } from '../../components/molecules/TrackListItem';
+import { Icon } from '../../components/core/Icon';
+import { TrackListItem } from '../../components/media/TrackListItem';
 import { useTracks } from '../../hooks/useTracks';
 import { getAuth } from 'firebase/auth';
-import { EmptyState } from '../../components/molecules/EmptyState';
-import { ErrorAlert } from '../../components/molecules/ErrorAlert';
-import { Shimmer } from '../../components/atoms/Shimmer';
+import { EmptyState } from '../../components/core/EmptyState';
+import { ErrorAlert } from '../../components/core/ErrorAlert';
+import { Shimmer } from '../../components/core/Shimmer';
 import { usePlayerContext } from '../../contexts/PlayerContext';
 
 export const LibraryScreen: React.FC = () => {
@@ -85,7 +85,7 @@ export const LibraryScreen: React.FC = () => {
           <Typography variant="label-md" className="px-4 py-2 text-primary font-bold">Mave Studio Tracks</Typography>
           {displayTracks.map((track, index) => (
             <div key={track.id} onClick={() => {
-              if (track.id.startsWith('lyria-') || track.id.startsWith('steered-')) {
+              if (track.audioUrl) {
                 playQueue(displayTracks, index);
               } else {
                 handleTrackClick(track.id);

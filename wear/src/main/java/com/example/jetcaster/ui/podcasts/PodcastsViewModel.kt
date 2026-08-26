@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.musically.studio.ui.jetcaster.core.model.PodcastInfo
 import com.musically.studio.data.repository.DataConnectRepository
-import com.musically.studio.dataconnect.GetPodcastsQuery
+import com.musically.studio.network.MavePodcast
 import com.google.android.horologist.annotations.ExperimentalHorologistApi
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -36,11 +36,11 @@ class PodcastsViewModel @Inject constructor(
         )
 }
 
-private fun GetPodcastsQuery.Data.ShowsItem.toPodcastInfo() = PodcastInfo(
+private fun MavePodcast.toPodcastInfo() = PodcastInfo(
     uri = id,
-    title = title,
+    title = name,
     author = publisher,
-    imageUrl = coverUrl ?: "",
+    imageUrl = imageUrl ?: "",
     description = description ?: "",
     isSubscribed = true
 )

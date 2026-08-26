@@ -1,59 +1,71 @@
 import React, { useState, useEffect } from 'react';
-import { User } from 'firebase/auth';
-import { getUserSettings } from '../../../../lib/dataconnect';
+import { supabase } from '../../../lib/supabase';
 import { useNavigate } from '../../../App';
 
 interface Props {
-  user: User | null;
+  userId?: string; // Supabase user id (optional — reads from session if not provided)
 }
 
-export const SubscriptionSection: React.FC<Props> = ({ user }) => {
+export const SubscriptionSection: React.FC<Props> = ({ userId }) => {
   const [loading, setLoading] = useState(false);
   const [isPremium, setIsPremium] = useState(false);
   const [tierName, setTierName] = useState("Free");
+  const [email, setEmail] = useState<string | null>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!user) return;
     const fetchPlan = async () => {
       try {
-        const res = await getUserSettings();
-        if (res.data?.userSettings) {
-          const premium = res.data.userSettings.isPremium || false;
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) return;
+        setEmail(user.email ?? null);
+
+        const { data: settings, error } = await supabase
+          .from('UserSettings')
+          .select('isPremium, subscriptionTier')
+          .eq('user_id', user.id)
+          .maybeSingle();
+
+        if (error) {
+          console.error('[SubscriptionSection] Error fetching settings:', error.message);
+          return;
+        }
+
+        if (settings) {
+          const premium = settings.isPremium ?? false;
           setIsPremium(premium);
-          
-          const rawTier = (res.data.userSettings as any).subscriptionTier || (res.data.userSettings as any).theme || "free";
-          if (rawTier.includes("ultra")) setTierName("Ultra Unlimited");
-          else if (rawTier.includes("pro")) setTierName("Pro Studio");
-          else if (rawTier.includes("basic")) setTierName("Basic Creator");
-          else setTierName(premium ? "Premium" : "Free");
+          const rawTier = (settings.subscriptionTier ?? '').toLowerCase();
+          if (rawTier.includes('ultra')) setTierName('Ultra Unlimited');
+          else if (rawTier.includes('pro')) setTierName('Pro Studio');
+          else if (rawTier.includes('basic')) setTierName('Basic Creator');
+          else setTierName(premium ? 'Premium' : 'Free');
         }
       } catch (err) {
-        console.error("Error fetching user settings via dataconnect", err);
+        console.error('[SubscriptionSection] Unexpected error:', err);
       }
     };
     fetchPlan();
-  }, [user]);
+  }, []);
 
   const handleManage = async () => {
-    if (!user) return;
     try {
       setLoading(true);
-      const token = await user.getIdToken();
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) { setLoading(false); return; }
+
       const response = await fetch('/api/stripe/portal-session', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
+          Authorization: `Bearer ${session.access_token}`,
         },
-        body: JSON.stringify({
-          returnUrl: window.location.href
-        })
+        body: JSON.stringify({ returnUrl: window.location.href }),
       });
       const data = await response.json();
       if (data.url) {
         window.location.href = data.url;
       } else {
+        console.error('[SubscriptionSection] Portal session error:', data.error);
         setLoading(false);
       }
     } catch (e) {
@@ -70,7 +82,7 @@ export const SubscriptionSection: React.FC<Props> = ({ user }) => {
           <h2 className="text-3xl font-extrabold mt-4 text-white">
             Mave {tierName}
           </h2>
-          <p className="mt-2 text-sm text-gray-400">{user?.email || 'Not logged in'}</p>
+          <p className="mt-2 text-sm text-gray-400">{email || 'Not logged in'}</p>
         </div>
       </div>
       

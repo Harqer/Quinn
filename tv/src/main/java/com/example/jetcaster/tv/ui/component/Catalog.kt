@@ -27,6 +27,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.remember
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -68,14 +69,14 @@ internal fun Catalog(
             PodcastSection(
                 podcastList = podcastList,
                 onPodcastSelected = onPodcastSelected,
-                title = "Stub",
+                title = stringResource(R.string.message_loading),
             )
         }
         item {
             LatestEpisodeSection(
                 episodeList = latestEpisodeList,
                 onEpisodeSelected = onEpisodeSelected,
-                title = "Stub",
+                title = stringResource(R.string.message_loading),
             )
         }
     }

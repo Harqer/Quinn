@@ -17,9 +17,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.musically.studio.ui.MainViewModel
-import com.musically.studio.ui.components.atoms.MaveLogo
-import com.musically.studio.ui.components.molecules.SocialLoginButtons
-import com.musically.studio.ui.components.organisms.SignInForm
+import com.musically.studio.ui.components.core.MaveLogo
+import com.musically.studio.ui.components.auth.SocialLoginButtons
+import com.musically.studio.ui.components.auth.SignInForm
 import timber.log.Timber
 
 @android.annotation.SuppressLint("LocalContextGetResourceValueCall")
@@ -29,7 +29,7 @@ fun SignInScreen(viewModel: MainViewModel) {
     val coroutineScope = rememberCoroutineScope()
 
     Scaffold(
-        containerColor = com.musically.studio.ui.theme.MaveBackground
+        containerColor = androidx.compose.material3.MaterialTheme.colorScheme.background
     ) { paddingValues ->
         Box(modifier = Modifier.fillMaxSize()) {
             Box(
@@ -37,7 +37,7 @@ fun SignInScreen(viewModel: MainViewModel) {
                     .fillMaxSize()
                     .background(
                         androidx.compose.ui.graphics.Brush.verticalGradient(
-                            colors = listOf(androidx.compose.ui.graphics.Color.Transparent, com.musically.studio.ui.theme.MaveBackground, com.musically.studio.ui.theme.MaveBackground),
+                            colors = listOf(androidx.compose.ui.graphics.Color.Transparent, androidx.compose.material3.MaterialTheme.colorScheme.background, androidx.compose.material3.MaterialTheme.colorScheme.background),
                             startY = 300f
                         )
                     )

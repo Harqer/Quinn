@@ -69,7 +69,7 @@ fun UsageLimitBottomSheet(
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        containerColor = MaveSurfaceContainer
+        containerColor = androidx.compose.material3.MaterialTheme.colorScheme.surfaceContainer
     ) {
         Column(
             modifier = Modifier
@@ -82,7 +82,7 @@ fun UsageLimitBottomSheet(
             Icon(
                 imageVector = Icons.Default.Star,
                 contentDescription = null,
-                tint = MaveBrand,
+                tint = androidx.compose.material3.MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(40.dp)
             )
 
@@ -90,26 +90,26 @@ fun UsageLimitBottomSheet(
                 text = title,
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
-                color = MaveOnSurface,
+                color = androidx.compose.material3.MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center
             )
 
             Text(
                 text = description,
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaveOnSurfaceVariant,
+                color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
             )
 
             Surface(
                 shape = MaterialTheme.shapes.small,
-                color = MaveBackground
+                color = androidx.compose.material3.MaterialTheme.colorScheme.background
             ) {
                 Text(
                     text = limitText,
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.SemiBold,
-                    color = MaveBrand,
+                    color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                 )
             }
@@ -124,8 +124,8 @@ fun UsageLimitBottomSheet(
                 modifier = Modifier.fillMaxWidth(),
                 shape = MaterialTheme.shapes.medium,
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = MaveBrand,
-                    contentColor = MaveBackground
+                    containerColor = androidx.compose.material3.MaterialTheme.colorScheme.primary,
+                    contentColor = androidx.compose.material3.MaterialTheme.colorScheme.background
                 )
             ) {
                 Text(
@@ -143,7 +143,7 @@ fun UsageLimitBottomSheet(
                 Text(
                     text = "Not Now",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaveOnSurfaceVariant
+                    color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 

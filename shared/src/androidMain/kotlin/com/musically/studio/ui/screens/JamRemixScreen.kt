@@ -21,21 +21,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.musically.studio.network.JamSession
-import com.musically.studio.ui.components.atoms.MaveButton
+import com.musically.studio.ui.components.core.MaveButton
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun JamRemixScreen(
     session: JamSession,
-    instruments: List<com.musically.studio.dataconnect.ListInstrumentsQuery.Data.InstrumentsItem>,
+    instruments: List<String>,
     onAddInstrument: (String) -> Unit,
     onEndJam: () -> Unit,
     localUserId: String
 ) {
     // Dynamically filter available instruments to exclude those already active in the session
-    val allInstrumentNames = instruments.map { it.name }
     val activeInstruments = session.tracks.values.toSet()
-    val availableInstruments = allInstrumentNames.filter { it !in activeInstruments }
+    val availableInstruments = instruments.filter { it !in activeInstruments }
     
     // For demo purposes, assuming session.participantIds dictates some active tracks
     

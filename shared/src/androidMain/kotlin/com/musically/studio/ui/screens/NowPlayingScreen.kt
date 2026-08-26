@@ -19,8 +19,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.musically.studio.network.MaveTrack
 import com.musically.studio.ui.MainViewModel
 import com.musically.studio.ui.*
-import com.musically.studio.ui.components.organisms.CompactNowPlaying
-import com.musically.studio.ui.components.organisms.TwoPaneNowPlaying
+import com.musically.studio.ui.components.media.CompactNowPlaying
+import com.musically.studio.ui.components.media.TwoPaneNowPlaying
 import kotlin.math.abs
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -64,7 +64,7 @@ fun NowPlayingScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(Brush.verticalGradient(
-                colors = listOf(bgColor, com.musically.studio.ui.theme.MaveBackground)
+                colors = listOf(bgColor, androidx.compose.material3.MaterialTheme.colorScheme.background)
             ))
     ) {
         if (track == null) {

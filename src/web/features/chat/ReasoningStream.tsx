@@ -1,6 +1,6 @@
 import React, { useRef, useEffect } from 'react';
-import { Typography } from '../../components/atoms/Typography';
-import { Icon } from '../../components/atoms/Icon';
+import { Typography } from '../../components/core/Typography';
+import { Icon } from '../../components/core/Icon';
 
 interface ReasoningStreamProps {
   reasoning: string;

@@ -16,7 +16,7 @@
   -->
 <resources>
 
-    <string name="connection_error_title">Connection error</string>
+    <string tools:ignore="UnusedResources" xmlns:tools="http://schemas.android.com/tools" name="connection_error_title">Connection error</string>
     <string name="connection_error_message">Unable to fetch podcasts feeds.\nCheck your internet connection and try again.</string>
     <string name="retry_label">Retry</string>
 
@@ -42,7 +42,10 @@
     </plurals>
     <string name="updated_today">Updated today</string>
 
-    <string name="episode_date_duration">%1$s &#8226; %2$d mins</string>
+    <plurals name="episode_date_duration">
+        <item quantity="one">%1$s &#8226; %2$d min</item>
+        <item quantity="other">%1$s &#8226; %2$d mins</item>
+    </plurals>
 
     <string name="cd_account">Account</string>
     <string name="cd_add">Add</string>

@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Typography } from '../../components/atoms/Typography';
-import { Icon } from '../../components/atoms/Icon';
-import { Button } from '../../components/atoms/Button';
+import { Typography } from '../../components/core/Typography';
+import { Icon } from '../../components/core/Icon';
+import { Button } from '../../components/core/Button';
 import maveLogoDark from '../../assets/mave_brand_dark.png';
 
 export const WelcomeScreen: React.FC<{ onSignUp: () => void, onLogin: () => void }> = ({ onSignUp, onLogin }) => {

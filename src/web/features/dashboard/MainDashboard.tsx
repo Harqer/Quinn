@@ -4,9 +4,9 @@ import { logger } from '../../lib/logger';
 import { MusicVisualizer } from './MusicVisualizer';
 import { useMave } from '../../hooks/useMave';
 import { useAppContext } from '../../contexts/AppContext';
-import { MaveHeaderHub } from '../../components/molecules/MaveHeaderHub';
-import { ConversationalSidebar } from '../../components/organisms/ConversationalSidebar';
-import { DashboardBottomBar } from '../../components/organisms/DashboardBottomBar';
+import { MaveHeaderHub } from '../../components/navigation/MaveHeaderHub';
+import { ConversationalSidebar } from '../../components/chat/ConversationalSidebar';
+import { DashboardBottomBar } from '../../components/navigation/DashboardBottomBar';
 
 export const MainDashboard: React.FC = () => {
   const [videoActive, setVideoActive] = useState(true);

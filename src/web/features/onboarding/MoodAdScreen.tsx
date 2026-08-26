@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { AnimatedGradient } from '../../components/atoms/AnimatedGradient';
-import { Typography } from '../../components/atoms/Typography';
-import { Icon } from '../../components/atoms/Icon';
+import { AnimatedGradient } from '../../components/core/AnimatedGradient';
+import { Typography } from '../../components/core/Typography';
+import { Icon } from '../../components/core/Icon';
 import { musicService, Category } from '../../services/MusicService';
 
 interface MoodAdScreenProps {

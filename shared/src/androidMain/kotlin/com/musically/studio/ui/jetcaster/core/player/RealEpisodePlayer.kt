@@ -5,9 +5,19 @@
 
 package com.musically.studio.ui.jetcaster.core.player
 
-import android.media.AudioAttributes
-import android.media.MediaPlayer
+import android.content.ComponentName
+import android.content.Context
+import android.net.Uri
+import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackParameters
+import androidx.media3.common.Player
+import androidx.media3.session.MediaController
+import androidx.media3.session.SessionToken
+import com.google.common.util.concurrent.ListenableFuture
+import com.google.common.util.concurrent.MoreExecutors
+import com.musically.studio.audio.PlaybackService
 import com.musically.studio.ui.jetcaster.core.player.model.PlayerEpisode
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -19,14 +29,47 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class RealEpisodePlayer @Inject constructor() : EpisodePlayer {
+class RealEpisodePlayer @Inject constructor(
+    @ApplicationContext private val context: Context
+) : EpisodePlayer {
 
     private val _playerState = MutableStateFlow(EpisodePlayerState())
     override val playerState: StateFlow<EpisodePlayerState> = _playerState.asStateFlow()
 
-    private var mediaPlayer: MediaPlayer? = null
     private val scope = CoroutineScope(Dispatchers.Main + SupervisorJob())
     private var progressJob: Job? = null
+
+    private var mediaController: MediaController? = null
+    private var controllerFuture: ListenableFuture<MediaController>? = null
+
+    init {
+        val sessionToken = SessionToken(context, ComponentName(context, PlaybackService::class.java))
+        controllerFuture = MediaController.Builder(context, sessionToken).buildAsync()
+        controllerFuture?.addListener({
+            mediaController = controllerFuture?.get()
+            setupController(mediaController)
+        }, MoreExecutors.directExecutor())
+    }
+
+    private fun setupController(controller: MediaController?) {
+        controller?.addListener(object : Player.Listener {
+            override fun onIsPlayingChanged(isPlaying: Boolean) {
+                _playerState.update { it.copy(isPlaying = isPlaying) }
+                if (isPlaying) {
+                    startProgressTracker()
+                } else {
+                    stopProgressTracker()
+                }
+            }
+            override fun onPlaybackStateChanged(playbackState: Int) {
+                if (playbackState == Player.STATE_ENDED) {
+                    _playerState.update { it.copy(isPlaying = false) }
+                    stopProgressTracker()
+                    next()
+                }
+            }
+        })
+    }
 
     override var currentEpisode: PlayerEpisode?
         get() = _playerState.value.currentEpisode
@@ -39,43 +82,29 @@ class RealEpisodePlayer @Inject constructor() : EpisodePlayer {
         get() = _playerState.value.playbackSpeed
         set(value) {
             _playerState.update { it.copy(playbackSpeed = value) }
+            // To set playback speed in Media3, we use PlaybackParameters
+            val speedFloat = value.toMillis().toFloat() / 1000f
+            mediaController?.playbackParameters = PlaybackParameters(speedFloat)
         }
 
     private fun prepareAndPlay(episode: PlayerEpisode) {
-        stop()
         if (episode.contentUrl.isBlank()) {
             Timber.w("Episode audio contentUrl is blank")
             return
         }
 
         try {
-            mediaPlayer = MediaPlayer().apply {
-                setAudioAttributes(
-                    AudioAttributes.Builder()
-                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                        .setUsage(AudioAttributes.USAGE_MEDIA)
-                        .build()
-                )
-                setDataSource(episode.contentUrl)
-                setOnPreparedListener { mp ->
-                    mp.start()
-                    _playerState.update { it.copy(isPlaying = true) }
-                    startProgressTracker()
-                }
-                setOnCompletionListener {
-                    _playerState.update { it.copy(isPlaying = false) }
-                    stopProgressTracker()
-                    next()
-                }
-                setOnErrorListener { _, what, extra ->
-                    Timber.e("MediaPlayer error: what=$what, extra=$extra")
-                    _playerState.update { it.copy(isPlaying = false) }
-                    true
-                }
-                prepareAsync()
+            mediaController?.let { controller ->
+                val mediaItem = MediaItem.Builder()
+                    .setUri(Uri.parse(episode.contentUrl))
+                    .setMediaId(episode.episodeInfo.uri)
+                    .build()
+                controller.setMediaItem(mediaItem)
+                controller.prepare()
+                controller.play()
             }
         } catch (e: Exception) {
-            Timber.e(e, "Failed to prepare MediaPlayer for episode ${episode.title}")
+            Timber.e(e, "Failed to prepare MediaController for episode ${episode.title}")
         }
     }
 
@@ -83,9 +112,9 @@ class RealEpisodePlayer @Inject constructor() : EpisodePlayer {
         stopProgressTracker()
         progressJob = scope.launch {
             while (isActive) {
-                mediaPlayer?.let { mp ->
-                    if (mp.isPlaying) {
-                        val currentMs = mp.currentPosition.toLong()
+                mediaController?.let { controller ->
+                    if (controller.isPlaying) {
+                        val currentMs = controller.currentPosition
                         _playerState.update { it.copy(timeElapsed = Duration.ofMillis(currentMs)) }
                     }
                 }
@@ -112,14 +141,13 @@ class RealEpisodePlayer @Inject constructor() : EpisodePlayer {
 
     override fun removeAllFromQueue() {
         _playerState.update { it.copy(queue = emptyList()) }
+        mediaController?.clearMediaItems()
     }
 
     override fun play() {
-        mediaPlayer?.let {
-            if (!it.isPlaying) {
-                it.start()
-                _playerState.update { state -> state.copy(isPlaying = true) }
-                startProgressTracker()
+        mediaController?.let { controller ->
+            if (!controller.isPlaying) {
+                controller.play()
             }
         } ?: run {
             _playerState.value.currentEpisode?.let { prepareAndPlay(it) }
@@ -138,26 +166,16 @@ class RealEpisodePlayer @Inject constructor() : EpisodePlayer {
     }
 
     override fun pause() {
-        mediaPlayer?.let {
-            if (it.isPlaying) {
-                it.pause()
-                _playerState.update { state -> state.copy(isPlaying = false) }
-                stopProgressTracker()
+        mediaController?.let { controller ->
+            if (controller.isPlaying) {
+                controller.pause()
             }
         }
     }
 
     override fun stop() {
         stopProgressTracker()
-        mediaPlayer?.let {
-            try {
-                if (it.isPlaying) it.stop()
-                it.release()
-            } catch (e: Exception) {
-                Timber.e(e, "Error stopping MediaPlayer")
-            }
-        }
-        mediaPlayer = null
+        mediaController?.stop()
         _playerState.update { it.copy(isPlaying = false) }
     }
 
@@ -173,9 +191,9 @@ class RealEpisodePlayer @Inject constructor() : EpisodePlayer {
     }
 
     override fun previous() {
-        mediaPlayer?.let {
-            if (it.currentPosition > 3000) {
-                it.seekTo(0)
+        mediaController?.let { controller ->
+            if (controller.currentPosition > 3000) {
+                controller.seekTo(0)
                 _playerState.update { state -> state.copy(timeElapsed = Duration.ZERO) }
                 return
             }
@@ -191,16 +209,18 @@ class RealEpisodePlayer @Inject constructor() : EpisodePlayer {
     }
 
     override fun advanceBy(duration: Duration) {
-        mediaPlayer?.let { mp ->
-            val target = mp.currentPosition + duration.toMillis().toInt()
-            mp.seekTo(target.coerceAtMost(mp.duration))
+        mediaController?.let { controller ->
+            val target = controller.currentPosition + duration.toMillis()
+            controller.seekTo(target.coerceAtMost(controller.duration))
+            _playerState.update { it.copy(timeElapsed = Duration.ofMillis(controller.currentPosition)) }
         }
     }
 
     override fun rewindBy(duration: Duration) {
-        mediaPlayer?.let { mp ->
-            val target = mp.currentPosition - duration.toMillis().toInt()
-            mp.seekTo(target.coerceAtLeast(0))
+        mediaController?.let { controller ->
+            val target = controller.currentPosition - duration.toMillis()
+            controller.seekTo(target.coerceAtLeast(0))
+            _playerState.update { it.copy(timeElapsed = Duration.ofMillis(controller.currentPosition)) }
         }
     }
 
@@ -209,8 +229,8 @@ class RealEpisodePlayer @Inject constructor() : EpisodePlayer {
     }
 
     override fun onSeekingFinished(duration: Duration) {
-        mediaPlayer?.let { mp ->
-            mp.seekTo(duration.toMillis().toInt())
+        mediaController?.let { controller ->
+            controller.seekTo(duration.toMillis())
             _playerState.update { it.copy(timeElapsed = duration) }
             play()
         }

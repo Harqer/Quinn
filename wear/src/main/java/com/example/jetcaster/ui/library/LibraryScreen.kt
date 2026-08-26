@@ -23,7 +23,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+
+
+import android.widget.Toast
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.example.jetcaster.wear.R
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -70,6 +76,8 @@ import com.musically.studio.ui.jetcaster.core.player.model.PlayerEpisode
 import com.example.jetcaster.ui.preview.WearPreviewEpisodes
 import com.example.jetcaster.ui.preview.WearPreviewPodcasts
 
+import androidx.compose.ui.platform.LocalContext
+
 @Composable
 fun LibraryScreen(
     onLatestEpisodeClick: () -> Unit,
@@ -80,6 +88,7 @@ fun LibraryScreen(
 ) {
     val uiState by libraryScreenViewModel.uiState.collectAsStateWithLifecycle()
     val placeholderState = rememberPlaceholderState(isVisible = uiState is LibraryScreenUiState.Loading)
+    val context = LocalContext.current
 
     val columnState = rememberTransformingLazyColumnState()
     ScreenScaffold(
@@ -91,9 +100,9 @@ fun LibraryScreen(
                 LibraryScreen(
                     columnState = columnState,
                     contentPadding = contentPadding,
-                    onLatestEpisodeClick = { },
-                    onYourPodcastClick = { },
-                    onUpNextClick = { },
+                    onLatestEpisodeClick = onLatestEpisodeClick,
+                    onYourPodcastClick = onYourPodcastClick,
+                    onUpNextClick = onUpNextClick,
                     placeholderState = placeholderState,
                     queue = emptyList(),
                 )
@@ -103,7 +112,7 @@ fun LibraryScreen(
                     columnState = columnState,
                     contentPadding = contentPadding,
                     topPodcasts = emptyList(),
-                    onTogglePodcastFollowed = libraryScreenViewModel::onTogglePodcastFollowed,
+                    onTogglePodcastFollowed = {},
                 )
 
             is LibraryScreenUiState.Loaded ->
@@ -128,6 +137,7 @@ fun NoSubscribedPodcastScreen(
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
     val transformationSpec = rememberTransformationSpec()
     TransformingLazyColumn(
         state = columnState,
@@ -146,14 +156,13 @@ fun NoSubscribedPodcastScreen(
                     .transformedHeight(this, transformationSpec),
                 transformation = SurfaceTransformation(transformationSpec),
             ) {
-                Text("Stub")
+                Text(stringResource(R.string.loading))
             }
         }
         if (topPodcasts.isNotEmpty()) {
             items(topPodcasts.take(3)) { podcast ->
                 PodcastContent(
                     podcast = podcast,
-                    podcastArtworkPlaceholder = androidx.compose.ui.graphics.painter.ColorPainter(androidx.compose.ui.graphics.Color.Gray),
                     onClick = {
                         onTogglePodcastFollowed(podcast.uri)
                     },
@@ -168,13 +177,13 @@ fun NoSubscribedPodcastScreen(
             item {
                 PodcastContent(
                     podcast = PodcastInfo(uri = "", title = "", author = "", imageUrl = ""),
-                    podcastArtworkPlaceholder = androidx.compose.ui.graphics.painter.ColorPainter(androidx.compose.ui.graphics.Color.Gray),
                     onClick = {},
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(8.dp)
                         .transformedHeight(this, transformationSpec),
                     transformation = SurfaceTransformation(transformationSpec),
+                    enabled = false,
                 )
             }
         }
@@ -185,9 +194,9 @@ fun NoSubscribedPodcastScreen(
 private fun PodcastContent(
     podcast: PodcastInfo,
     onClick: () -> Unit,
-    podcastArtworkPlaceholder: Painter?,
     modifier: Modifier = Modifier,
     transformation: SurfaceTransformation? = null,
+    enabled: Boolean = true,
 ) {
     val mediaTitle = podcast.title
 
@@ -200,13 +209,12 @@ private fun PodcastContent(
             )
         },
         onClick = { onClick() },
+        enabled = enabled,
         icon = {
             AsyncImage(
                 model = podcast.imageUrl,
-                contentDescription = "Stub",
+                contentDescription = stringResource(R.string.loading),
                 contentScale = ContentScale.Crop,
-                error = podcastArtworkPlaceholder,
-                placeholder = podcastArtworkPlaceholder,
                 modifier = Modifier
                     .size(
                         ButtonDefaults.LargeIconSize,
@@ -248,17 +256,17 @@ fun LibraryScreen(
                     .placeholder(placeholderState),
                 transformation = SurfaceTransformation(transformationSpec),
             ) {
-                Text("Stub")
+                Text(stringResource(R.string.loading))
             }
         }
         item {
             FilledTonalButton(
-                label = { Text("Stub") },
+                label = { Text(stringResource(R.string.loading)) },
                 onClick = { onLatestEpisodeClick() },
                 icon = {
                     IconWithBackground(
                         0,
-                        "Stub",
+                        stringResource(R.string.loading),
                     )
                 },
                 colors = ButtonDefaults.filledTonalButtonColors(
@@ -274,10 +282,10 @@ fun LibraryScreen(
         }
         item {
             FilledTonalButton(
-                label = { Text("Stub") },
+                label = { Text(stringResource(R.string.loading)) },
                 onClick = { onYourPodcastClick() },
                 icon = {
-                    IconWithBackground(0, "Stub")
+                    IconWithBackground(0, stringResource(R.string.loading))
                 },
                 modifier = Modifier
                     .fillMaxWidth()
@@ -299,7 +307,7 @@ fun LibraryScreen(
                     .placeholder(placeholderState = placeholderState),
                 transformation = SurfaceTransformation(transformationSpec),
             ) {
-                Text("Stub")
+                Text(stringResource(R.string.loading))
             }
         }
         item {
@@ -315,10 +323,10 @@ fun LibraryScreen(
                 )
             } else {
                 FilledTonalButton(
-                    label = { Text("Stub") },
+                    label = { Text(stringResource(R.string.loading)) },
                     onClick = { onUpNextClick() },
                     icon = {
-                        IconWithBackground(0, "Stub")
+                        IconWithBackground(0, stringResource(R.string.loading))
                     },
                     modifier = Modifier
                         .fillMaxWidth()
@@ -355,7 +363,7 @@ private fun IconWithBackground(resource: Int, contentDescription: String, modifi
 @Composable
 private fun QueueEmptyText(modifier: Modifier = Modifier) {
     Text(
-        text = "Stub",
+        text = stringResource(R.string.loading),
         modifier = modifier,
         textAlign = TextAlign.Center,
         style = MaterialTheme.typography.bodySmall,
@@ -396,8 +404,8 @@ fun PodcastContentPreview(@PreviewParameter(WearPreviewPodcasts::class) podcasts
             ) {
                 PodcastContent(
                     podcast = podcasts,
-                    podcastArtworkPlaceholder = androidx.compose.ui.graphics.painter.ColorPainter(androidx.compose.ui.graphics.Color.Gray),
                     onClick = {},
+                    enabled = false,
                 )
             }
         }

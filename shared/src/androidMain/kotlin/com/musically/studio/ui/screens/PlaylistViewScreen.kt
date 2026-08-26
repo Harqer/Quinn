@@ -5,6 +5,8 @@
 
 package com.musically.studio.ui.screens
 
+import androidx.compose.material3.MaterialTheme
+
 import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -36,8 +38,8 @@ import com.musically.studio.shared.R
 import com.musically.studio.network.MaveTrack
 import com.musically.studio.ui.MainViewModel
 import com.musically.studio.ui.*
-import com.musically.studio.ui.components.organisms.PlaylistHeader
-import com.musically.studio.ui.components.molecules.PlaylistTrackItem
+import com.musically.studio.ui.components.media.PlaylistHeader
+import com.musically.studio.ui.components.media.PlaylistTrackItem
 import com.musically.studio.ui.theme.FormFactorPreviews
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -81,7 +83,7 @@ fun PlaylistViewScreen(
 
 
     Scaffold(
-        containerColor = com.musically.studio.ui.theme.MaveBackground,
+        containerColor = androidx.compose.material3.MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
                 title = {},
@@ -104,7 +106,7 @@ fun PlaylistViewScreen(
                     .height(400.dp)
                     .background(
                         Brush.verticalGradient(
-                            colors = listOf(bgColor, com.musically.studio.ui.theme.MaveBackground)
+                            colors = listOf(bgColor, androidx.compose.material3.MaterialTheme.colorScheme.background)
                         )
                     )
             )
@@ -116,7 +118,7 @@ fun PlaylistViewScreen(
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     PlaylistHeader(
                         title = playlistInfo?.name ?: "Playlist",
-                        subtitle = "Mave Community",
+                        subtitle = playlistInfo?.creator?.takeIf { it.isNotBlank() } ?: "Mave Community",
                         description = playlistInfo?.description,
                         imageUrl = playlistInfo?.coverUrl ?: playlistTracks.firstOrNull()?.album?.images?.firstOrNull()?.url,
                         playlistId = playlistId,

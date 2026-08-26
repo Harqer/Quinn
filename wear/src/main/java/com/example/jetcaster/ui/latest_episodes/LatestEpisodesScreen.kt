@@ -18,7 +18,14 @@ package com.example.jetcaster.ui.latest_episodes
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
+
+
+
+import android.widget.Toast
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.example.jetcaster.wear.R
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 
@@ -36,6 +43,8 @@ import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
 import androidx.wear.compose.material3.AlertDialog
 import androidx.wear.compose.material3.Button
 import androidx.wear.compose.material3.ButtonDefaults
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.ListHeader
 import androidx.wear.compose.material3.ListHeaderDefaults
@@ -85,6 +94,7 @@ fun LatestEpisodeScreen(
     onPlayEpisode: (PlayerEpisode) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
     val columnState = rememberTransformingLazyColumnState()
     ScreenScaffold(
         scrollState = columnState,
@@ -107,19 +117,20 @@ fun LatestEpisodeScreen(
                 AlertDialog(
                     visible = true,
                     onDismissRequest = onDismiss,
-                    title = { "Stub" },
+                    title = { stringResource(R.string.loading) },
                 )
             }
 
             is LatestEpisodeScreenState.Loading -> {
                 LatestEpisodesScreen(
                     episodeList = emptyList(),
-                    onPlayButtonClick = { },
-                    onPlayEpisode = { },
-                    onPlayEpisodes = {},
+                    onPlayButtonClick = onPlayButtonClick,
+                    onPlayEpisode = onPlayEpisode,
+                    onPlayEpisodes = onPlayEpisodes,
                     contentPadding = contentPadding,
                     scrollState = columnState,
                     placeholderState = placeholderState,
+                    playEnabled = false,
                 )
             }
         }
@@ -144,14 +155,14 @@ fun ButtonsContent(
         enabled = enabled,
         icon = {
             Icon(
-                painter = androidx.compose.ui.graphics.painter.ColorPainter(androidx.compose.ui.graphics.Color.Gray),
-                contentDescription = "Stub",
+                imageVector = Icons.Default.PlayArrow,
+                contentDescription = stringResource(R.string.loading),
             )
         },
         modifier = modifier.fillMaxWidth().placeholder(placeholderState = placeholderState),
         transformation = transformation,
     ) {
-        Text("Stub")
+        Text(stringResource(R.string.loading))
     }
 }
 
@@ -165,6 +176,7 @@ fun LatestEpisodesScreen(
     scrollState: TransformingLazyColumnState,
     placeholderState: PlaceholderState,
     modifier: Modifier = Modifier,
+    playEnabled: Boolean = true,
 ) {
     val transformationSpec = rememberTransformationSpec()
     TransformingLazyColumn(
@@ -196,12 +208,12 @@ fun LatestEpisodesScreen(
                     .padding(8.dp)
                     .transformedHeight(this, transformationSpec),
                 transformation = SurfaceTransformation(transformationSpec),
+                enabled = playEnabled,
             )
         }
         items(episodeList) { episode ->
             MediaContent(
                 episode = episode,
-                episodeArtworkPlaceholder = androidx.compose.ui.graphics.painter.ColorPainter(androidx.compose.ui.graphics.Color.Gray),
                 onItemClick = {
                     onPlayButtonClick()
                     onPlayEpisode(episode)
@@ -222,12 +234,13 @@ fun LatestEpisodesListHeader(
     modifier: Modifier = Modifier,
     transformation: SurfaceTransformation? = null,
 ) {
+    val context = androidx.compose.ui.platform.LocalContext.current
     ListHeader(
         modifier = modifier.placeholder(placeholderState),
         transformation = transformation,
     ) {
         Text(
-            text = "Stub",
+            text = stringResource(R.string.loading),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -244,11 +257,12 @@ fun LatestEpisodeScreenLoadedPreview(
     val columnState = rememberTransformingLazyColumnState()
     LatestEpisodesScreen(
         episodeList = listOf(episode),
-        onPlayButtonClick = { },
-        onPlayEpisode = { },
-        onPlayEpisodes = { },
+        onPlayButtonClick = {},
+        onPlayEpisode = {},
+        onPlayEpisodes = {},
         contentPadding = PaddingValues(),
         scrollState = columnState,
         placeholderState = rememberPlaceholderState(isVisible = false),
+        playEnabled = false,
     )
 }

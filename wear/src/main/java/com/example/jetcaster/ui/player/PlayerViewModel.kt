@@ -66,6 +66,7 @@ class PlayerViewModel @Inject constructor(private val episodePlayer: EpisodePlay
 
     fun onPlaybackSpeedChange() {
         // Not implemented in EpisodePlayer
+        // Intentionally empty
     }
 }
 

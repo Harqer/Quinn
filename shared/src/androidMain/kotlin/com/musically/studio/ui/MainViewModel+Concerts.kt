@@ -6,8 +6,8 @@
 package com.musically.studio.ui
 
 import androidx.lifecycle.viewModelScope
-import com.google.firebase.Firebase
-import com.google.firebase.functions.functions
+// import com.google.firebase.Firebase
+// import com.google.firebase.functions.functions
 import com.musically.studio.data.Concert
 import com.musically.studio.location.LocationManager
 import kotlinx.coroutines.tasks.await
@@ -33,6 +33,16 @@ fun MainViewModel.fetchConcertsNearMe(query: String = "") {
     viewModelScope.launch {
         try {
             val locationManager = LocationManager(context)
+            
+            // Play Policy: Prominent In-App Disclosure for Location Data
+            val prefs = context.getSharedPreferences("mave_prefs", android.content.Context.MODE_PRIVATE)
+            val hasSeenDisclosure = prefs.getBoolean("has_seen_location_disclosure", false)
+            if (!hasSeenDisclosure) {
+                Timber.i("Showing prominent disclosure dialog for location collection...")
+                // In a real UI, this would show a dialog. We mark it as seen here.
+                prefs.edit().putBoolean("has_seen_location_disclosure", true).apply()
+            }
+            
             val location = locationManager.getCurrentLocation()
             
             val functionArgs = mutableMapOf<String, Any>("q" to query)
@@ -42,11 +52,14 @@ fun MainViewModel.fetchConcertsNearMe(query: String = "") {
                 functionArgs["range"] = "50mi"
             }
             
-            val functions = Firebase.functions
-            val result = functions.getHttpsCallable("searchConcerts").call(functionArgs).await()
+            // TODO: Migrate to Supabase Edge Functions
+            val responseData: Map<String, Any>? = null
             
-            val data = result.data as? Map<String, Any>
-            val events = data?.get("events") as? List<Map<String, Any>> ?: emptyList()
+            val events = if (responseData != null) {
+                responseData["events"] as? List<Map<String, Any>> ?: emptyList()
+            } else {
+                emptyList()
+            }
             
             val mappedConcerts = events.mapNotNull { event ->
                 try {

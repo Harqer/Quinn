@@ -158,6 +158,7 @@ Use `import type { Foo } from './foo'` for type-only imports so they're erased a
 **Why it matters more for you:** you're streaming camera frames and live audio off someone's face. That's a materially higher trust bar than most apps.
 
 - [ ] **No API keys in the client.** Gemini Lyria key, any Meta/third-party keys — none of them should be bundled in the APK. Route all Gemini calls through a Cloud Function / Cloud Run proxy that holds the key server-side.
+- [ ] **Google Cloud Secret Manager is Mandatory:** NEVER store API keys, tokens, or credentials in `.env` files, plaintext configurations, or committed source code. ALWAYS use Google Cloud Secret Manager (e.g. `gcloud secrets create`) for all secrets and inject them securely at runtime.
 - [ ] **Firebase App Check enabled** — prevents unauthorized clients (scraped API endpoints, bots) from hitting your Cloud Functions or Firestore directly.
 - [ ] **Firestore/RTDB security rules reviewed line-by-line** — default-deny, then explicit allow per collection. Test rules with the Firebase emulator, not just "it works from my app."
 - [ ] **Auth tokens refreshed properly** — verify `onIdTokenChanged` (not just `onAuthStateChanged`) so expired tokens don't silently fail mid-session during a long voice call.
@@ -298,9 +299,18 @@ For URL video, create `VideoPlayer(source = VideoSource.Url(...), codec = VideoC
 
 # Production Fallback & User Trust Standard (NEVER "Smile & Lie")
 
-1. **Zero Silent Fallback Mocks**: If an API integration (payment processing, music generation, audio stream, database lookup, or AI tool execution) fails, the application MUST NEVER silently substitute fake mock data, fake transaction confirmations, fake credit balances, or hallucinated outputs.
-2. **Transparent Error Signaling**: When a network, API, or service error occurs, surface explicit, user-understandable failure messaging with typed error states (`catalogErrorMessage`, `paymentError`, etc.).
-3. **Actionable Recovery Paths**: Always provide actionable recovery options for the user (e.g. Retry, Edit Prompt, Re-authenticate, Choose Plan) instead of dead ends or silent mock defaults.
-4. **Observable Error Telemetry**: Log every failure and fallback attempt with structured telemetry (`Timber.e(...)`, `console.error(...)`) to ensure real-time alerting on backend degradation.
+1. **Zero Silent Fallback Mocks**: If an API integration (payment processing, music generation, audio stream, database lookup, or AI tool execution) fails, or when a large task requires actual functionality, the application MUST NEVER silently substitute fake mock data, fake transaction confirmations, fake credit balances, or hallucinated outputs.
+2. **Actionable Implementation (No Shortcuts)**: When a large task requires actual functionality, you must implement it by breaking it down into smaller tasks and proactively configuring necessary APIs and dependencies yourself using the CLI. Do not rely on the user to manually install or configure tools. If a step absolutely requires the user's manual action (e.g., generating a third-party API key), you must proactively provide them with the exact URLs and clear instructions needed to complete the action before continuing. Do not skip steps or simulate results.
+3. **Transparent Error Signaling**: When a network, API, or service error occurs, surface explicit, user-understandable failure messaging with typed error states (`catalogErrorMessage`, `paymentError`, etc.).
+4. **Actionable Recovery Paths**: Always provide actionable recovery options for the user (e.g. Retry, Edit Prompt, Re-authenticate, Choose Plan) instead of dead ends or silent mock defaults.
+5. **Observable Error Telemetry**: Log every failure and fallback attempt with structured telemetry (`Timber.e(...)`, `console.error(...)`) to ensure real-time alerting on backend degradation.
+6. **Proactive API Key Auditing**: Anytime you are working on an API key or an integration requiring credentials, if you do not have explicitly verified memory that the key is functionally present and validated in the environment (e.g., `local.properties`, environment variables, or secure stores), you MUST proactively check the physical files using the CLI. Do not assume the keys are present just because the loading logic is correct. If the keys are missing or placeholders, you must proactively provide the exact URLs and clear instructions for the user to acquire them.
+
+## 9. Audio & Speech Generation (Lyria & Gemini TTS)
+
+- Audio Generation (Lyria 3): [Lyria 3 Music Generation Guide](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/audio/music/getting-started/lyria3_music_generation.ipynb) — Generate high-fidelity music clips, soundtracks, or sound effects across various genres.
+- Speech Generation (Gemini TTS): [Gemini 3.1 Flash TTS Tutorial](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/audio/speech/getting-started/gemini_3_1_flash_tts.ipynb) — Convert text to expressive speech using prebuilt voices, and configure multi-speaker settings.
+- Multi-Speaker Podcast Generator: [Multi-Speaker Podcast Notebook](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/audio/speech/use-cases/podcast/multi-speaker-podcast.ipynb) — Generate multi-speaker dialogues, script reads, or discussions using Gemini and Speech APIs.
+- Dialogue Sentiment Analysis: [Multimodal Sentiment Analysis](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/use-cases/multimodal-sentiment-analysis/intro_to_multimodal_sentiment_analysis.ipynb) — Analyze actor reads or voiceovers by comparing audio tone against script text.
 
 

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { getAuth, deleteUser } from "firebase/auth";
 import { useNavigate } from '../../App';
 
-import { Icon } from '../../components/atoms/Icon';
+import { Icon } from '../../components/core/Icon';
 import { logger } from "../../lib/logger";
 
 export const DeleteAccountScreen: React.FC = () => {

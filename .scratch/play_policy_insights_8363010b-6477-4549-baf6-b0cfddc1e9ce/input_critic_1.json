@@ -1,0 +1,65 @@
+{
+    "4": {
+        "psl_constant": "USER_ACCOUNT",
+        "policy_id": "data_safety_section",
+        "issue_summary": "User-Initiated Collection: Account credentials/identifiers are transmitted off-device to the developer's authentication backend during explicit sign-in actions. Prominent disclosure is exempt (user-initiated), but this collection MUST be declared in the Play Store Data Safety form.",
+        "severity": "IMPORTANT",
+        "files_involved": [
+            "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/MainActivity.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/values/themes.xml"
+        ],
+        "evidence": "MainActivity.kt:13-17 and 32-33 import androidx.credentials.CredentialManager, GetCredentialRequest, DigitalCredential, GetDigitalCredentialOption plus com.google.android.libraries.identity.googleid.GetGoogleIdOption/GoogleIdTokenCredential, indicating a Sign-in-with-Google credential retrieval flow that exchanges account tokens off-device. MainActivity.kt:212-219 (handleIntent/handleEmailLink) explicitly forwards a Supabase auth email link (containing the sign-in token) to the authentication service via viewModel.handleEmailLink(link) - the comment states 'Supabase auth links will be handled by Supabase SDK or mainViewModel directly'. MainActivity.kt:118 routes to Route.MfaVerification confirming a live account/MFA flow. themes.xml:9 defines Theme.Mave.FirebaseAuth used by the auth UI. All transfers occur only when the user actively signs in or taps the emailed auth link.",
+        "recommendation": "Declare User IDs / Email address (USER_ACCOUNT) as collected in the Play Store Data Safety form with purpose 'App functionality (Account management/Authentication)' and mark it as linked to the user. No prominent in-app disclosure is required because every transfer is triggered by an explicit user sign-in action.",
+        "is_transferred": true,
+        "user_initiated": true,
+        "is_third_party": false,
+        "prominent_disclosure_status": "EXEMPT",
+        "purpose": "App functionality - Account management and authentication",
+        "linked_to_user": true,
+        "worker_file": "worker_data_safety_part_2.json",
+        "finding_id": "4"
+    },
+    "5": {
+        "psl_constant": "CRASH_LOGS",
+        "policy_id": "prominent_disclosure_policy",
+        "issue_summary": "Background Transfer (Disclosure Claimed): Crash logs are uploaded automatically to Firebase Crashlytics (developer's Firebase project 'musically-studio'). Collection initialization is gated on prior user acceptance of the privacy policy, so disclosure evidence was found; requires Critic verification of the actual dialog text and flag persistence.",
+        "severity": "IMPORTANT",
+        "files_involved": [
+            "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/MyApplication.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/build.gradle.kts",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/app/google-services.json"
+        ],
+        "evidence": "MyApplication.kt:27-28 reads SharedPreferences flag 'has_accepted_privacy_policy'; MyApplication.kt:34-37 plants CrashlyticsTree ONLY if hasAcceptedPrivacy is true ('Plant CrashlyticsTree only after the user has accepted the privacy policy') - this acts as an affirmative gatekeeper over the initialization of the crash-collection pipeline (Timber tree installation). Root build.gradle.kts:12 declares the com.google.firebase.crashlytics Gradle plugin v3.0.2, and app/google-services.json contains project_id 'musically-studio', confirming Firebase Crashlytics uploads crash reports off-device to the developer's Firebase backend (service provider, first party). Caveat: the com.musically.studio.logging.CrashlyticsTree implementation file and the UI dialog that sets the acceptance flag are not present in the audited source tree, so the disclosure wording and flag-setting order could not be directly inspected.",
+        "recommendation": "Verify that the privacy-policy acceptance dialog shown before consent explicitly states that crash logs and diagnostic data are collected and uploaded, that acceptance is persisted to 'has_accepted_privacy_policy' BEFORE any logging tree is installed, and that declining keeps Crashlytics disabled. Declare Crash Logs in the Play Store Data Safety form (collected, linked to device/install, purpose Analytics/Stability monitoring).",
+        "is_transferred": true,
+        "user_initiated": false,
+        "is_third_party": false,
+        "prominent_disclosure_status": "DISCLOSED",
+        "purpose": "Analytics - Stability monitoring and crash reporting",
+        "linked_to_user": false,
+        "worker_file": "worker_data_safety_part_2.json",
+        "finding_id": "5"
+    },
+    "10": {
+        "psl_constant": "AUDIO",
+        "policy_id": "data_safety_section",
+        "issue_summary": "User-Initiated Collection",
+        "severity": "IMPORTANT",
+        "files_involved": [
+            "app/src/main/java/com/musically/studio/MainActivity.kt",
+            "app/src/main/AndroidManifest.xml",
+            "app/src/main/java/com/musically/studio/auto/LyriaCarScreen.kt",
+            "app/src/main/java/com/musically/studio/appfunctions/MaveAppFunctionService.kt"
+        ],
+        "evidence": "MainActivity.kt:281-294 (checkPermissions) requests Manifest.permission.RECORD_AUDIO bundled with CAMERA/BLUETOOTH, and MainActivity.kt:72-82 sets permissionsGranted=true only after the microphone grant, gating wearable/voice features. AndroidManifest.xml:13 declares RECORD_AUDIO, line 10 declares FOREGROUND_SERVICE_MICROPHONE, and lines 40-44 define .WearableStreamingService with android:foregroundServiceType=\"camera|microphone|mediaPlayback\" while line 7 grants INTERNET. LyriaCarScreen.kt:23-31 shows the user tapping \"Talk\" triggers WearableStreamingService.startVoiceRecording(), and MaveAppFunctionService.kt:152-165 (startLiveSession) launches the same mic foreground service for a \"hands-free interactive voice session with the Genkit AI agent\". A microphone foreground-service voice session with a server-side AI agent means mic audio leaves the device to the developer's Genkit/Gemini backend once the user initiates the session. Caveat per evidentiary standard: the WearableStreamingService implementation body is not present in the audited snapshot, so the exact upload endpoint could not be inspected; destination classified first-party under the ambiguity mandate.",
+        "recommendation": "Declare this in the Play Store Data Safety form (Data type: Audio - 'Voice or sound recordings'; Collected: Yes; Purpose: App functionality), since user-initiated transfers are exempt from prominent disclosure but NOT exempt from declaration. Ensure recording begins only after the explicit RECORD_AUDIO runtime grant and only while the foreground service is active, and state voice-data retention/deletion terms in the privacy policy. Double-check the hidden WearableStreamingService upload path (TLS, payload retention) before submission.",
+        "is_transferred": true,
+        "user_initiated": true,
+        "is_third_party": false,
+        "prominent_disclosure_status": "EXEMPT",
+        "purpose": "App functionality",
+        "linked_to_user": true,
+        "worker_file": "worker_data_safety_part_4.json",
+        "finding_id": "10"
+    }
+}

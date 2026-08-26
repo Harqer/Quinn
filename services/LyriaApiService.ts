@@ -1,6 +1,9 @@
 export class LyriaApiService {
   public async startVoiceRecording(component: any) {
     try {
+      if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+        throw new Error('Voice recording is not supported by this browser.');
+      }
       component.recordedChunks = [];
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       component.isRecordingVoice = true;
@@ -171,7 +174,12 @@ export class LyriaApiService {
 
     try {
       const user = (window as any).firebaseAuth?.currentUser;
-      const token = user ? await user.getIdToken() : "";
+      if (!user) {
+        component.voiceStatus = "idle";
+        component.dispatchError("Authentication required to submit a text command.");
+        return;
+      }
+      const token = await user.getIdToken();
 
       const appCheckTokenObj = (window as any).firebaseAppCheck && (window as any).firebaseAppCheckGetToken
         ? await (window as any).firebaseAppCheckGetToken((window as any).firebaseAppCheck)
@@ -244,8 +252,9 @@ export class LyriaApiService {
       });
       void component.liveMusicHelper.setWeightedPrompts(weightedPrompts);
 
-    } catch (err) {
+    } catch (err: any) {
       console.error("Error generating visual music prompts:", err);
+      component.dispatchError(`Failed to analyze the camera frame: ${err?.message || "Please try again."}`);
     } finally {
       component.promptsLoading = false;
     }
@@ -256,7 +265,11 @@ export class LyriaApiService {
       return;
     }
     try {
-      const token = component.currentUser ? await component.currentUser.getIdToken() : "";
+      if (!component.currentUser) {
+        component.dispatchError("Authentication required to share a vibe.");
+        return;
+      }
+      const token = await component.currentUser.getIdToken();
       const appCheckTokenObj = (window as any).firebaseAppCheck && (window as any).firebaseAppCheckGetToken
         ? await (window as any).firebaseAppCheckGetToken((window as any).firebaseAppCheck)
         : null;

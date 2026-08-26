@@ -5,7 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.musically.studio.ui.jetcaster.core.player.EpisodePlayer
 import com.musically.studio.ui.jetcaster.core.player.model.PlayerEpisode
 import com.musically.studio.data.repository.DataConnectRepository
-import com.musically.studio.dataconnect.GetPodcastsQuery
+import com.musically.studio.network.MaveEpisode
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
@@ -22,10 +22,10 @@ class LatestEpisodeViewModel @Inject constructor(
 ) : ViewModel() {
 
     val uiState: StateFlow<LatestEpisodeScreenState> =
-        dataConnectRepository.getPodcasts().map { shows ->
-            if (shows.isNotEmpty()) {
+        dataConnectRepository.getLatestEpisodes().map { episodes ->
+            if (episodes.isNotEmpty()) {
                 LatestEpisodeScreenState.Loaded(
-                    shows.map { it.toPlayerEpisode() },
+                    episodes.map { it.toPlayerEpisode() },
                 )
             } else {
                 LatestEpisodeScreenState.Empty
@@ -49,23 +49,23 @@ class LatestEpisodeViewModel @Inject constructor(
     }
 }
 
-private fun GetPodcastsQuery.Data.ShowsItem.toPlayerEpisode() = PlayerEpisode(
+private fun MaveEpisode.toPlayerEpisode() = PlayerEpisode(
     podcastInfo = com.musically.studio.ui.jetcaster.core.model.PodcastInfo(
-        uri = id,
-        title = title,
-        author = publisher,
-        imageUrl = coverUrl ?: "",
-        description = description ?: ""
+        uri = show.id,
+        title = show.name,
+        author = show.publisher,
+        imageUrl = show.imageUrl ?: "",
+        description = ""
     ),
     episodeInfo = com.musically.studio.ui.jetcaster.core.model.EpisodeInfo(
         uri = id,
-        podcastUri = id,
+        podcastUri = show.id,
         title = title,
         summary = description ?: "",
         published = OffsetDateTime.now(),
-        duration = Duration.ofMinutes(30),
-        author = publisher,
-        mediaUrls = emptyList()
+        duration = Duration.ofMillis(durationMs),
+        author = show.publisher,
+        mediaUrls = listOfNotNull(audioUrl)
     )
 )
 

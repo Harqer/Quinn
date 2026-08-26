@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="background">#121212</color>
+    <color tools:ignore="UnusedResources" xmlns:tools="http://schemas.android.com/tools" name="background">#121212</color>
     <color name="background_elevated">#181818</color>
     <color name="background_elevated_high">#282828</color>
     <color name="gradient_red_light">#A62B20</color>

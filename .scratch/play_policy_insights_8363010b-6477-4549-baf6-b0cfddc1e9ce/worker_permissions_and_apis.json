@@ -1,0 +1,49 @@
+{
+  "domain": "Permissions and APIs",
+  "findings": [
+    {
+      "policy_id": "foreground_services_policy",
+      "issue_summary": "Foreground service WearableStreamingService is launched via startForegroundService() but its implementation contains no associated startForeground() or notification-builder logic in the codebase, risking ForegroundServiceDidNotStartInTimeException and an invisible background camera/mic session.",
+      "severity": "IMPORTANT",
+      "files_involved": [
+        "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/AndroidManifest.xml",
+        "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/appfunctions/MaveAppFunctionService.kt"
+      ],
+      "evidence": "app/src/main/AndroidManifest.xml lines 40-44 declare <service android:name=\".WearableStreamingService\" ... android:foregroundServiceType=\"camera|microphone|mediaPlayback\" />. MaveAppFunctionService.kt line 159 calls startForegroundService(intent) targeting com.musically.studio.WearableStreamingService (startLiveSession, lines 155-165), immediately followed by WearableStreamingService.startVoiceRecording() at line 160; LyriaCarScreen.kt lines 25-29 also toggle startVoiceRecording()/stopVoiceRecording(). However, no source file defining WearableStreamingService exists anywhere in the audited tree (only MainActivity.kt, MyApplication.kt, auto/*, appfunctions/*), so there is no visible startForeground() invocation or Notification channel/builder logic associated with this service initiation, as required within the 10-second window after startForegroundService().",
+      "recommendation": "Add (or restore) the WearableStreamingService implementation and call startForeground(id, notification, FOREGROUND_SERVICE_TYPE_CAMERA or FOREGROUND_SERVICE_TYPE_MICROPHONE or ...) inside onCreate/onStartCommand before any voice recording begins, backed by a visible user-facing notification describing the live camera/microphone session. Ensure the notification channel is created before startForeground() and that the service promotes itself on every start path (AppFunction startLiveSession and Auto 'Talk' button). If the class intentionally lives in another module, include it in the audit snapshot and verify these requirements."
+    },
+    {
+      "policy_id": "foreground_services_policy",
+      "issue_summary": "App uses foreground services of types camera|microphone|mediaPlayback and mediaPlayback while targeting API 35+, which requires a completed Foreground Service declaration in Play Console for each type used.",
+      "severity": "SUGGESTION",
+      "files_involved": [
+        "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/AndroidManifest.xml",
+        "/home/shaolin/lyria/.scratch/policy-audit-app/app/build.gradle.kts"
+      ],
+      "evidence": "app/src/main/AndroidManifest.xml declares two foreground services: .WearableStreamingService with android:foregroundServiceType=\"camera|microphone|mediaPlayback\" (line 44) and com.musically.studio.audio.PlaybackService with android:foregroundServiceType=\"mediaPlayback\" (line 50); app/build.gradle.kts sets targetSdk = 35 (line 43). Permissions FOREGROUND_SERVICE plus typed FOREGROUND_SERVICE_CAMERA/MICROPHONE/MEDIA_PLAYBACK are correctly declared (manifest lines 8-11). No specialUse type is used, so no PROPERTY_SPECIAL_USE_FGS_SUBTYPE tag is required.",
+      "recommendation": "Before submitting to Play, complete the Foreground Service declaration in Play Console (App content section) for each FGS type used (camera, microphone, mediaPlayback): provide a functional description, a demonstration video of each feature (glasses live session, media playback), and select the matching use-case category (e.g., camera: 'Camera streaming for connected wearable device'; mediaPlayback: 'Music and audio playback')."
+    },
+    {
+      "policy_id": "audio_recording_policy",
+      "issue_summary": "Broad runtime RECORD_AUDIO permission is requested up-front alongside CAMERA/Bluetooth on a targetSdk 35 build for user-initiated voice sessions, where the system-managed Microphone Button API would scope mic access to explicit user taps.",
+      "severity": "IMPORTANT",
+      "files_involved": [
+        "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/MainActivity.kt",
+        "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/AndroidManifest.xml"
+      ],
+      "evidence": "MainActivity.kt lines 281-294 (checkPermissions(), invoked via onAcknowledgePermissions at line 182) bundle Manifest.permission.RECORD_AUDIO (line 284) together with CAMERA, POST_NOTIFICATIONS, BLUETOOTH_SCAN and BLUETOOTH_CONNECT into a single RequestMultiplePermissions launch; the callback at line 74 gates app access on audioGranted. Manifest line 13 statically requests android.permission.RECORD_AUDIO; build.gradle.kts line 43 confirms targetSdk = 35 (>= 34). The mic is used for hands-free Genkit AI voice sessions started by explicit user actions (LyriaCarScreen Talk button, AppFunction startLiveSession).",
+      "recommendation": "Keep mic capture strictly time-bounded to active user-initiated live sessions, and evaluate migrating short vocal-input interactions to the Android Microphone Button (setRecordingConstraints / speech recognition) API introduced for Android 14+, which grants one-off system-managed mic access without a persistent RECORD_AUDIO grant. At minimum, request RECORD_AUDIO contextually when the user first starts a voice session rather than gating all app permissions behind a single combined prompt."
+    },
+    {
+      "policy_id": "audio_recording_policy",
+      "issue_summary": "Continuous-capture compliance of the voice recording loop cannot be verified because the recording implementation resides in WearableStreamingService, whose source is absent from the codebase.",
+      "severity": "SUGGESTION",
+      "files_involved": [
+        "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/appfunctions/MaveAppFunctionService.kt",
+        "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/auto/LyriaCarScreen.kt"
+      ],
+      "evidence": "No AudioRecord or MediaRecorder usage exists in any visible source file. Voice capture is delegated entirely to WearableStreamingService.startVoiceRecording()/stopVoiceRecording() called from MaveAppFunctionService.kt line 160 and LyriaCarScreen.kt lines 25-29, but the WearableStreamingService class definition is not present in the audited source tree, so recorder-loop lifecycle behavior (whether capture stops when the app is minimized or lacks a visible indicator) cannot be inspected.",
+      "recommendation": "Double-check the WearableStreamingService implementation (wherever it lives) against two requirements: (1) any AudioRecord/MediaRecorder loop must be torn down when the app goes to background without an active foreground-service notification showing a microphone/recording indicator, and (2) recording must stop on stopVoiceRecording(), stream/session stop, and task removal - never continue silently after minimization. Add a regression test asserting the recorder is released on lifecycle stop events."
+    }
+  ]
+}

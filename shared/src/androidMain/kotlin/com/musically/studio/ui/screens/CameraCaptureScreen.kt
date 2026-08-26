@@ -5,6 +5,8 @@
 
 package com.musically.studio.ui.screens
 
+import androidx.compose.material3.MaterialTheme
+
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -50,15 +52,21 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.musically.studio.ui.components.atoms.CameraShutterButton
-import com.musically.studio.ui.components.molecules.*
-import com.musically.studio.ui.components.organisms.CameraTopToolbar
+import com.musically.studio.ui.components.camera.CameraShutterButton
+import com.musically.studio.ui.components.camera.CameraTopToolbar
 import timber.log.Timber
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.nio.ByteBuffer
+import com.musically.studio.ui.components.camera.CameraZoomBar
+import com.musically.studio.ui.components.camera.CameraFocusRing
+import com.musically.studio.ui.components.camera.CameraModeBar
+import com.musically.studio.ui.components.camera.CameraGridOverlay
+import com.musically.studio.ui.components.camera.CameraExtensionBar
+
 
 @OptIn(ExperimentalMaterial3Api::class)
+@android.annotation.SuppressLint("MissingPermission")
 @Composable
 fun CameraCaptureScreen(
     onImageCaptured: (String) -> Unit,

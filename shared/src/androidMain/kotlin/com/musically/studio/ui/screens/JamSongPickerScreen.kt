@@ -24,9 +24,8 @@ import androidx.compose.foundation.style.rememberUpdatedStyleState
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.musically.studio.ui.MainViewModel
 import com.musically.studio.ui.searchCatalog
-import com.musically.studio.ui.components.atoms.MaveTextField
-import com.musically.studio.ui.components.molecules.PlaylistTrackItem
-import com.musically.studio.ui.theme.MaveStyles
+import com.musically.studio.ui.components.core.MaveTextField
+import com.musically.studio.ui.components.media.PlaylistTrackItem
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -85,7 +84,7 @@ fun JamSongPickerScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(vertical = 8.dp)
-                            .styleable(styleState, MaveStyles.musicTrackCardStyle, androidx.compose.foundation.style.Style),
+                            ,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Box(modifier = Modifier.weight(1f)) {

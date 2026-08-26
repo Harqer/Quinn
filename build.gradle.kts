@@ -9,10 +9,16 @@ plugins {
     alias(libs.plugins.kotlin.serialization) apply false
     alias(libs.plugins.hilt) apply false
     alias(libs.plugins.ksp) apply false
-    alias(libs.plugins.google.services) apply false
     id("com.google.firebase.crashlytics") version "3.0.2" apply false
 }
 
 allprojects {
     layout.buildDirectory.set(File("/tmp/lyria-build/${project.name}"))
+    configurations.all {
+        resolutionStrategy.eachDependency {
+            if (requested.group == "org.jetbrains.kotlin" && requested.name.startsWith("kotlin-stdlib")) {
+                useVersion(libs.versions.kotlin.get())
+            }
+        }
+    }
 }

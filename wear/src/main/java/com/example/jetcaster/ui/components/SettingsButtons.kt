@@ -22,6 +22,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.example.jetcaster.wear.R
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -94,6 +96,6 @@ fun PlaybackSpeedButton(
                     ImageVector.vectorResource(0)
                 }
             },
-        contentDescription = "Stub",
+        contentDescription = stringResource(R.string.loading),
     )
 }

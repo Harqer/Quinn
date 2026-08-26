@@ -17,62 +17,41 @@
 package com.example.jetcaster.tv.ui.theme
 
 import androidx.tv.material3.darkColorScheme
-import com.musically.studio.ui.theme.MaveBackground
-import com.musically.studio.ui.theme.MaveBrand
-import com.musically.studio.ui.theme.MaveError
-import com.musically.studio.ui.theme.MaveOnSurface
-import com.musically.studio.ui.theme.MaveOnSurfaceVariant
-import com.musically.studio.ui.theme.MavePrimary
-import com.musically.studio.ui.theme.MaveSurface
-import com.musically.studio.ui.theme.MaveSurfaceContainer
-import com.musically.studio.ui.theme.MaveSurfaceVariant2
-import com.musically.studio.ui.theme.MaveSurfaceVariant3
-import com.musically.studio.ui.theme.MaveGreenLight
-import com.musically.studio.ui.theme.MaveBlueGray200
 import androidx.compose.ui.graphics.Color
+import com.musically.studio.ui.theme.*
 
 /**
- * Mave brand color scheme for TV.
- * Uses semantic tokens from com.musically.studio.ui.theme — no hardcoded RGB values.
- *
- * Token mapping:
- *   primary          → MavePrimary     (#53E076) — brand green
- *   background       → MaveBackground  (#121212) — near-black
- *   surface          → MaveSurface     (#181818) — card surface
- *   surfaceVariant   → MaveSurfaceContainer (#282828)
- *   onSurface        → MaveOnSurface   (#FFFFFF)
- *   onSurfaceVariant → MaveOnSurfaceVariant (#B3B3B3) — secondary text
+ * TV is always shown in dark mode.
  */
 val colorSchemeForDarkMode = darkColorScheme(
-    primary = MavePrimary,
-    onPrimary = MaveBackground,
-    primaryContainer = MaveSurfaceContainer,
-    onPrimaryContainer = MavePrimary,
-    secondary = MaveBrand,
-    onSecondary = MaveBackground,
-    secondaryContainer = MaveSurfaceVariant2,
-    onSecondaryContainer = MaveGreenLight,
-    tertiary = MaveBlueGray200,
-    onTertiary = MaveBackground,
-    tertiaryContainer = MaveSurfaceVariant3,
-    onTertiaryContainer = MaveBlueGray200,
-    error = MaveError,
-    onError = Color(0xFF690005),
-    background = MaveBackground,
-    onBackground = MaveOnSurface,
-    surface = MaveSurface,
-    onSurface = MaveOnSurface,
-    surfaceVariant = MaveSurfaceContainer,
-    onSurfaceVariant = MaveOnSurfaceVariant,
-    border = MaveSurfaceVariant3,
-    borderVariant = MaveSurfaceContainer,
-    scrim = Color.Black,
-    inverseSurface = MaveOnSurface,
-    inverseOnSurface = MaveBackground,
-    inversePrimary = MaveBrand,
-    errorContainer = Color(0xFF93000A),
-    onErrorContainer = Color(0xFFFFDAD6),
+    primary = primaryDark,
+    onPrimary = onPrimaryDark,
+    primaryContainer = primaryContainerDark,
+    onPrimaryContainer = onPrimaryContainerDark,
+    secondary = secondaryDark,
+    onSecondary = onSecondaryDark,
+    secondaryContainer = secondaryContainerDark,
+    onSecondaryContainer = onSecondaryContainerDark,
+    tertiary = tertiaryDark,
+    onTertiary = onTertiaryDark,
+    tertiaryContainer = tertiaryContainerDark,
+    onTertiaryContainer = onTertiaryContainerDark,
+    error = errorDark,
+    onError = onErrorDark,
+    background = backgroundDark,
+    onBackground = onBackgroundDark,
+    surface = surfaceDark,
+    onSurface = onSurfaceDark,
+    surfaceVariant = surfaceVariantDark,
+    onSurfaceVariant = onSurfaceVariantDark,
+    border = outlineDark,
+    borderVariant = outlineVariantDark,
+    scrim = scrimDark,
+    inverseSurface = inverseSurfaceDark,
+    inverseOnSurface = inverseOnSurfaceDark,
+    inversePrimary = inversePrimaryDark,
+    errorContainer = errorContainerDark,
+    onErrorContainer = onErrorContainerDark,
 )
 
-// TV is always shown in dark mode — light scheme mirrors dark with slight elevation.
 val colorSchemeForLightMode = colorSchemeForDarkMode

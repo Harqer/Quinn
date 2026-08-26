@@ -1,0 +1,311 @@
+{
+    "findings": [
+        {
+            "psl_constant": "MUSIC",
+            "policy_id": "data_safety_section",
+            "issue_summary": "Data Safety Compliant (Local-Only)",
+            "severity": "SUGGESTION",
+            "files_involved": [
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/MainActivity.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/MyApplication.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/appfunctions/MaveAppFunctionService.kt"
+            ],
+            "evidence": "Forward trace found no off-device sink for user music files. (1) MainActivity.kt:256-258 builds a MediaController from a SessionToken targeting the app's own PlaybackService (androidx.media3.session.MediaSessionService); this is in-app, on-device IPC used only to observe play/pause state (onPlayWhenReadyChanged -> mainViewModel.setPlayingState, MainActivity.kt:263-267) - no audio bytes or identifiers leave the device. (2) MyApplication.kt handles no music data; it plants a CrashlyticsTree only after the stored 'has_accepted_privacy_policy' preference is true (MyApplication.kt:27-37), and no music content or user identifier variable is passed to any Timber log call in the traced evidence. (3) MaveAppFunctionService.kt:167-178 startPlaybackService() dispatches an explicit-component Intent to the app's own PlaybackService carrying only an action string and a showId/episodeId for local playback control - same-app on-device IPC, not a cross-app or network transfer.",
+            "recommendation": "No action required for policy compliance: playback control and media session interaction are local-only. If a future change uploads user music files to any server, declare MUSIC in the Play Store Data Safety form and add prominent disclosure before background collection.",
+            "is_transferred": false,
+            "user_initiated": false,
+            "is_third_party": false,
+            "prominent_disclosure_status": "EXEMPT",
+            "purpose": "Local functionality only",
+            "linked_to_user": false,
+            "worker_file": "worker_data_safety_part_1.json",
+            "finding_id": "1"
+        },
+        {
+            "psl_constant": "OTHER_AUDIO",
+            "policy_id": "data_safety_section",
+            "issue_summary": "Data Safety Compliant (Local-Only)",
+            "severity": "SUGGESTION",
+            "files_involved": [
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/appfunctions/MaveAppFunctionService.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/xml/app_metadata.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/JetcasterApp.kt"
+            ],
+            "evidence": "No evidence of user-created or user-provided audio files being transmitted off-device. (1) MaveAppFunctionService.kt podcast functions operate on catalog metadata only: searchContent (lines 64-94) filters getPodcasts()/getAudiobooks()/searchTracks results by name/title via the DataConnectRepository (developer's first-party Firebase backend per app_metadata.xml line 9 'the app's Firebase backend'), returning ContentItem id/title/type to the invoking assistant - metadata lookups, not audio file transfer; playPodcast/playEpisode (lines 103-130) resolve an ID locally then start on-device playback via startPlaybackService(). generatePodcast (lines 200-203) passes a text prompt, not audio. (2) app_metadata.xml (lines 1-11) is static declarative AppFunction documentation XML; it contains no runtime data handling or transmission. (3) JetcasterApp.kt wires TV UI navigation callbacks (showPodcastDetails, playEpisode, lines 57-108); all podcast interactions are user-initiated local UI actions with no upload path. The DataConnectRepository/PlaybackService implementations are behind abstractions whose sources are absent; per presumption of compliance these are treated as standard compliant behavior. Advisory: WearableStreamingService.startVoiceRecording() (MaveAppFunctionService.kt:156-165) starts mic capture for Genkit live sessions; that flow is user-initiated and out of scope of the provided OTHER_AUDIO evidence anchors, but should be reflected in Data Safety declarations if session audio is processed server-side.",
+            "recommendation": "No disclosure violation found. As an informational check: confirm the Play Store Data Safety form accurately describes any audio streamed during user-initiated AI live sessions (Genkit/WearableStreamingService), since streaming captured audio to a backend would count as collection even though it is user-initiated and first-party.",
+            "is_transferred": false,
+            "user_initiated": false,
+            "is_third_party": false,
+            "prominent_disclosure_status": "EXEMPT",
+            "purpose": "App functionality",
+            "linked_to_user": false,
+            "worker_file": "worker_data_safety_part_1.json",
+            "finding_id": "2"
+        },
+        {
+            "psl_constant": "RACE_ETHNICITY",
+            "policy_id": "data_safety_section",
+            "issue_summary": "Data Safety Compliant (Local-Only): No race or ethnicity data is collected or transmitted. Both evidence points are pattern-matching false positives.",
+            "severity": "SUGGESTION",
+            "files_involved": [
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/appfunctions/MaveAppFunctionService.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/podcasts/PodcastsScreen.kt"
+            ],
+            "evidence": "Full review of MaveAppFunctionService.kt shows only content search/playback/generation AppFunctions (searchContent, playPodcast, playEpisode, playAiSong, generatePodcast); no variable or logic refers to race or ethnicity. In PodcastsScreen.kt the 'race' pattern matches only e.printStackTrace() call sites at lines 131, 245, and 263 ('race' is a substring of 'printStackTrace'), which handle local exception logging and contain no demographic data.",
+            "recommendation": "No action required. Confirm the Play Store Data Safety form does NOT declare Race & Ethnicity as collected, since no such data is processed anywhere in the audited code.",
+            "is_transferred": false,
+            "user_initiated": false,
+            "is_third_party": false,
+            "prominent_disclosure_status": "EXEMPT",
+            "purpose": "Not collected - no race or ethnicity data is processed by the app",
+            "linked_to_user": false,
+            "worker_file": "worker_data_safety_part_2.json",
+            "finding_id": "3"
+        },
+        {
+            "psl_constant": "USER_ACCOUNT",
+            "policy_id": "data_safety_section",
+            "issue_summary": "User-Initiated Collection: Account credentials/identifiers are transmitted off-device to the developer's authentication backend during explicit sign-in actions. Prominent disclosure is exempt (user-initiated), but this collection MUST be declared in the Play Store Data Safety form.",
+            "severity": "IMPORTANT",
+            "files_involved": [
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/MainActivity.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/values/themes.xml"
+            ],
+            "evidence": "MainActivity.kt:13-17 and 32-33 import androidx.credentials.CredentialManager, GetCredentialRequest, DigitalCredential, GetDigitalCredentialOption plus com.google.android.libraries.identity.googleid.GetGoogleIdOption/GoogleIdTokenCredential, indicating a Sign-in-with-Google credential retrieval flow that exchanges account tokens off-device. MainActivity.kt:212-219 (handleIntent/handleEmailLink) explicitly forwards a Supabase auth email link (containing the sign-in token) to the authentication service via viewModel.handleEmailLink(link) - the comment states 'Supabase auth links will be handled by Supabase SDK or mainViewModel directly'. MainActivity.kt:118 routes to Route.MfaVerification confirming a live account/MFA flow. themes.xml:9 defines Theme.Mave.FirebaseAuth used by the auth UI. All transfers occur only when the user actively signs in or taps the emailed auth link.",
+            "recommendation": "Declare User IDs / Email address (USER_ACCOUNT) as collected in the Play Store Data Safety form with purpose 'App functionality (Account management/Authentication)' and mark it as linked to the user. No prominent in-app disclosure is required because every transfer is triggered by an explicit user sign-in action.",
+            "is_transferred": true,
+            "user_initiated": true,
+            "is_third_party": false,
+            "prominent_disclosure_status": "EXEMPT",
+            "purpose": "App functionality - Account management and authentication",
+            "linked_to_user": true,
+            "worker_file": "worker_data_safety_part_2.json",
+            "finding_id": "4"
+        },
+        {
+            "psl_constant": "CRASH_LOGS",
+            "policy_id": "prominent_disclosure_policy",
+            "issue_summary": "Background Transfer (Disclosure Claimed): Crash logs are uploaded automatically to Firebase Crashlytics (developer's Firebase project 'musically-studio'). Collection initialization is gated on prior user acceptance of the privacy policy, so disclosure evidence was found; requires Critic verification of the actual dialog text and flag persistence.",
+            "severity": "IMPORTANT",
+            "files_involved": [
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/MyApplication.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/build.gradle.kts",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/google-services.json"
+            ],
+            "evidence": "MyApplication.kt:27-28 reads SharedPreferences flag 'has_accepted_privacy_policy'; MyApplication.kt:34-37 plants CrashlyticsTree ONLY if hasAcceptedPrivacy is true ('Plant CrashlyticsTree only after the user has accepted the privacy policy') - this acts as an affirmative gatekeeper over the initialization of the crash-collection pipeline (Timber tree installation). Root build.gradle.kts:12 declares the com.google.firebase.crashlytics Gradle plugin v3.0.2, and app/google-services.json contains project_id 'musically-studio', confirming Firebase Crashlytics uploads crash reports off-device to the developer's Firebase backend (service provider, first party). Caveat: the com.musically.studio.logging.CrashlyticsTree implementation file and the UI dialog that sets the acceptance flag are not present in the audited source tree, so the disclosure wording and flag-setting order could not be directly inspected.",
+            "recommendation": "Verify that the privacy-policy acceptance dialog shown before consent explicitly states that crash logs and diagnostic data are collected and uploaded, that acceptance is persisted to 'has_accepted_privacy_policy' BEFORE any logging tree is installed, and that declining keeps Crashlytics disabled. Declare Crash Logs in the Play Store Data Safety form (collected, linked to device/install, purpose Analytics/Stability monitoring).",
+            "is_transferred": true,
+            "user_initiated": false,
+            "is_third_party": false,
+            "prominent_disclosure_status": "DISCLOSED",
+            "purpose": "Analytics - Stability monitoring and crash reporting",
+            "linked_to_user": false,
+            "worker_file": "worker_data_safety_part_2.json",
+            "finding_id": "5"
+        },
+        {
+            "psl_constant": "PERFORMANCE_DIAGNOSTICS",
+            "policy_id": "data_safety_section",
+            "issue_summary": "Data Safety Compliant (Local-Only): Technical diagnostic logging observed at the evidence location is confined to on-device Logcat and only in debuggable builds; no independent off-device sink found.",
+            "severity": "SUGGESTION",
+            "files_involved": [
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/MyApplication.kt"
+            ],
+            "evidence": "MyApplication.kt:25 computes isDebug from ApplicationInfo.FLAG_DEBUGGABLE; MyApplication.kt:30-32 plants Timber.DebugTree() only when isDebug is true. Timber.DebugTree writes exclusively to the local Android Logcat buffer - there is no network or telemetry sink attached to it. Local state fields in MainActivity.kt (battery level, gesture strings, lines 65-68, 242-252) remain in-memory only. One caveat: in release builds with privacy accepted, Timber.e diagnostics such as 'Failed to initialize DAT' (MyApplication.kt:39-41) would be routed through the consented CrashlyticsTree whose forwarding scope is not visible in the audited tree.",
+            "recommendation": "No violation flagged under presumption of compliance. Double-check what com.musically.studio.logging.CrashlyticsTree forwards (logs vs. recorded exceptions) and, if performance/error diagnostics are included in Crashlytics payloads, reflect that in the Data Safety form declaration alongside the CRASH_LOGS entry.",
+            "is_transferred": false,
+            "user_initiated": false,
+            "is_third_party": false,
+            "prominent_disclosure_status": "EXEMPT",
+            "purpose": "Local functionality only - on-device debug logging",
+            "linked_to_user": false,
+            "worker_file": "worker_data_safety_part_2.json",
+            "finding_id": "6"
+        },
+        {
+            "psl_constant": "PERFORMANCE_DIAGNOSTICS",
+            "policy_id": "data_safety_section",
+            "issue_summary": "Data Safety Compliant (Local-Only)",
+            "severity": "SUGGESTION",
+            "files_involved": [
+                "tv/src/main/res/values/strings.xml",
+                "wear/src/main/java/com/example/jetcaster/JetcasterWearApplication.kt",
+                "app/src/main/java/com/musically/studio/MyApplication.kt"
+            ],
+            "evidence": "Forward trace of every provided source found no off-device transmission of performance diagnostics. (1) tv/src/main/res/values/strings.xml:61 defines 'elapsed_time' ('%1$s \u2022 %2$s') purely as a UI string resource used to render playback elapsed time in the player screens (consumed locally by ElapsedTime composable in tv PlayerScreen.kt); it is displayed on-screen and never serialized to any network payload or logger. (2) wear/src/main/java/com/example/jetcaster/JetcasterWearApplication.kt:20 imports android.os.StrictMode but never configures or enables it (no StrictMode.setThreadPolicy/setVmPolicy call, no penalty callback that could report diagnostics); it remains inert local-debug scaffolding. (3) The telemetry-like fields in app MainActivity (currentBatteryLevel, isWearDetected, lastLoggedGesture) are plain in-memory fields written by handleTelemetryUpdate/registerGesture and never passed to any sink. Build files (gradle/libs.versions.toml, app/build.gradle.kts, tv/build.gradle.kts) confirm no Firebase Analytics/Crashlytics, Ads, Mixpanel, Adjust or AppsFlyer SDK is integrated, so heuristic #2 (SDK siphoning) does not apply. One caution flag: MyApplication.kt:28-37 conditionally plants a custom Timber tree named 'CrashlyticsTree' gated behind the 'has_accepted_privacy_policy' SharedPreferences flag (privacy-consent gatekeeper present), but the class source (com.musically.studio.logging.CrashlyticsTree) is absent from the repository, so its upload behavior cannot be technically verified.",
+            "recommendation": "No declaration required for the elapsed-time UI string or the unused StrictMode import. As a double-check item: locate and review the missing com.musically.studio.logging.CrashlyticsTree implementation before release - if it uploads log/diagnostic payloads off-device, declare App performance diagnostics/Diagnostics -> Crash logs in the Play Store Data Safety form (it appears consent-gated via has_accepted_privacy_policy, satisfying prominent disclosure, but verify the writer of that flag shows the policy text before any telemetry fires), and confirm no user identifiers are attached to diagnostic payloads.",
+            "is_transferred": false,
+            "user_initiated": false,
+            "is_third_party": false,
+            "prominent_disclosure_status": "EXEMPT",
+            "purpose": "Local functionality only",
+            "linked_to_user": false,
+            "worker_file": "worker_data_safety_part_3.json",
+            "finding_id": "7"
+        },
+        {
+            "psl_constant": "PHOTOS",
+            "policy_id": "data_safety_section",
+            "issue_summary": "Data Safety Compliant (Local-Only)",
+            "severity": "SUGGESTION",
+            "files_involved": [
+                "app/src/main/java/com/musically/studio/MainActivity.kt"
+            ],
+            "evidence": "The CAMERA-pattern evidence in app/src/main/java/com/musically/studio/MainActivity.kt resolves exclusively to runtime permission handling, not photo acquisition: lines 70-82 (ActivityResultContracts.RequestMultiplePermissions callback reading Manifest.permission.CAMERA) and lines 281-294 (checkPermissions() launching CAMERA, RECORD_AUDIO, POST_NOTIFICATIONS, BLUETOOTH_SCAN/CONNECT requests). A granted camera permission only flips the local 'permissionsGranted' MutableState (line 60, 80) which gates the MaveApp composable (lines 180-184); no image is captured, processed, stored or transmitted anywhere in the traced path. A bounded search of app/src/main for 'capturePhoto|addStream|videoStream' returned zero matches, so despite the mwdat-camera dependency in app/build.gradle.kts:130, no code path delivers glasses-camera frames/photos to any off-device sink. Requesting a permission is not itself collection of Photos under the PSL definition ('A user's photos'), so semantically this evidence does not establish a Photos data flow.",
+            "recommendation": "Compliant as written: permission prompts alone require no Data Safety declaration. Keep it that way or plan ahead: if Meta Wearables DAT camera frames or captured photos are ever persisted to Firebase Storage/Supabase or sent to a generation backend, declare 'Photos' in the Data Safety form, add prior prominent disclosure if the upload is automatic/background, and state retention/deletion controls.",
+            "is_transferred": false,
+            "user_initiated": false,
+            "is_third_party": false,
+            "prominent_disclosure_status": "EXEMPT",
+            "purpose": "App functionality",
+            "linked_to_user": false,
+            "worker_file": "worker_data_safety_part_3.json",
+            "finding_id": "8"
+        },
+        {
+            "psl_constant": "VIDEOS",
+            "policy_id": "data_safety_section",
+            "issue_summary": "Data Safety Compliant (Local-Only)",
+            "severity": "SUGGESTION",
+            "files_involved": [
+                "app/src/main/java/com/musically/studio/MainActivity.kt",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/player/PlayerScreen.kt",
+                "wear/src/main/java/com/example/jetcaster/ui/player/PlayerScreen.kt"
+            ],
+            "evidence": "Semantic grounding rules out a VIDEOS finding for every listed source: (1) app/src/main/java/com/musically/studio/MainActivity.kt:254-278 uses androidx.media3.session.MediaController bound to the app's own PlaybackService solely to observe play/pause state and drive Picture-in-Picture - on-device session control with no media data leaving the device. (2) tv/src/main/java/com/example/jetcaster/tv/ui/player/PlayerScreen.kt:159-171 and 538-551 build a local ExoPlayer (ProgressiveMediaSource.Factory(DefaultDataSource.Factory)) that loads the selected podcast episode's public media URI for playback when the user opens the player screen. (3) wear/src/main/java/com/example/jetcaster/ui/player/PlayerScreen.kt:155-167 and 270-280 replicate the same pattern for episode.episodeInfo.uri. In all three cases the streamed content is third-party-published podcast episode media fetched for immediate playback at the user's explicit request - it is not 'A user's videos' as defined by the PSL constant, and no recording, upload, or telemetry of playback media was observed. Even under the strictest reading, this is user-initiated consumption of public content (Case 4 analog), exempt from both disclosure and declaration.",
+            "recommendation": "No action required. If the product later records or uploads user-created video (e.g., glasses-captured clips persisted to cloud storage rather than merely streamed for playback), declare Videos in the Data Safety form and gate any background upload behind prominent disclosure and affirmative consent.",
+            "is_transferred": false,
+            "user_initiated": true,
+            "is_third_party": false,
+            "prominent_disclosure_status": "EXEMPT",
+            "purpose": "App functionality",
+            "linked_to_user": false,
+            "worker_file": "worker_data_safety_part_3.json",
+            "finding_id": "9"
+        },
+        {
+            "psl_constant": "AUDIO",
+            "policy_id": "data_safety_section",
+            "issue_summary": "User-Initiated Collection",
+            "severity": "IMPORTANT",
+            "files_involved": [
+                "app/src/main/java/com/musically/studio/MainActivity.kt",
+                "app/src/main/AndroidManifest.xml",
+                "app/src/main/java/com/musically/studio/auto/LyriaCarScreen.kt",
+                "app/src/main/java/com/musically/studio/appfunctions/MaveAppFunctionService.kt"
+            ],
+            "evidence": "MainActivity.kt:281-294 (checkPermissions) requests Manifest.permission.RECORD_AUDIO bundled with CAMERA/BLUETOOTH, and MainActivity.kt:72-82 sets permissionsGranted=true only after the microphone grant, gating wearable/voice features. AndroidManifest.xml:13 declares RECORD_AUDIO, line 10 declares FOREGROUND_SERVICE_MICROPHONE, and lines 40-44 define .WearableStreamingService with android:foregroundServiceType=\"camera|microphone|mediaPlayback\" while line 7 grants INTERNET. LyriaCarScreen.kt:23-31 shows the user tapping \"Talk\" triggers WearableStreamingService.startVoiceRecording(), and MaveAppFunctionService.kt:152-165 (startLiveSession) launches the same mic foreground service for a \"hands-free interactive voice session with the Genkit AI agent\". A microphone foreground-service voice session with a server-side AI agent means mic audio leaves the device to the developer's Genkit/Gemini backend once the user initiates the session. Caveat per evidentiary standard: the WearableStreamingService implementation body is not present in the audited snapshot, so the exact upload endpoint could not be inspected; destination classified first-party under the ambiguity mandate.",
+            "recommendation": "Declare this in the Play Store Data Safety form (Data type: Audio - 'Voice or sound recordings'; Collected: Yes; Purpose: App functionality), since user-initiated transfers are exempt from prominent disclosure but NOT exempt from declaration. Ensure recording begins only after the explicit RECORD_AUDIO runtime grant and only while the foreground service is active, and state voice-data retention/deletion terms in the privacy policy. Double-check the hidden WearableStreamingService upload path (TLS, payload retention) before submission.",
+            "is_transferred": true,
+            "user_initiated": true,
+            "is_third_party": false,
+            "prominent_disclosure_status": "EXEMPT",
+            "purpose": "App functionality",
+            "linked_to_user": true,
+            "worker_file": "worker_data_safety_part_4.json",
+            "finding_id": "10"
+        },
+        {
+            "psl_constant": "APP_INTERACTIONS",
+            "policy_id": "data_safety_section",
+            "issue_summary": "Data Safety Compliant (Local-Only)",
+            "severity": "SUGGESTION",
+            "files_involved": [
+                "wear/src/main/java/com/example/jetcaster/ui/components/MediaContent.kt",
+                "wear/src/main/java/com/example/jetcaster/ui/latest_episodes/LatestEpisodesScreen.kt",
+                "wear/src/main/java/com/example/jetcaster/ui/podcast/PodcastDetailsScreen.kt",
+                "wear/src/main/java/com/example/jetcaster/WearApp.kt",
+                "wear/src/main/java/com/example/jetcaster/ui/JetcasterNavController.kt"
+            ],
+            "evidence": "MediaContent.kt:70-78: the FilledTonalButton onClick simply invokes onItemClick(episode) locally. LatestEpisodesScreen.kt:214-226 wires onItemClick to onPlayButtonClick() + onPlayEpisode(episode) (local playback via LatestEpisodeViewModel). PodcastDetailsScreen.kt:210-220 passes onEpisodeItemClick through to MediaContent; WearApp.kt:130 resolves it to navController.navigateToEpisode(it.episodeInfo.uri), which executes local in-app navigation via JetcasterNavController.kt:44 navigate(\"episode/$episodeUri\"). None of these tap signals reach any network, analytics, or logging sink: gradle/libs.versions.toml declares no analytics/ads/tracking SDK, no FirebaseAnalytics/logEvent calls exist in the modules, and the Timber CrashlyticsTree (MyApplication.kt:35-37, planted only after privacy-policy acceptance) receives no episode-click payloads. Interaction data stays on-device.",
+            "recommendation": "No action required for policy compliance: local-only UI interactions are exempt from Data Safety collection declarations and prominent disclosure. If an analytics SDK (e.g., Firebase Analytics) is added later, re-audit these onItemClick paths and declare App Interactions accordingly.",
+            "is_transferred": false,
+            "user_initiated": false,
+            "is_third_party": false,
+            "prominent_disclosure_status": "EXEMPT",
+            "purpose": "Local functionality only",
+            "linked_to_user": false,
+            "worker_file": "worker_data_safety_part_4.json",
+            "finding_id": "11"
+        },
+        {
+            "policy_id": "foreground_services_policy",
+            "issue_summary": "Foreground service WearableStreamingService is launched via startForegroundService() but its implementation contains no associated startForeground() or notification-builder logic in the codebase, risking ForegroundServiceDidNotStartInTimeException and an invisible background camera/mic session.",
+            "severity": "IMPORTANT",
+            "files_involved": [
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/AndroidManifest.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/appfunctions/MaveAppFunctionService.kt"
+            ],
+            "evidence": "app/src/main/AndroidManifest.xml lines 40-44 declare <service android:name=\".WearableStreamingService\" ... android:foregroundServiceType=\"camera|microphone|mediaPlayback\" />. MaveAppFunctionService.kt line 159 calls startForegroundService(intent) targeting com.musically.studio.WearableStreamingService (startLiveSession, lines 155-165), immediately followed by WearableStreamingService.startVoiceRecording() at line 160; LyriaCarScreen.kt lines 25-29 also toggle startVoiceRecording()/stopVoiceRecording(). However, no source file defining WearableStreamingService exists anywhere in the audited tree (only MainActivity.kt, MyApplication.kt, auto/*, appfunctions/*), so there is no visible startForeground() invocation or Notification channel/builder logic associated with this service initiation, as required within the 10-second window after startForegroundService().",
+            "recommendation": "Add (or restore) the WearableStreamingService implementation and call startForeground(id, notification, FOREGROUND_SERVICE_TYPE_CAMERA or FOREGROUND_SERVICE_TYPE_MICROPHONE or ...) inside onCreate/onStartCommand before any voice recording begins, backed by a visible user-facing notification describing the live camera/microphone session. Ensure the notification channel is created before startForeground() and that the service promotes itself on every start path (AppFunction startLiveSession and Auto 'Talk' button). If the class intentionally lives in another module, include it in the audit snapshot and verify these requirements.",
+            "worker_file": "worker_permissions_and_apis.json",
+            "finding_id": "12"
+        },
+        {
+            "policy_id": "foreground_services_policy",
+            "issue_summary": "App uses foreground services of types camera|microphone|mediaPlayback and mediaPlayback while targeting API 35+, which requires a completed Foreground Service declaration in Play Console for each type used.",
+            "severity": "SUGGESTION",
+            "files_involved": [
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/AndroidManifest.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/build.gradle.kts"
+            ],
+            "evidence": "app/src/main/AndroidManifest.xml declares two foreground services: .WearableStreamingService with android:foregroundServiceType=\"camera|microphone|mediaPlayback\" (line 44) and com.musically.studio.audio.PlaybackService with android:foregroundServiceType=\"mediaPlayback\" (line 50); app/build.gradle.kts sets targetSdk = 35 (line 43). Permissions FOREGROUND_SERVICE plus typed FOREGROUND_SERVICE_CAMERA/MICROPHONE/MEDIA_PLAYBACK are correctly declared (manifest lines 8-11). No specialUse type is used, so no PROPERTY_SPECIAL_USE_FGS_SUBTYPE tag is required.",
+            "recommendation": "Before submitting to Play, complete the Foreground Service declaration in Play Console (App content section) for each FGS type used (camera, microphone, mediaPlayback): provide a functional description, a demonstration video of each feature (glasses live session, media playback), and select the matching use-case category (e.g., camera: 'Camera streaming for connected wearable device'; mediaPlayback: 'Music and audio playback').",
+            "worker_file": "worker_permissions_and_apis.json",
+            "finding_id": "13"
+        },
+        {
+            "policy_id": "audio_recording_policy",
+            "issue_summary": "Broad runtime RECORD_AUDIO permission is requested up-front alongside CAMERA/Bluetooth on a targetSdk 35 build for user-initiated voice sessions, where the system-managed Microphone Button API would scope mic access to explicit user taps.",
+            "severity": "IMPORTANT",
+            "files_involved": [
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/MainActivity.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/AndroidManifest.xml"
+            ],
+            "evidence": "MainActivity.kt lines 281-294 (checkPermissions(), invoked via onAcknowledgePermissions at line 182) bundle Manifest.permission.RECORD_AUDIO (line 284) together with CAMERA, POST_NOTIFICATIONS, BLUETOOTH_SCAN and BLUETOOTH_CONNECT into a single RequestMultiplePermissions launch; the callback at line 74 gates app access on audioGranted. Manifest line 13 statically requests android.permission.RECORD_AUDIO; build.gradle.kts line 43 confirms targetSdk = 35 (>= 34). The mic is used for hands-free Genkit AI voice sessions started by explicit user actions (LyriaCarScreen Talk button, AppFunction startLiveSession).",
+            "recommendation": "Keep mic capture strictly time-bounded to active user-initiated live sessions, and evaluate migrating short vocal-input interactions to the Android Microphone Button (setRecordingConstraints / speech recognition) API introduced for Android 14+, which grants one-off system-managed mic access without a persistent RECORD_AUDIO grant. At minimum, request RECORD_AUDIO contextually when the user first starts a voice session rather than gating all app permissions behind a single combined prompt.",
+            "worker_file": "worker_permissions_and_apis.json",
+            "finding_id": "14"
+        },
+        {
+            "policy_id": "audio_recording_policy",
+            "issue_summary": "Continuous-capture compliance of the voice recording loop cannot be verified because the recording implementation resides in WearableStreamingService, whose source is absent from the codebase.",
+            "severity": "SUGGESTION",
+            "files_involved": [
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/appfunctions/MaveAppFunctionService.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/auto/LyriaCarScreen.kt"
+            ],
+            "evidence": "No AudioRecord or MediaRecorder usage exists in any visible source file. Voice capture is delegated entirely to WearableStreamingService.startVoiceRecording()/stopVoiceRecording() called from MaveAppFunctionService.kt line 160 and LyriaCarScreen.kt lines 25-29, but the WearableStreamingService class definition is not present in the audited source tree, so recorder-loop lifecycle behavior (whether capture stops when the app is minimized or lacks a visible indicator) cannot be inspected.",
+            "recommendation": "Double-check the WearableStreamingService implementation (wherever it lives) against two requirements: (1) any AudioRecord/MediaRecorder loop must be torn down when the app goes to background without an active foreground-service notification showing a microphone/recording indicator, and (2) recording must stop on stopVoiceRecording(), stream/session stop, and task removal - never continue silently after minimization. Add a regression test asserting the recorder is released on lifecycle stop events.",
+            "worker_file": "worker_permissions_and_apis.json",
+            "finding_id": "15"
+        },
+        {
+            "policy_id": "login_credentials",
+            "issue_summary": "The app implements a real authentication/login flow: Google Sign-In via AndroidX Credential Manager (GetGoogleIdOption/GoogleIdTokenCredential), email-link authentication handled through Supabase/Firebase deep links, an MFA verification route, and explicit signed-out navigation to a Login route. Because features are gated behind this authentication interface, Play Console administrative setup is required before review.",
+            "severity": "IMPORTANT",
+            "files_involved": [
+                "app/src/main/java/com/musically/studio/MainActivity.kt",
+                "app/src/main/res/values/themes.xml",
+                "app/src/main/res/values/strings.xml",
+                "app/src/main/AndroidManifest.xml"
+            ],
+            "evidence": "MainActivity.kt lines 13-18 import androidx.credentials.CredentialManager/GetCredentialRequest/GetDigitalCredentialOption; lines 32-33 import GetGoogleIdOption and GoogleIdTokenCredential (Sign in with Google). Lines 112-130 collect mainViewModel.authSideEffect and handle RequireEmailSetup and LaunchMfaVerification (navigating to Route.MfaVerification) plus LaunchVerifiedEmail. Lines 132-142 handle SignedOut and AccountDeleted side effects, with the comment 'Navigation on sign-out and deletion is handled by UserProfileScreen's onSignedOut callback which routes to Route.Login', confirming a dedicated Login destination. Lines 213-220 handle Supabase auth email links (viewModel.handleEmailLink) via ACTION_VIEW deep links. themes.xml lines 9-14 define Theme.Mave.FirebaseAuth. strings.xml lines 4-7 declare google_web_client_id and the auth deep link host https://musically-studio.firebaseapp.com/finishSignUp. AndroidManifest.xml lines 80-85 register an autoVerify VIEW intent-filter for that auth host.",
+            "recommendation": "Administrative Console Requirements: because the app implements a login flow, you MUST complete two manual setup steps in the Play Console dashboard to pass review: 1) Reviewer Demo Credentials - submit active, non-expiring test credentials so Google Play reviewers can reach the gated features behind Route.Login/MFA; 2) Account Deletion Link - submit a public-facing web link for account deletion to satisfy Google Play's data deletion policies.",
+            "worker_file": "worker_user_account.json",
+            "finding_id": "16"
+        },
+        {
+            "policy_id": "account_deletion",
+            "issue_summary": "The app handles user accounts (Google Sign-In, email-link auth, MFA). An in-app account deletion mechanism appears to exist: MainActivity observes an AccountDeleted side effect and comments reference deletion handled by UserProfileScreen. However, the deletion implementation itself (UserProfileScreen/MainViewModel/auth repository) is not included in the audited source snapshot, so it cannot be verified whether deletion purges remote backend records or merely clears local session state.",
+            "severity": "SUGGESTION",
+            "files_involved": [
+                "app/src/main/java/com/musically/studio/MainActivity.kt"
+            ],
+            "evidence": "MainActivity.kt lines 139-142: 'AuthSideEffect.AccountDeleted -> { mainViewModel.clearNavigation(); mainViewModel.navigateTo(Route.Welcome) }' proves a deletion flow emits an event into the UI layer. Lines 132-134 comment: 'Navigation on sign-out and deletion is handled by UserProfileScreen's onSignedOut callback which routes to Route.Login.' The classes implementing the deletion call (UserProfileScreen, MainViewModel, repository behind clearNavigation/handleEmailLink abstractions) are absent from the provided audit snapshot, so compliance of the actual deletion logic cannot be confirmed.",
+            "recommendation": "Informational - double-check your backend/configuration: ensure the in-app deletion entry point (under User Profile / Account Settings, reachable from Route.Login/UserProfileScreen flows) invokes the remote delete/purge API for the backend user record (e.g., Supabase auth admin delete or Firebase deleteUser) rather than only calling clearPreferences()/signOut(), and confirm any remotely cached preferences or device identifiers tied to the account are also erased. No violation is flagged here because the visible evidence indicates a deletion flow exists and its internals are hidden behind interfaces not present in the audited sources.",
+            "worker_file": "worker_user_account.json",
+            "finding_id": "17"
+        }
+    ]
+}

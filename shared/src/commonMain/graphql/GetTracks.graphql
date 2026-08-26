@@ -1,0 +1,14 @@
+query GetTracks {
+  trackCollection {
+    edges {
+      node {
+        id
+        title
+        albumId
+        ownerId
+        audioUrl
+        createdAt
+      }
+    }
+  }
+}

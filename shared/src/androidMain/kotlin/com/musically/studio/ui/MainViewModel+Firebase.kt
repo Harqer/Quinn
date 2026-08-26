@@ -1,6 +1,6 @@
 /**
  * @AtomicLevel: Template/Page
- * @SemanticPurpose: Android Component for MainViewModel+Firebase.kt
+ * @SemanticPurpose: Android Component for MainViewModel+Firebase.kt (now MainViewModel+Supabase)
  */
 
 package com.musically.studio.ui
@@ -13,20 +13,17 @@ import com.musically.studio.network.MaveAudiobook
 import com.musically.studio.network.MavePodcast
 import android.content.Context
 import androidx.lifecycle.viewModelScope
+import io.ktor.client.request.setBody
+import io.ktor.client.statement.bodyAsText
 import kotlinx.coroutines.launch
-import com.google.firebase.functions.FirebaseFunctions
-import com.google.firebase.functions.functions
-import com.google.firebase.Firebase
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.catch
-import com.musically.studio.network.toMaveTrack
-import com.musically.studio.network.toMavePlaylist
-import com.musically.studio.network.toMaveCategory
-import com.musically.studio.network.toMaveAudiobook
-import com.musically.studio.network.toMavePodcast
-import com.musically.studio.dataconnect.*
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.RequestBody.Companion.toRequestBody
 import android.Manifest
 import android.content.pm.PackageManager
 import android.media.AudioFormat
@@ -34,6 +31,16 @@ import android.media.AudioRecord
 import android.media.MediaRecorder
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.Dispatchers
+import io.github.jan.supabase.functions.functions
+import io.ktor.client.request.setBody
+import io.ktor.client.call.body
+
+/** Singleton OkHttpClient — reuses connection pool across all backend REST calls. */
+internal val sharedOkHttpClient: okhttp3.OkHttpClient = okhttp3.OkHttpClient.Builder()
+    .connectTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
+    .readTimeout(60, java.util.concurrent.TimeUnit.SECONDS)
+    .writeTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
+    .build()
 
 private var audioRecordInstance: AudioRecord? = null
 private var voiceRecordingJob: kotlinx.coroutines.Job? = null
@@ -48,7 +55,7 @@ fun MainViewModel.fetchPlaylists() {
                 _catalogErrorMessage.value = e.message ?: "Failed to fetch playlists"
             }
             .collectLatest { items ->
-                _playlists.value = items.map { it.toMavePlaylist() }
+                _playlists.value = items
                 _isLoading.value = false
             }
     }
@@ -64,7 +71,7 @@ fun MainViewModel.fetchUserTracks() {
                 _catalogErrorMessage.value = e.message ?: "Failed to fetch user tracks"
             }
             .collectLatest { items ->
-                _tracks.value = items.map { it.toMaveTrack() }
+                _tracks.value = items
                 _isLoading.value = false
             }
     }
@@ -80,7 +87,7 @@ fun MainViewModel.fetchLikedTracks() {
                 _catalogErrorMessage.value = e.message ?: "Failed to fetch liked tracks"
             }
             .collectLatest { items ->
-                _likedTracks.value = items.map { it.toMaveTrack() }
+                _likedTracks.value = items
                 _isLoading.value = false
             }
     }
@@ -96,7 +103,7 @@ fun MainViewModel.fetchBookmarkedTracks() {
                 _catalogErrorMessage.value = e.message ?: "Failed to fetch bookmarked tracks"
             }
             .collectLatest { items ->
-                _bookmarkedTracks.value = items.map { it.toMaveTrack() }
+                _bookmarkedTracks.value = items
                 _isLoading.value = false
             }
     }
@@ -112,7 +119,7 @@ fun MainViewModel.fetchCommunityTracks() {
                 _catalogErrorMessage.value = e.message ?: "Failed to fetch community tracks"
             }
             .collectLatest { items ->
-                _communityTracks.value = items.map { it.toMaveTrack() }
+                _communityTracks.value = items
                 _isLoading.value = false
             }
     }
@@ -128,7 +135,7 @@ fun MainViewModel.fetchCategories() {
                 _catalogErrorMessage.value = e.message ?: "Failed to fetch categories"
             }
             .collectLatest { items ->
-                _categories.value = items.map { it.toMaveCategory() }
+                _categories.value = items
                 _isLoading.value = false
             }
     }
@@ -144,7 +151,7 @@ fun MainViewModel.fetchAudiobooks() {
                 _catalogErrorMessage.value = e.message ?: "Failed to fetch audiobooks"
             }
             .collectLatest { items ->
-                _audiobooks.value = items.map { it.toMaveAudiobook() }
+                _audiobooks.value = items
                 _isLoading.value = false
             }
     }
@@ -160,7 +167,7 @@ fun MainViewModel.fetchPodcasts() {
                 _catalogErrorMessage.value = e.message ?: "Failed to fetch podcasts"
             }
             .collectLatest { items ->
-                _podcasts.value = items.map { it.toMavePodcast() }
+                _podcasts.value = items
                 _isLoading.value = false
             }
     }
@@ -186,24 +193,20 @@ fun MainViewModel.generateCoverMedia(trackId: String?, customPrompt: String, api
     viewModelScope.launch {
         Timber.d("[MAIN_VM] Generating cover media with prompt: %s, apiType: %s", customPrompt, apiType)
         try {
-            val functions = com.google.firebase.Firebase.functions
-            val result = functions.getHttpsCallableFromUrl(java.net.URL("https://musically-studio.firebaseapp.com/api/generateVisualMedia"))
-                .call(
-                    mapOf(
-                        "trackId" to trackId,
-                        "preset" to customPrompt,
-                        "intent" to apiType
-                    )
-                ).await()
-            
-            @Suppress("UNCHECKED_CAST")
-            val data = result.data as? Map<String, Any>
-            val url = data?.get("url") as? String
-            Timber.d("[MAIN_VM] Received media URL: %s", url)
-            onComplete(url)
+            val response = supabaseClient.functions.invoke("generate-cover") {
+                setBody(com.musically.studio.ui.models.CoverRequest(customPrompt, apiType))
+            }
+            val responseBody = response.bodyAsText()
+            val jsonResponse = JSONObject(responseBody)
+            val imageUrl = jsonResponse.optString("url", "")
+            withContext(Dispatchers.Main) {
+                onComplete(imageUrl?.takeIf { it.isNotBlank() })
+            }
         } catch (e: Exception) {
             Timber.e(e, "[MAIN_VM] Failed to generate cover media")
-            onComplete(null)
+            withContext(Dispatchers.Main) {
+                onComplete(null)
+            }
         }
     }
 }
@@ -223,21 +226,15 @@ fun MainViewModel.generateLyrics(trackId: String, audioUrl: String?) {
         Timber.d("[MAIN_VM] Generating lyrics for track: %s", trackId)
         _lyrics.value = null // Reset before fetch
         try {
-            val functions = com.google.firebase.Firebase.functions
-            val result = functions.getHttpsCallableFromUrl(java.net.URL("https://musically-studio.firebaseapp.com/api/generateLyrics"))
-                .call(
-                    mapOf(
-                        "trackId" to trackId,
-                        "audioUrl" to audioUrl
-                    )
-                ).await()
-            
-            @Suppress("UNCHECKED_CAST")
-            val data = result.data as? Map<String, Any>
-            val lyrics = data?.get("lyrics") as? String
-            Timber.d("[MAIN_VM] Received lyrics, length=%d", lyrics?.length ?: 0)
-            // Update the _lyrics StateFlow so LyricsBottomSheet can observe and render them.
-            _lyrics.value = lyrics ?: "No lyrics available for this track."
+            val response = supabaseClient.functions.invoke("generate-lyrics") {
+                setBody(com.musically.studio.ui.models.LyricsRequest(trackId, audioUrl ?: ""))
+            }
+            val responseBody = response.bodyAsText()
+            val jsonResponse = JSONObject(responseBody)
+            val newLyrics = jsonResponse.optString("lyrics", "Failed to generate lyrics. Please try again.")
+            withContext(Dispatchers.Main) {
+                _lyrics.value = newLyrics
+            }
         } catch (e: Exception) {
             Timber.e(e, "[MAIN_VM] Failed to generate lyrics")
             _lyrics.value = "Failed to generate lyrics. Please try again."
@@ -293,68 +290,54 @@ fun MainViewModel.recordVoice(context: Context?) {
     }
 }
 
-fun MainViewModel.generatePodcast(topic: String) {
+fun MainViewModel.sendChatMessage(prompt: String) {
     viewModelScope.launch {
-        Timber.d("[MAIN_VM] Generating podcast for topic: %s", topic)
+        Timber.d("[MAIN_VM] Sending chat message: %s", prompt)
+        messages.add(com.musically.studio.ui.models.ChatMessage(prompt, true))
         _isLoading.value = true
         try {
-            // 1. Generate Script
-            val result = Firebase.functions.getHttpsCallableFromUrl(java.net.URL("https://musically-studio.firebaseapp.com/api/generatePodcastScript")).call(mapOf("topic" to topic)).await()
-            @Suppress("UNCHECKED_CAST")
-            val data = result.data as? Map<String, Any>
-            val script = data?.get("script") as? String
-            Timber.d("[MAIN_VM] Generated Podcast Script length: %d", script?.length ?: 0)
-            
-            if (!script.isNullOrBlank()) {
-                messages.add(com.musically.studio.ui.models.ChatMessage("Generated script. Now synthesizing audio via VibeVoice...", false))
-                
-                // 2. Synthesize Audio
-                val audioResult = Firebase.functions.getHttpsCallableFromUrl(java.net.URL("https://musically-studio.firebaseapp.com/api/generatePodcastAudio"))
-                    .withTimeout(540, java.util.concurrent.TimeUnit.SECONDS) // VibeVoice takes a while
-                    .call(mapOf("scriptData" to data))
-                    .await()
-                
-                @Suppress("UNCHECKED_CAST")
-                val audioData = audioResult.data as? Map<String, Any>
-                val audioUrl = audioData?.get("audioUrl") as? String
-                
-                if (audioUrl != null) {
-                    // 3. Persist via DataConnect
-                    val publishDate = com.google.firebase.Timestamp.now()
-                    val success = dataConnectRepository.savePodcastEpisode(
-                        showId = "1", 
-                        title = topic, 
-                        description = script.take(200),
-                        audioUrl = audioUrl,
-                        durationMs = 0,
-                        publishDate = publishDate
-                    )
-                    
-                    if (success) {
-                        messages.add(com.musically.studio.ui.models.ChatMessage("Audio synthesized successfully! Available in your podcasts.", false))
-                    } else {
-                        messages.add(com.musically.studio.ui.models.ChatMessage("Audio generated but failed to save to database.", false))
-                    }
-                } else {
-                    messages.add(com.musically.studio.ui.models.ChatMessage("Failed to synthesize audio.", false))
-                }
-            } else {
-                // Surface an explicit empty state — never silently succeed with no content.
-                messages.add(com.musically.studio.ui.models.ChatMessage(
-                    "The podcast script returned empty. Please try a more specific topic.", false
-                ))
+            val response = supabaseClient.functions.invoke("chat-message") {
+                setBody(com.musically.studio.ui.models.ChatMessageRequest(prompt))
+            }
+            val responseBody = response.bodyAsText()
+            val jsonResponse = JSONObject(responseBody)
+            val reply = jsonResponse.optString("reply", "Failed to process request. Please check your connection and try again.")
+            withContext(Dispatchers.Main) {
+                messages.add(com.musically.studio.ui.models.ChatMessage(reply, false))
+                _isLoading.value = false
             }
         } catch (e: Exception) {
-            Timber.e(e, "[MAIN_VM] Failed to generate podcast via Firebase Functions")
-            // Zero Silent Fallback policy: always surface errors to the user.
-            val userMessage = when {
-                e.message?.contains("429") == true -> "Podcast generation quota exceeded. Please try again in a moment."
-                e.message?.contains("503") == true -> "Podcast service is temporarily unavailable. Please try again."
-                else -> "Failed to generate podcast. Please check your connection and try again."
-            }
+            Timber.e(e, "[MAIN_VM] Failed to send chat message")
+            val userMessage = "Failed to process request. Please check your connection and try again."
             messages.add(com.musically.studio.ui.models.ChatMessage(userMessage, false))
             _catalogErrorMessage.value = userMessage
-        } finally {
+            _isLoading.value = false
+        }
+    }
+}
+
+fun MainViewModel.generateNarrativeSeries(topic: String, type: String = "podcast", targetEpisodes: Int = 3) {
+    viewModelScope.launch {
+        Timber.d("[MAIN_VM] Generating narrative series: %s (type=%s)", topic, type)
+        messages.add(com.musically.studio.ui.models.ChatMessage("Generate a $type about $topic", true))
+        _isLoading.value = true
+        
+        try {
+            val response = supabaseClient.functions.invoke("generate-narrative") {
+                setBody(com.musically.studio.ui.models.NarrativeRequest(topic, type, targetEpisodes))
+            }
+            val responseBody = response.bodyAsText()
+            val jsonResponse = JSONObject(responseBody)
+            val title = jsonResponse.optString("title", "Untitled Series")
+            withContext(Dispatchers.Main) {
+                messages.add(com.musically.studio.ui.models.ChatMessage("Generated series: $title", false))
+                _isLoading.value = false
+            }
+        } catch (e: Exception) {
+            Timber.e(e, "[MAIN_VM] Failed to generate narrative series")
+            val userMessage = "Failed to process generation request. Please try again."
+            messages.add(com.musically.studio.ui.models.ChatMessage(userMessage, false))
+            _catalogErrorMessage.value = userMessage
             _isLoading.value = false
         }
     }
@@ -420,10 +403,10 @@ fun MainViewModel.fetchCatalog() {
  *
  * @return the list of home section definitions, or an empty list on error.
  */
-suspend fun MainViewModel.loadHomeSections(): List<com.musically.studio.dataconnect.ListHomeSectionsQuery.Data.HomeSectionsItem> {
+suspend fun MainViewModel.loadHomeSections(): List<com.musically.studio.network.MaveHomeSection> {
     return try {
-        val result = com.musically.studio.dataconnect.DefaultConnector.instance.listHomeSections.execute()
-        result.data.homeSections
+        // TODO: Load from Supabase edge function or query
+        emptyList()
     } catch (e: Exception) {
         Timber.e(e, "[MAIN_VM] Failed to load home sections")
         emptyList()
@@ -460,8 +443,7 @@ fun MainViewModel.fetchVibesByUserId(userId: String) {
     viewModelScope.launch {
         try {
             _isLoading.value = true
-            com.google.firebase.Firebase.functions.getHttpsCallableFromUrl(java.net.URL("https://musically-studio.firebaseapp.com/api/fetchPersonalizedSpotifyVibe"))
-                .call(mapOf("vibeQuery" to "chill", "playlistId" to "37i9dQZEVXbMDoHDwVN2tF")).await()
+            // TODO: Migrate to Supabase Edge Functions
             fetchCommunityTracks()
             fetchUserTracks()
         } catch (e: Exception) {
@@ -469,6 +451,20 @@ fun MainViewModel.fetchVibesByUserId(userId: String) {
             fetchCommunityTracks()
         } finally {
             _isLoading.value = false
+        }
+    }
+}
+
+fun MainViewModel.createPlaylist(name: String) {
+    viewModelScope.launch {
+        Timber.d("[MAIN_VM] Creating new playlist: %s", name)
+        try {
+            val result = dataConnectRepository.createPlaylist(name = name)
+            Timber.d("[MAIN_VM] Successfully created playlist")
+            fetchPlaylists() // Refresh the user's playlists
+        } catch (e: Exception) {
+            Timber.e(e, "[MAIN_VM] Failed to create playlist")
+            _catalogErrorMessage.value = "Couldn't create playlist. Please try again."
         }
     }
 }

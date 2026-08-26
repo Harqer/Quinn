@@ -47,12 +47,14 @@ import kotlinx.coroutines.delay
         viewModelScope.launch {
             try {
                 com.meta.wearable.dat.core.Wearables.devices.collect { datDevices ->
+                    val metadata = com.meta.wearable.dat.core.Wearables.devicesMetadata
                     val wearableAudioDevices = datDevices.map { device ->
+                        val deviceName = metadata[device]?.value?.name ?: "Meta Wearables Device"
                         AudioDevice(
                             id = device.identifier,
-                            name = "Meta Wearables Device",
+                            name = deviceName,
                             subtitle = "Meta Wearable",
-                            type = DeviceType.BLUETOOTH,
+                            type = DeviceType.SMART_GLASSES,
                             isCurrent = false
                         )
                     }
@@ -96,12 +98,7 @@ import kotlinx.coroutines.delay
             }
         }
         
-        viewModelScope.launch {
-            WearableStreamingService.cameraFrames.collect { bytes ->
-                // Send POV to Gemini Live for visual reasoning
-                geminiLiveManager.sendVideoFrame(bytes)
-            }
-        }
+
 
         viewModelScope.launch {
             geminiLiveManager.functionCalls.collect { call ->
@@ -113,8 +110,14 @@ import kotlinx.coroutines.delay
                     val intent = args?.optString("intent") ?: "cover_art"
                     val pitch = args?.optString("creative_pitch") ?: ""
                     
-                    // Notify our backend LangGraph to trigger visual production
-                    sendTextCommand("Production Request: Generate $intent. Creative vision: $pitch")
+                    // Notify our backend to trigger visual production directly
+                    viewModelScope.launch {
+                        if (intent == "cover_art") {
+                            chatRepository.generateCover(pitch, true)
+                        } else if (intent == "video") {
+                            chatRepository.generateVideo(pitch, currentPlayingTrack.value?.id ?: "")
+                        }
+                    }
                     
                     // Return success to Gemini Live so it can acknowledge in dialogue
                     val result = JSONObject().apply { put("status", "Initiated production sequence.") }
@@ -140,7 +143,7 @@ import kotlinx.coroutines.delay
 
         viewModelScope.launch {
             geminiLiveManager.connectionState.collect { connected ->
-                if (!connected) {
+                if (connected != com.musically.studio.network.ConnectionState.CONNECTED) {
                     Timber.w("Gemini Live Disconnected")
                 }
             }

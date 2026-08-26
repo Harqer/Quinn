@@ -154,8 +154,8 @@ Emoji anywhere in UI chrome or frontend component code is a demo-ism — it rend
 
 - **App-generated AI content** (a chatbot's message text, LLM output rendered as content) is unrestricted — that's content, not UI, and this rule doesn't apply to it.
 - **UI chrome the coding agent authors** — buttons, icons, nav, badges, logos, empty states, toasts, labels, placeholder/seed copy — must never use emoji, full stop.
-- Use **Material Symbols/Material Icons (Google Fonts)** for all iconography, referenced by name/ligature or component — never an emoji character.
-- Use **Google Fonts** for typography rather than system defaults or placeholders.
+- Use **Material Symbols/Material Icons (Google Fonts)** for general Android/Web iconography — never an emoji character. **EXCEPTION:** For Meta Wearables or other hardware-specific SDKs, strictly use the native icons provided by that SDK (e.g., the `IconName` enum in `mwdat-display`). Do not attempt to force Material Icons into native wearable displays.
+- Use **Google Fonts** for typography rather than system defaults or placeholders, except when overriding hardware displays (like Meta Wearables) which handle their own native text rendering.
 - Logos and brand marks are custom assets or proper icon-library glyphs, never emoji standing in for one.
 
 ---

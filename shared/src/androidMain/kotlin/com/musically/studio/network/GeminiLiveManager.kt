@@ -1,473 +1,233 @@
 package com.musically.studio.network
 
-import android.util.Base64
-import okhttp3.*
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.asStateFlow
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.Response
+import okhttp3.WebSocket
+import okhttp3.WebSocketListener
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.RequestBody.Companion.toRequestBody
+import okio.ByteString
+import okio.ByteString.Companion.toByteString
 import org.json.JSONObject
 import timber.log.Timber
-import kotlinx.coroutines.*
-import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.asSharedFlow
-import kotlinx.coroutines.tasks.await
-import com.google.firebase.appcheck.FirebaseAppCheck
-import com.google.firebase.functions.FirebaseFunctions
+import io.github.jan.supabase.functions.functions
+import io.ktor.client.request.setBody
+import io.ktor.client.statement.bodyAsText
+import com.musically.studio.ui.models.TokenRequest
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
-class GeminiLiveManager(
-    private val client: OkHttpClient
+enum class ConnectionState {
+    DISCONNECTED, CONNECTING, CONNECTED, RECONNECTING, ERROR
+}
+
+@Singleton
+class GeminiLiveManager @Inject constructor(
+    private val supabaseClient: io.github.jan.supabase.SupabaseClient
 ) {
+
+    private val _connectionState = MutableStateFlow(ConnectionState.DISCONNECTED)
+    val connectionState: StateFlow<ConnectionState> = _connectionState.asStateFlow()
+
+    private val _functionCalls = MutableSharedFlow<JSONObject>(extraBufferCapacity = 64)
+    val functionCalls: SharedFlow<JSONObject> = _functionCalls.asSharedFlow()
+
+    private val _transcripts = MutableStateFlow("")
+    val transcripts: StateFlow<String> = _transcripts.asStateFlow()
+
+    private val _thoughts = MutableStateFlow("")
+    val thoughts: StateFlow<String> = _thoughts.asStateFlow()
+
+    private val _audioOutput = MutableSharedFlow<ByteArray>(extraBufferCapacity = 64)
+    val audioOutput: SharedFlow<ByteArray> = _audioOutput.asSharedFlow()
+
+    private val client = OkHttpClient()
     private var webSocket: WebSocket? = null
-    private var currentToken: String? = null
-    private var isResuming = false
-    private var systemInstruction: String? = null
-    private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
 
-    private val _audioOutput = MutableSharedFlow<ByteArray>(extraBufferCapacity = 100)
-    val audioOutput = _audioOutput.asSharedFlow()
-
-    private val _transcripts = MutableSharedFlow<String>(extraBufferCapacity = 10)
-    val transcripts = _transcripts.asSharedFlow()
-
-    private val _thoughts = MutableSharedFlow<String>(extraBufferCapacity = 10)
-    val thoughts = _thoughts.asSharedFlow()
-
-    private val _functionCalls = MutableSharedFlow<JSONObject>(extraBufferCapacity = 5)
-    val functionCalls = _functionCalls.asSharedFlow()
-
-    private val _connectionState = MutableSharedFlow<Boolean>(extraBufferCapacity = 1)
-    val connectionState = _connectionState.asSharedFlow()
+    private val scope = CoroutineScope(Dispatchers.IO)
 
     fun connect(resume: Boolean = false, systemInstruction: String? = null) {
-        this.isResuming = resume
-        if (systemInstruction != null) {
-            this.systemInstruction = systemInstruction
-        }
+        if (_connectionState.value == ConnectionState.CONNECTING || _connectionState.value == ConnectionState.CONNECTED) return
+        
+        _connectionState.value = ConnectionState.CONNECTING
         
         scope.launch {
             try {
-                // Fetch the API token via Firebase Cloud Function (secured by App Check and Auth)
-                val tokenResult = FirebaseFunctions.getInstance()
-                    .getHttpsCallable("getLiveToken")
-                    .call()
-                    .await()
-                val token = (tokenResult.data as? Map<String, Any>)?.get("token") as? String
+                // Fetch Ephemeral Token from Supabase Edge Function
+                val response = supabaseClient.functions.invoke("get-live-token") {
+                    setBody(TokenRequest())
+                }
+                val responseBody = response.bodyAsText()
+                val tokenJson = JSONObject(responseBody)
+                val token = tokenJson.optString("token", "")
                 
-                if (token == null) {
-                    Timber.e("Failed to retrieve token from getLiveToken")
-                    _connectionState.tryEmit(false)
+                if (token.isEmpty()) {
+                    Timber.e("Failed to obtain ephemeral token")
+                    _connectionState.value = ConnectionState.ERROR
                     return@launch
                 }
                 
-                this@GeminiLiveManager.currentToken = token
-                
-                // Fetch App Check Token directly to attach to WebSocket headers
-                val appCheckTokenResult = FirebaseAppCheck.getInstance()
-                    .getAppCheckToken(false)
-                    .await()
-                
-                val url = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeLanguageService/ConnectInteraction?token=$token"
-                val requestBuilder = Request.Builder().url(url)
-                
-                if (appCheckTokenResult.token.isNotBlank()) {
-                    requestBuilder.addHeader("X-Firebase-AppCheck", appCheckTokenResult.token)
-                }
-                
-                val request = requestBuilder.build()
-
-                webSocket = client.newWebSocket(request, object : WebSocketListener() {
+                // Connect directly to Gemini Live API using the Ephemeral Token
+                val wsRequest = Request.Builder()
+                    .url("wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContent?bearer_token=$token")
+                    .build()
+                    
+                webSocket = client.newWebSocket(wsRequest, object : WebSocketListener() {
                     override fun onOpen(webSocket: WebSocket, response: Response) {
-                        Timber.d("Gemini Live: Connected (Resuming: $isResuming)")
-                        _connectionState.tryEmit(true)
-                        sendSetup()
-                    }
-
-                    override fun onMessage(webSocket: WebSocket, text: String) {
-                        handleServerMessage(text)
-                    }
-
-                    override fun onFailure(webSocket: WebSocket, t: Throwable, response: Response?) {
-                        Timber.e(t, "Gemini Live Failure")
-                        _connectionState.tryEmit(false)
-                        this@GeminiLiveManager.webSocket = null
-                        // Attempt auto-reconnect if failure was network-related
-                        attemptReconnect()
-                    }
-
-                    override fun onClosed(webSocket: WebSocket, code: Int, reason: String) {
-                        Timber.d("Gemini Live Closed: $reason")
-                        _connectionState.tryEmit(false)
-                        this@GeminiLiveManager.webSocket = null
-                    }
-                })
-            } catch (e: Exception) {
-                Timber.e(e, "Error starting Gemini Live connection")
-                _connectionState.tryEmit(false)
-            }
-        }
-    }
-
-    private fun sendSetup() {
-        try {
-            val json = JSONObject()
-            val setup = JSONObject()
-            setup.put("model", "models/gemini-3.1-flash-live-preview") // Match backend token constraint
-            
-            systemInstruction?.let { instruction ->
-                val sysInstObj = JSONObject()
-                val partsArray = org.json.JSONArray()
-                partsArray.put(JSONObject().apply { put("text", instruction) })
-                sysInstObj.put("parts", partsArray)
-                setup.put("systemInstruction", sysInstObj)
-            }
-            
-            val generationConfig = JSONObject()
-            generationConfig.put("response_modalities", "AUDIO")
-            generationConfig.put("speech_config", JSONObject().apply {
-                val voiceConfig = JSONObject()
-                voiceConfig.put("prebuilt_voice_config", JSONObject().apply {
-                    put("voice_name", "Aoife") // Art Director persona
-                })
-                put("voice_config", voiceConfig)
-            })
-            // Enable agentic reasoning
-            generationConfig.put("thinking_config", JSONObject().apply {
-                put("include_thoughts", true)
-            })
-            
-            setup.put("generation_config", generationConfig)
-            
-            // Add visual production tool
-            val tools = org.json.JSONArray()
-            val tool = JSONObject()
-            val functionDeclarations = org.json.JSONArray()
-            functionDeclarations.put(JSONObject().apply {
-                put("name", "generate_visual_media")
-                put("description", "Triggers the backend to generate an album cover or music video motion loop based on the current creative vision.")
-                put("parameters", JSONObject().apply {
-                    put("type", "OBJECT")
-                    put("properties", JSONObject().apply {
-                        put("intent", JSONObject().apply {
-                            put("type", "STRING")
-                            put("enum", org.json.JSONArray().apply { put("cover_art"); put("video_motion") })
-                        })
-                        put("creative_pitch", JSONObject().apply {
-                            put("type", "STRING")
-                            put("description", "The director's pitch for the visual style.")
-                        })
-                        put("preset", JSONObject().apply {
-                            put("type", "STRING")
-                            put("description", "The generative media preset to apply.")
-                            put("enum", org.json.JSONArray().apply { 
-                                put("ai_subtitle_generator")
-                                put("brand_carousel_builder")
-                                put("car_showdown")
-                                put("character_persona_generator")
-                                put("emote_crafter_pro")
-                                put("geovisualizer")
-                                put("gridcraft")
-                                put("lumina_filter_studio")
-                                put("luzrelighting")
-                                put("manga_architect_pro")
-                                put("mars_blueprint_architect")
-                                put("retro_term_80")
-                                put("text_effect")
-                                put("vector_sticker_studio")
-                                put("void_velocity")
-                                put("simple_sketch")
-                                put("scene_explorer")
-                                put("mockup")
-                                put("image_editor")
-                                put("shot_explorer")
-                                put("mask_magic")
-                                put("converge")
-                                put("grid_architect")
-                                put("shader_effects")
-                                put("type_overlays")
-                                put("pixelbento")
-                                put("poster_designer")
-                                put("video_sketch")
-                                put("transition_machine")
-                                put("weirdcore")
-                                put("video_resizer")
-                                put("stringout_creator")
-                                put("video_granulator")
-                                put("character_x_ray")
-                                put("style_writer")
-                                put("storyboard_studio")
-                                put("prompt_tree")
-                                put("story_sketch")
-                                put("frame_deconstructor")
-                                put("blob_tracking")
-                                put("depthwarp_4d")
-                                put("webcam_set")
-                                put("datamosh")
-                                put("3d_model_visualizer")
-                                put("scout360")
-                                put("ribbit")
-                                put("whisk")
-                                put("pose_text")
-                                put("3d_face_swap")
-                            })
-                        })
-                    })
-                    put("required", org.json.JSONArray().apply { put("intent"); put("creative_pitch"); put("preset") })
-                })
-            })
-            functionDeclarations.put(JSONObject().apply {
-                put("name", "search_concerts")
-                put("description", "Searches for upcoming concerts and tour dates near the user based on an artist name.")
-                put("parameters", JSONObject().apply {
-                    put("type", "OBJECT")
-                    put("properties", JSONObject().apply {
-                        put("query", JSONObject().apply {
-                            put("type", "STRING")
-                            put("description", "The name of the artist or band to search for (e.g. 'Kendrick Lamar').")
-                        })
-                    })
-                    put("required", org.json.JSONArray().apply { put("query") })
-                })
-            })
-            functionDeclarations.put(JSONObject().apply {
-                put("name", "validate_trivia_guess")
-                put("description", "Evaluates the user's spoken guess against the correct song name for the trivia game.")
-                put("parameters", JSONObject().apply {
-                    put("type", "OBJECT")
-                    put("properties", JSONObject().apply {
-                        put("was_correct", JSONObject().apply {
-                            put("type", "BOOLEAN")
-                            put("description", "True if the user guessed correctly.")
-                        })
-                        put("actual_song", JSONObject().apply {
-                            put("type", "STRING")
-                            put("description", "The actual correct song name.")
-                        })
-                    })
-                    put("required", org.json.JSONArray().apply { put("was_correct"); put("actual_song") })
-                })
-            })
-            
-            // Added Lyria Tools
-            functionDeclarations.put(JSONObject().apply {
-                put("name", "generate_full_track")
-                put("description", "Generate a new, complete professional music track or song using Lyria 3. Use when the user wants a full song created from scratch.")
-                put("parameters", JSONObject().apply {
-                    put("type", "OBJECT")
-                    put("properties", JSONObject().apply {
-                        put("prompt", JSONObject().apply {
-                            put("type", "STRING")
-                            put("description", "Musical style, genre, and description of the full song to create")
-                        })
-                    })
-                    put("required", org.json.JSONArray().apply { put("prompt") })
-                })
-            })
-            functionDeclarations.put(JSONObject().apply {
-                put("name", "tweak_instrumentation")
-                put("description", "Modify or tweak the instruments, density, BPM, brightness, or style of the currently playing track in real-time using Lyria RealTime. Use when the user wants to change how the song sounds without regenerating from scratch.")
-                put("parameters", JSONObject().apply {
-                    put("type", "OBJECT")
-                    put("properties", JSONObject().apply {
-                        put("prompt", JSONObject().apply {
-                            put("type", "STRING")
-                            put("description", "What to tweak (e.g. add more bass, make it faster, add jazz piano)")
-                        })
-                    })
-                    put("required", org.json.JSONArray().apply { put("prompt") })
-                })
-            })
-            functionDeclarations.put(JSONObject().apply {
-                put("name", "generate_cover_image")
-                put("description", "Generate or update the album cover art for the current track.")
-                put("parameters", JSONObject().apply {
-                    put("type", "OBJECT")
-                    put("properties", JSONObject().apply {
-                        put("prompt", JSONObject().apply {
-                            put("type", "STRING")
-                            put("description", "Visual description for the cover art")
-                        })
-                    })
-                    put("required", org.json.JSONArray().apply { put("prompt") })
-                })
-            })
-            functionDeclarations.put(JSONObject().apply {
-                put("name", "generate_music_video")
-                put("description", "Generate a music video for the current track. Only use when the user explicitly asks for a video.")
-                put("parameters", JSONObject().apply {
-                    put("type", "OBJECT")
-                    put("properties", JSONObject().apply {
-                        put("prompt", JSONObject().apply {
-                            put("type", "STRING")
-                            put("description", "Visual and cinematic description for the music video")
-                        })
-                    })
-                    put("required", org.json.JSONArray().apply { put("prompt") })
-                })
-            })
-            tool.put("function_declarations", functionDeclarations)
-            tools.put(tool)
-            setup.put("tools", tools)
-
-            json.put("setup", setup)
-            webSocket?.send(json.toString())
-        } catch (e: Exception) {
-            Timber.e(e, "Error sending setup")
-        }
-    }
-
-    private fun handleServerMessage(text: String) {
-        try {
-            val json = JSONObject(text)
-            
-            // Handle Thoughts if present
-            val serverContent = json.optJSONObject("serverContent")
-            if (serverContent != null) {
-                val modelTurn = serverContent.optJSONObject("modelTurn")
-                if (modelTurn != null) {
-                    val parts = modelTurn.optJSONArray("parts")
-                    if (parts != null) {
-                        for (i in 0 until parts.length()) {
-                            val part = parts.getJSONObject(i)
-                            
-                            // Check for thoughts
-                            val thought = part.optString("thought")
-                            if (thought.isNotBlank()) {
-                                Timber.d("Gemini Thought: $thought")
-                                scope.launch { _thoughts.emit(thought) }
+                        Timber.d("WebSocket Connected to Gemini")
+                        _connectionState.value = ConnectionState.CONNECTED
+                
+                // If systemInstruction is provided, send initial setup
+                systemInstruction?.let {
+                    val setupMsg = JSONObject().apply {
+                        val setup = JSONObject().apply {
+                            val sysInst = JSONObject().apply {
+                                val parts = JSONObject().apply { put("text", it) }
+                                put("parts", parts)
                             }
+                            put("systemInstruction", sysInst)
+                        }
+                        put("setup", setup)
+                    }
+                    webSocket.send(setupMsg.toString())
+                }
+            }
 
-                            // Handle Audio
-                            val inlineData = part.optJSONObject("inlineData")
-                            if (inlineData != null) {
-                                val data = inlineData.optString("data")
-                                if (data.isNotBlank()) {
-                                    _audioOutput.tryEmit(Base64.decode(data, Base64.NO_WRAP))
+            override fun onMessage(webSocket: WebSocket, text: String) {
+                Timber.d("Received text message: $text")
+                try {
+                    val json = JSONObject(text)
+                    if (json.has("serverContent")) {
+                        val serverContent = json.getJSONObject("serverContent")
+                        val modelTurn = serverContent.optJSONObject("modelTurn")
+                        val parts = modelTurn?.optJSONArray("parts")
+                        if (parts != null && parts.length() > 0) {
+                            for (i in 0 until parts.length()) {
+                                val part = parts.getJSONObject(i)
+                                if (part.has("text")) {
+                                    val newText = part.getString("text")
+                                    _transcripts.value = _transcripts.value + newText
                                 }
-                            }
-
-                            // Handle Function Calls
-                            val call = part.optJSONObject("functionCall")
-                            if (call != null) {
-                                scope.launch { _functionCalls.emit(call) }
+                                if (part.has("inlineData")) {
+                                    val inlineData = part.getJSONObject("inlineData")
+                                    val base64Data = inlineData.getString("data")
+                                    val bytes = android.util.Base64.decode(base64Data, android.util.Base64.DEFAULT)
+                                    _audioOutput.tryEmit(bytes)
+                                }
+                                if (part.has("functionCall")) {
+                                    _functionCalls.tryEmit(part.getJSONObject("functionCall"))
+                                } else if (part.has("toolCall")) {
+                                    _functionCalls.tryEmit(part.getJSONObject("toolCall"))
+                                }
                             }
                         }
                     }
-                }
-                
-                val outputTranscription = serverContent.optJSONObject("outputTranscription")
-                if (outputTranscription != null) {
-                    val transcript = outputTranscription.optString("text")
-                    if (transcript.isNotBlank()) {
-                        scope.launch { _transcripts.emit(transcript) }
-                    }
+                } catch (e: Exception) {
+                    Timber.e(e, "Error parsing WebSocket text message")
                 }
             }
+
+            override fun onMessage(webSocket: WebSocket, bytes: ByteString) {
+                // Audio might arrive as direct binary if the proxy optimizes it
+                _audioOutput.tryEmit(bytes.toByteArray())
+            }
+
+            override fun onClosed(webSocket: WebSocket, code: Int, reason: String) {
+                Timber.d("WebSocket Closed: $code / $reason")
+                _connectionState.value = ConnectionState.DISCONNECTED
+            }
+
+            override fun onFailure(webSocket: WebSocket, t: Throwable, response: Response?) {
+                Timber.e(t, "WebSocket Failure")
+                _connectionState.value = ConnectionState.ERROR
+            }
+        })
         } catch (e: Exception) {
-            Timber.e(e, "Error parsing server message")
+            Timber.e(e, "Error connecting to Gemini")
+            _connectionState.value = ConnectionState.ERROR
         }
-    }
-
-    private fun attemptReconnect() {
-        val token = currentToken ?: return
-        scope.launch {
-            delay(2000) // Basic backoff
-            Timber.i("Attempting session resumption...")
-            connect(resume = true)
-        }
-    }
-
-    fun sendAudio(pcmData: ByteArray) {
-        try {
-            val base64 = Base64.encodeToString(pcmData, Base64.NO_WRAP)
-            val json = JSONObject()
-            val realtimeInput = JSONObject()
-            val inputAudio = JSONObject()
-            inputAudio.put("data", base64)
-            inputAudio.put("mimeType", "audio/pcm;rate=16000")
-            realtimeInput.put("audio", inputAudio)
-            json.put("realtimeInput", realtimeInput)
-            webSocket?.send(json.toString())
-        } catch (e: Exception) {
-            Timber.e(e, "Error sending audio")
-        }
-    }
-
-    fun sendVideoFrame(jpegData: ByteArray) {
-        try {
-            val base64 = Base64.encodeToString(jpegData, Base64.NO_WRAP)
-            val json = JSONObject()
-            val realtimeInput = JSONObject()
-            val inputVideo = JSONObject()
-            inputVideo.put("data", base64)
-            inputVideo.put("mimeType", "image/jpeg")
-            realtimeInput.put("video", inputVideo)
-            json.put("realtimeInput", realtimeInput)
-            webSocket?.send(json.toString())
-        } catch (e: Exception) {
-            Timber.e(e, "Error sending video")
-        }
-    }
-
-    fun sendVideoFrame(base64: String, mimeType: String = "image/jpeg") {
-        try {
-            val json = JSONObject()
-            val realtimeInput = JSONObject()
-            val inputVideo = JSONObject()
-            inputVideo.put("data", base64)
-            inputVideo.put("mimeType", mimeType)
-            realtimeInput.put("video", inputVideo)
-            json.put("realtimeInput", realtimeInput)
-            webSocket?.send(json.toString())
-        } catch (e: Exception) {
-            e.printStackTrace()
-            Timber.e(e, "Error sending video frame base64")
-        }
-    }
-
-    fun sendText(text: String) {
-        try {
-            val json = JSONObject()
-            val clientContent = JSONObject()
-            val turn = JSONObject()
-            turn.put("role", "user")
-            
-            val parts = org.json.JSONArray()
-            val part = JSONObject()
-            part.put("text", text)
-            parts.put(part)
-            
-            turn.put("parts", parts)
-            
-            val turns = org.json.JSONArray()
-            turns.put(turn)
-            
-            clientContent.put("turns", turns)
-            clientContent.put("turnComplete", true)
-            
-            json.put("clientContent", clientContent)
-            webSocket?.send(json.toString())
-        } catch (e: Exception) {
-            Timber.e(e, "Error sending text")
-        }
-    }
-
-    fun sendTextMessage(text: String) = sendText(text)
-
-    fun sendResponse(callId: String, name: String, result: JSONObject) {
-        try {
-            val json = JSONObject()
-            val response = JSONObject()
-            val functionResponse = JSONObject()
-            functionResponse.put("id", callId)
-            functionResponse.put("name", name)
-            functionResponse.put("response", result)
-            response.put("functionResponse", functionResponse)
-            json.put("realtimeInput", response)
-            webSocket?.send(json.toString())
-        } catch (e: Exception) {
-            Timber.e(e, "Error sending tool response")
         }
     }
 
     fun disconnect() {
-        webSocket?.close(1000, "User disconnect")
+        webSocket?.close(1000, "User disconnected")
         webSocket = null
+        _connectionState.value = ConnectionState.DISCONNECTED
+    }
+
+    suspend fun sendTextMessage(text: String) {
+        val msg = JSONObject().apply {
+            val realtimeInput = JSONObject().apply {
+                val mediaChunks = JSONObject().apply {
+                    put("mimeType", "text/plain")
+                    put("data", text)
+                }
+                put("mediaChunks", org.json.JSONArray().put(mediaChunks))
+            }
+            put("realtimeInput", realtimeInput)
+        }
+        webSocket?.send(msg.toString())
+    }
+    
+    suspend fun sendText(text: String) {
+        sendTextMessage(text)
+    }
+
+    suspend fun sendAudio(pcmData: ByteArray) {
+        val msg = JSONObject().apply {
+            val realtimeInput = JSONObject().apply {
+                val mediaChunks = JSONObject().apply {
+                    put("mimeType", "audio/pcm;rate=16000")
+                    put("data", android.util.Base64.encodeToString(pcmData, android.util.Base64.NO_WRAP))
+                }
+                put("mediaChunks", org.json.JSONArray().put(mediaChunks))
+            }
+            put("realtimeInput", realtimeInput)
+        }
+        webSocket?.send(msg.toString())
+    }
+
+    suspend fun sendVideoFrame(bytes: ByteArray) {
+        val base64 = android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP)
+        sendVideoFrame(base64, "image/jpeg")
+    }
+    
+    suspend fun sendVideoFrame(base64: String, mimeType: String = "image/jpeg") {
+        val msg = JSONObject().apply {
+            val realtimeInput = JSONObject().apply {
+                val mediaChunks = JSONObject().apply {
+                    put("mimeType", mimeType)
+                    put("data", base64)
+                }
+                put("mediaChunks", org.json.JSONArray().put(mediaChunks))
+            }
+            put("realtimeInput", realtimeInput)
+        }
+        webSocket?.send(msg.toString())
+    }
+
+    fun sendResponse(callId: String, name: String, response: JSONObject) {
+        val msg = JSONObject().apply {
+            val toolResponse = JSONObject().apply {
+                val functionResponses = JSONObject().apply {
+                    put("id", callId)
+                    put("name", name)
+                    put("response", response)
+                }
+                put("functionResponses", org.json.JSONArray().put(functionResponses))
+            }
+            put("toolResponse", toolResponse)
+        }
+        webSocket?.send(msg.toString())
     }
 }

@@ -1,15 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { Typography } from '../../components/atoms/Typography';
-import { Icon } from '../../components/atoms/Icon';
-import { TrackListItem } from '../../components/molecules/TrackListItem';
-import { EmptyState } from '../../components/molecules/EmptyState';
-import { ErrorAlert } from '../../components/molecules/ErrorAlert';
-import { TrackListSkeleton } from '../../components/molecules/TrackListSkeleton';
+import { Typography } from '../../components/core/Typography';
+import { Icon } from '../../components/core/Icon';
+import { TrackListItem } from '../../components/media/TrackListItem';
+import { EmptyState } from '../../components/core/EmptyState';
+import { ErrorAlert } from '../../components/core/ErrorAlert';
+import { TrackListSkeleton } from '../../components/media/TrackListSkeleton';
 import { useAppContext } from '../../contexts/AppContext';
 import { getAuth } from 'firebase/auth';
 import { logger } from "../../lib/logger";
 import { musicService, Track } from '../../services/MusicService';
 import { usePlayerContext } from '../../contexts/PlayerContext';
+import { shareUrl } from '../../utils/share';
 
 export const PlaylistViewScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
   const { activePlaylistId: id } = useAppContext();
@@ -43,19 +44,11 @@ export const PlaylistViewScreen: React.FC<{ onBack: () => void }> = ({ onBack })
     try {
       if (action === 'share') {
         const url = `${window.location.origin}/playlist/${targetId}`;
-        if (navigator.share) {
-          navigator.share({
-            title: 'Mave Playlist',
-            text: 'Check out this playlist on Mave!',
-            url: url
-          }).catch(console.error);
-        } else {
-          navigator.clipboard.writeText(url);
-          window.dispatchEvent(new CustomEvent('show-toast', { detail: 'Share link copied to clipboard!' }));
-        }
+        const result = await shareUrl('Mave Playlist', 'Check out this playlist on Mave!', url);
+        window.dispatchEvent(new CustomEvent('show-toast', { detail: result === 'copied' ? 'Share link copied to clipboard!' : 'Playlist shared!' }));
       }
     } catch (err) {
-      window.dispatchEvent(new CustomEvent('show-toast', { detail: 'Failed to complete action' }));
+      window.dispatchEvent(new CustomEvent('show-toast', { detail: err instanceof Error ? err.message : 'Failed to complete action' }));
     }
   };
   

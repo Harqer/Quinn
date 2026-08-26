@@ -32,20 +32,21 @@ import com.meta.wearable.dat.core.types.PermissionStatus
 import com.meta.wearable.dat.core.types.RegistrationState
 import com.musically.studio.ui.MainViewModel
 import com.musically.studio.ui.models.AudioDevice
-import com.musically.studio.ui.theme.LocalMaveColorScheme
-import com.musically.studio.ui.components.molecules.BluetoothToggleCard
-import com.musically.studio.ui.components.molecules.CurrentDeviceCard
-import com.musically.studio.ui.components.molecules.DeviceItemCard
-import com.musically.studio.ui.components.molecules.SelectDeviceHeader
+import androidx.compose.material3.MaterialTheme.colorScheme
+import com.musically.studio.ui.components.media.BluetoothToggleCard
+import com.musically.studio.ui.components.media.CurrentDeviceCard
+import com.musically.studio.ui.components.media.DeviceItemCard
+import com.musically.studio.ui.components.media.SelectDeviceHeader
 
 @OptIn(ExperimentalMaterial3Api::class)
+@android.annotation.SuppressLint("WearRecents")
 @Composable
 fun DevicesScreen(
     viewModel: MainViewModel,
     onBack: () -> Unit
 ) {
     var showTooltip by remember { mutableStateOf(true) }
-    val colors = LocalMaveColorScheme.current
+    val colors = androidx.compose.material3.MaterialTheme.colorScheme
     val devices by viewModel.devices.collectAsStateWithLifecycle()
     val availableDevices by remember {
         derivedStateOf {

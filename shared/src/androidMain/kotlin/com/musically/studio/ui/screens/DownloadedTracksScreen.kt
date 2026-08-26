@@ -20,7 +20,7 @@ import com.musically.studio.network.MaveAlbum
 import com.musically.studio.network.MaveTrack
 import com.musically.studio.ui.MainViewModel
 import com.musically.studio.ui.playTrack
-import com.musically.studio.ui.components.molecules.RecentTrackItem
+import com.musically.studio.ui.components.media.RecentTrackItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch

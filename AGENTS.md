@@ -8,6 +8,36 @@ description: Coding guidelines and architectural rules.
 tags: [guidelines, architecture]
 ---
 
+# Application Overview & Architecture Context
+
+**Musically Studio** is a cross-platform multimedia application integrating real-time audio/video streaming, wearable integrations, and generative AI content creation (such as generating music tracks or "vibes"). Its primary objective is to provide an immersive, scalable user experience for streaming, media digestion, and AI-assisted content generation using a modern, multi-platform approach (Android Mobile, TV, Wearables, and Web).
+
+## Core Technology Stack
+
+The application leverages a robust set of modern tools and frameworks across the frontend client and the Google Cloud/Firebase backend infrastructure:
+
+### Android & Frontend
+- **Android Target**: Android 17 (API 37) focusing on adaptive workspaces.
+- **UI Toolkit**: Jetpack Compose
+- **Build System**: AGP 9 (Android Gradle Plugin 9)
+- **Wearables**: Meta Wearables SDK (DAT)
+- **Architecture Patterns**: Atomic Design for UI components
+
+### Backend & Infrastructure
+The application relies heavily on the Google Cloud and Firebase ecosystem for backend architecture, ensuring high scalability and reliability:
+
+- **Project ID**: `musically-studio` (Use this for all CLI/deployment tasks unless specified otherwise)
+- **AI & Generative Tools**: Google Genkit, Gemini (Lyria) API
+- **Authentication**: Firebase Authentication
+- **Compute & APIs**: Google Cloud Run, Firebase Cloud Functions
+- **Database & State**: Google Cloud Spanner (for highly scalable relational data), Firebase Firestore (for NoSQL document data), and Firebase Realtime Database (for ephemeral state)
+- **Storage**: Firebase Storage (for user-generated media and large files)
+- **Content Delivery**: Google Cloud CDN, Firebase Hosting
+- **Ingestion**: Event-Driven Ingestion Pipeline (Pub/Sub for buffering high-throughput interactions)
+
+
+*Note: All backend services and implementations MUST adhere to the Google Cloud/Firebase ecosystem natively. Scalability and the "No Mock" rules are paramount.*
+
 # Meta Wearables DAT SDK
 
 > Full API reference: https://wearables.developer.meta.com/llms.txt?full=true
@@ -1388,3 +1418,15 @@ When building or modifying Android UI with Jetpack Compose, you must adhere to t
 3. **State Preservation**: Strict enforcement of `rememberSaveable` or ViewModels/SavedStateHandle for UI state. Do not use ephemeral `remember {}` blocks for anything that should survive a resize into a floating window state.
 4. **Edge-to-Edge**: Rely on `.safeDrawingPadding()`, `.windowInsetsPadding(WindowInsets.systemBars)`, and Scaffold for inset handling. Edge-to-edge is mandatory on Android 17.
 5. **No Orientation Locks**: Never use `android:screenOrientation` or `android:resizeableActivity="false"`. Assume the app can be resized into any dimensions at any time.
+
+## 8. Secrets Management (MANDATORY)
+
+1. **Google Secret Manager Only**: You MUST ALWAYS place secrets in Google Cloud Secret Manager. Do not store API keys, tokens, or other credentials in `.env` files, plaintext configurations, or committed source code under any circumstances.
+2. **Backend Access**: Backend services (e.g., Python FastAPI, Cloud Functions, Cloud Run) must fetch secrets dynamically from Google Secret Manager at runtime.
+
+## 9. Audio & Speech Generation (Lyria & Gemini TTS)
+
+- Audio Generation (Lyria 3): [Lyria 3 Music Generation Guide](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/audio/music/getting-started/lyria3_music_generation.ipynb) — Generate high-fidelity music clips, soundtracks, or sound effects across various genres.
+- Speech Generation (Gemini TTS): [Gemini 3.1 Flash TTS Tutorial](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/audio/speech/getting-started/gemini_3_1_flash_tts.ipynb) — Convert text to expressive speech using prebuilt voices, and configure multi-speaker settings.
+- Multi-Speaker Podcast Generator: [Multi-Speaker Podcast Notebook](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/audio/speech/use-cases/podcast/multi-speaker-podcast.ipynb) — Generate multi-speaker dialogues, script reads, or discussions using Gemini and Speech APIs.
+- Dialogue Sentiment Analysis: [Multimodal Sentiment Analysis](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/use-cases/multimodal-sentiment-analysis/intro_to_multimodal_sentiment_analysis.ipynb) — Analyze actor reads or voiceovers by comparing audio tone against script text.

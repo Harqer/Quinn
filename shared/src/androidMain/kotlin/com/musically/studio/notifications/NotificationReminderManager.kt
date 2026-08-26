@@ -64,6 +64,7 @@ class NotificationReminderManager(private val context: Context) {
         }
     }
 
+    @android.annotation.SuppressLint("WearRecents")
     fun showReminderNotification(title: String, message: String) {
         if (!hasNotificationPermission()) {
             Timber.w("Cannot show notification: POST_NOTIFICATIONS permission not granted")

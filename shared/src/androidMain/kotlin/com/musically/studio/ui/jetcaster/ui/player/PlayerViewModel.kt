@@ -89,9 +89,11 @@ class PlayerViewModel(
 
     fun onShuffle() {
         // Shuffle implementation to be added
+        // Intentionally empty
     }
 
     fun onRepeat() {
         // Repeat implementation to be added
+        // Intentionally empty
     }
 }

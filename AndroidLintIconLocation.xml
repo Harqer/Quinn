@@ -1,0 +1,68 @@
+<problems>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview.png</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview.png" />
+  <problem_class id="AndroidLintIconLocation" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Image defined in density-independent drawable folder</problem_class>
+  <hints />
+  <description>&lt;html&gt;Found bitmap drawable &lt;code&gt;res/drawable/widget_preview.png&lt;/code&gt; in densityless folder&lt;/html&gt;</description>
+  <highlighted_element />
+  <language />
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview.png</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview.png" />
+  <problem_class id="AndroidLintIconLocation" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Image defined in density-independent drawable folder</problem_class>
+  <hints />
+  <description>&lt;html&gt;Found bitmap drawable &lt;code&gt;res/drawable/widget_preview.png&lt;/code&gt; in densityless folder&lt;/html&gt;</description>
+  <highlighted_element />
+  <language />
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview.png</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview.png" />
+  <problem_class id="AndroidLintIconLocation" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Image defined in density-independent drawable folder</problem_class>
+  <hints />
+  <description>&lt;html&gt;Found bitmap drawable &lt;code&gt;res/drawable/widget_preview.png&lt;/code&gt; in densityless folder&lt;/html&gt;</description>
+  <highlighted_element />
+  <language />
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview_thumbnail.png</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview_thumbnail.png" />
+  <problem_class id="AndroidLintIconLocation" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Image defined in density-independent drawable folder</problem_class>
+  <hints />
+  <description>&lt;html&gt;Found bitmap drawable &lt;code&gt;res/drawable/widget_preview_thumbnail.png&lt;/code&gt; in densityless folder&lt;/html&gt;</description>
+  <highlighted_element />
+  <language />
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview_thumbnail.png</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview_thumbnail.png" />
+  <problem_class id="AndroidLintIconLocation" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Image defined in density-independent drawable folder</problem_class>
+  <hints />
+  <description>&lt;html&gt;Found bitmap drawable &lt;code&gt;res/drawable/widget_preview_thumbnail.png&lt;/code&gt; in densityless folder&lt;/html&gt;</description>
+  <highlighted_element />
+  <language />
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview_thumbnail.png</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview_thumbnail.png" />
+  <problem_class id="AndroidLintIconLocation" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Image defined in density-independent drawable folder</problem_class>
+  <hints />
+  <description>&lt;html&gt;Found bitmap drawable &lt;code&gt;res/drawable/widget_preview_thumbnail.png&lt;/code&gt; in densityless folder&lt;/html&gt;</description>
+  <highlighted_element />
+  <language />
+</problem>
+</problems>

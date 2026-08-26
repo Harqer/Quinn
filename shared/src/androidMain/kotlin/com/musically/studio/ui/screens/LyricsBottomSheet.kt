@@ -57,9 +57,8 @@ fun LyricsBottomSheet(
             val actualLyrics = lyrics ?: "Generating lyrics with Gemini Flash..."
             val words = actualLyrics.split(Regex("\\s+"))
             
-            // Assume 180 seconds average song length for demo if duration is unknown
-            // trackProgress is in seconds. Let's map it so every word takes 0.5 seconds
-            val estimatedWordCountProgress = (trackProgress * 2).toInt()
+            // Approximate highlighting proportional to actual word count
+            val estimatedWordCountProgress = (trackProgress * words.size).toInt()
             val highlightedCount = estimatedWordCountProgress.coerceIn(0, words.size)
             
             Text(

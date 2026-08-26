@@ -45,9 +45,7 @@ import androidx.navigation3.scene.SinglePaneSceneStrategy
 import androidx.navigation3.ui.NavDisplay
 import com.musically.studio.ui.MainViewModel
 import com.musically.studio.ui.bookmarkTrack
-import com.musically.studio.ui.components.organisms.AppBottomSheet
-import com.musically.studio.ui.components.organisms.AppNavigationSuite
-import com.musically.studio.ui.theme.MaveStyles
+import io.github.jan.supabase.auth.auth
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
@@ -58,17 +56,12 @@ fun MaveApp(
     onAcknowledgePermissions: () -> Unit,
     hasPermissions: Boolean
 ) {
-    val auth = com.google.firebase.auth.FirebaseAuth.getInstance()
-    var startRoute by remember { androidx.compose.runtime.mutableStateOf<Route>(if (auth.currentUser != null) Route.Home else Route.Welcome) }
-
-    androidx.compose.runtime.DisposableEffect(Unit) {
-        val listener = com.google.firebase.auth.FirebaseAuth.AuthStateListener { firebaseAuth ->
-            startRoute = if (firebaseAuth.currentUser != null) Route.Home else Route.Welcome
-        }
-        auth.addAuthStateListener(listener)
-        onDispose {
-            auth.removeAuthStateListener(listener)
-        }
+    val sessionStatus by viewModel.supabaseClient.auth.sessionStatus.collectAsStateWithLifecycle()
+    val isAuthenticated = sessionStatus is io.github.jan.supabase.auth.status.SessionStatus.Authenticated
+    var startRoute by remember(isAuthenticated) { 
+        androidx.compose.runtime.mutableStateOf<Route>(
+            if (isAuthenticated) Route.Home else Route.Welcome
+        )
     }
 
 
@@ -87,8 +80,8 @@ fun MaveApp(
             serializer = androidx.savedstate.compose.serialization.serializers.MutableStateSerializer(Route.serializer())
         )
         val navigator = remember { Navigator(navigationState) }
-    LaunchedEffect(auth.currentUser != null) {
-        if (auth.currentUser != null) {
+    LaunchedEffect(isAuthenticated) {
+        if (isAuthenticated) {
             navigator.clearAll()
             navigationState.topLevelRoute = Route.Home
         }
@@ -117,7 +110,7 @@ fun MaveApp(
     LaunchedEffect(Unit) {
         viewModel.clearNavigationEvent.collectLatest {
             navigator.clearAll()
-            if (auth.currentUser != null) {
+            if (viewModel.supabaseClient.auth.currentSessionOrNull() != null) {
                 startRoute = Route.Home
             }
         }
@@ -148,127 +141,49 @@ fun MaveApp(
         onLikeClick = { id -> viewModel.bookmarkTrack(id) },
         onDownloadClick = { id -> 
             val track = viewModel.tracks.value.find { it.id == id } ?: viewModel.communityTracks.value.find { it.id == id }
-            com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.getIdToken(false)?.addOnSuccessListener { result ->
-                val token = result.token
-                val url = track?.audioUrl ?: return@addOnSuccessListener
-                val request = android.app.DownloadManager.Request(url.toUri())
-                    .setTitle(track?.name ?: "Unknown Track")
-                    .setDescription("Downloading track")
-                    .addRequestHeader("Authorization", "Bearer $token")
-                    .setDestinationInExternalPublicDir(android.os.Environment.DIRECTORY_DOWNLOADS, "${track?.name?.replace(" ", "_") ?: "Track"}.mp3")
-                    .setNotificationVisibility(android.app.DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-                val downloadManager = context.getSystemService(android.content.Context.DOWNLOAD_SERVICE) as android.app.DownloadManager
-                downloadManager.enqueue(request)
-            }?.addOnFailureListener { e ->
-                timber.log.Timber.e(e, "Failed to get auth token for download")
+            coroutineScope.launch {
+                try {
+                    val token = viewModel.supabaseClient.auth.currentAccessTokenOrNull()
+                    val url = track?.audioUrl ?: return@launch
+                    val request = android.app.DownloadManager.Request(url.toUri())
+                        .setTitle(track.name)
+                        .setDescription("Downloading track")
+                        .setDestinationInExternalPublicDir(android.os.Environment.DIRECTORY_DOWNLOADS, "${track.name.replace(" ", "_")}.mp3")
+                        .setNotificationVisibility(android.app.DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                    
+                    if (token != null) {
+                        request.addRequestHeader("Authorization", "Bearer $token")
+                    }
+                    val downloadManager = context.getSystemService(android.content.Context.DOWNLOAD_SERVICE) as android.app.DownloadManager
+                    downloadManager.enqueue(request)
+                } catch (e: Exception) {
+                    timber.log.Timber.e(e, "Failed to enqueue download")
+                }
             }
         }
     )
 
     val isOnboarding = currentRoute is Route.Welcome || currentRoute is Route.SignIn || currentRoute is Route.MfaEnrollment || currentRoute is Route.MfaVerification
 
-    ModalNavigationDrawer(
-        drawerState = drawerState,
-        gesturesEnabled = false,
-        drawerContent = {
-            ModalDrawerSheet(
-                drawerContainerColor = androidx.compose.material3.MaterialTheme.colorScheme.surface,
-                drawerContentColor = androidx.compose.material3.MaterialTheme.colorScheme.onSurface
-            ) {
-                Text(
-                    text = "Mave Settings",
-                    modifier = Modifier.padding(16.dp),
-                    style = androidx.compose.material3.MaterialTheme.typography.titleLarge
-                )
-                HorizontalDivider()
-                NavigationDrawerItem(
-                    label = { Text("Premium") },
-                    selected = false,
-                    onClick = { 
-                        coroutineScope.launch { drawerState.close() }
-                        navigator.navigate(Route.Premium)
-                    },
-                    modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
-                )
-                NavigationDrawerItem(
-                    label = { Text("Settings & Privacy") },
-                    selected = false,
-                    onClick = { 
-                        coroutineScope.launch { drawerState.close() }
-                        navigator.navigate(Route.Settings)
-                    },
-                    modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
-                )
-                NavigationDrawerItem(
-                    label = { Text("Recents") },
-                    selected = false,
-                    onClick = { 
-                        coroutineScope.launch { drawerState.close() }
-                        navigator.navigate(Route.Recents)
-                    },
-                    modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
-                )
-                NavigationDrawerItem(
-                    label = { Text("Downloaded") },
-                    selected = false,
-                    onClick = { 
-                        coroutineScope.launch { drawerState.close() }
-                        navigator.navigate(Route.Downloaded)
-                    },
-                    modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
-                )
+    if (!isAuthenticated) {
+        Box(modifier = Modifier.fillMaxSize()) {
+            val isOnboardingRoutes = navigationState.toEntries(entryProvider).filter { entry ->
+                true // Temporary workaround, just pass all generated entries
             }
+            NavDisplay(
+                entries = isOnboardingRoutes,
+                onBack = { navigator.goBack() },
+                transitionSpec = maveTransitionSpec(),
+                popTransitionSpec = mavePopTransitionSpec(),
+                sceneStrategies = sceneStrategies
+            )
         }
-    ) {
-        AppNavigationSuite(
-        layoutType = layoutType,
-        currentRoute = currentRoute,
-        navigator = navigator,
-        viewModel = viewModel
-    ) {
-        AppBottomSheet(
-            sheetState = sheetState,
-            currentPlayingTrack = currentPlayingTrack,
-            isPlaying = isPlaying,
-            viewModel = viewModel,
-            navigator = navigator
-        ) { paddingValues ->
-            val interactionSource = remember { MutableInteractionSource() }
-            val styleState = rememberUpdatedStyleState(interactionSource) {}
-            
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues)
-                    .consumeWindowInsets(paddingValues),
-                contentAlignment = Alignment.Center
-            ) {
-                var backPressedOnce by remember { mutableStateOf(false) }
-                val context = LocalContext.current
-                
-                BackHandler(enabled = navigationState.stacksInUse.size == 1 && navigationState.backStacks[navigationState.topLevelRoute]?.size == 1) {
-                    if (backPressedOnce) {
-                        (context as? android.app.Activity)?.finish()
-                    } else {
-                        backPressedOnce = true
-                        android.widget.Toast.makeText(context, "Press back again to exit", android.widget.Toast.LENGTH_SHORT).show()
-                        coroutineScope.launch {
-                            kotlinx.coroutines.delay(2000)
-                            backPressedOnce = false
-                        }
-                    }
-                }
-
-                NavDisplay(
-                    entries = navigationState.toEntries(entryProvider),
-                    onBack = { navigator.goBack() },
-                    transitionSpec = maveTransitionSpec(),
-                    popTransitionSpec = mavePopTransitionSpec(),
-                    sceneStrategies = sceneStrategies
-                )
-            }
-    }
-    }
+    } else {
+        val displayFeatures = emptyList<androidx.window.layout.DisplayFeature>()
+        com.example.jetcaster.ui.JetcasterApp(
+            displayFeatures = displayFeatures,
+            mainViewModel = viewModel
+        )
     }
 }
 

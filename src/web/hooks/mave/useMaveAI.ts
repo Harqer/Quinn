@@ -3,7 +3,7 @@ import { GoogleGenAI, Modality } from '@google/genai';
 import { MaveMessage } from './types';
 import { functionDeclarations } from './core';
 import { logger } from "../../lib/logger";
-import { getFunctions, httpsCallable } from 'firebase/functions';
+import { supabase } from '../../lib/supabase';
 import { useMaveTools } from './useMaveTools';
 
 export function useMaveAI(
@@ -23,11 +23,9 @@ export function useMaveAI(
   const initAI = useCallback(async () => {
     if (!aiRef.current) {
       try {
-        const functions = getFunctions();
-        const getLiveToken = httpsCallable(functions, 'getLiveToken');
-        const res = await getLiveToken();
-        const data = res.data as { token: string };
-        if (!data.token) throw new Error('No token returned from server');
+        const { data, error } = await supabase.functions.invoke('get-live-token');
+        if (error) throw error;
+        if (!data?.token) throw new Error('No token returned from get-live-token');
         aiRef.current = new GoogleGenAI({ apiKey: data.token });
       } catch (e) {
         throw new Error(`Failed to initialize AI: ${e instanceof Error ? e.message : String(e)}`);
@@ -39,11 +37,9 @@ export function useMaveAI(
   const initAIRest = useCallback(async () => {
     if (!aiRestRef.current) {
       try {
-        const functions = getFunctions();
-        const getLiveToken = httpsCallable(functions, 'getLiveToken');
-        const res = await getLiveToken();
-        const data = res.data as { token: string };
-        if (!data.token) throw new Error('No rest token returned from server');
+        const { data, error } = await supabase.functions.invoke('get-live-token');
+        if (error) throw error;
+        if (!data?.token) throw new Error('No token returned from get-live-token');
         aiRestRef.current = new GoogleGenAI({ apiKey: data.token });
       } catch (e) {
         throw new Error(`Failed to initialize AI Rest: ${e instanceof Error ? e.message : String(e)}`);

@@ -2,17 +2,18 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useMave } from '../../hooks/useMave';
 import { useSidebar } from '../../App';
 import maveBrandDark from '../../assets/mave_brand_dark.png';
-import { ChatHeader } from '../../components/molecules/ChatHeader';
-import { ChatInputBar } from '../../components/organisms/ChatInputBar';
-import { LiveChatMessage } from '../../components/molecules/LiveChatMessage';
-import { Typography } from '../../components/atoms/Typography';
+import { ChatHeader } from '../../components/chat/ChatHeader';
+import { ChatInputBar } from '../../components/chat/ChatInputBar';
+import { LiveChatMessage } from '../../components/chat/LiveChatMessage';
+import { Typography } from '../../components/core/Typography';
+import { AppEvent, eventBus } from '../../lib/events';
+import { usePlayerContext } from '../../contexts/PlayerContext';
 
 export const ChatScreen: React.FC = () => {
   const { messages, sendText, toggleRecording, isRecording, sendVisionFrame, requestCoverArt, requestVideo, isGenerating } = useMave();
-  const [inputValue, setInputValue] = useState('');
-  const [promptMode, setPromptMode] = useState<'chat' | 'cover' | 'video'>('chat');
   const endOfMessagesRef = useRef<HTMLDivElement>(null);
   const { toggleSidebar } = useSidebar();
+  const { playTrack } = usePlayerContext();
 
   useEffect(() => {
     const container = document.querySelector('.custom-scrollbar') as HTMLElement;
@@ -26,30 +27,29 @@ export const ChatScreen: React.FC = () => {
     }
   }, [messages]);
 
-  const handleSend = () => {
-    if (!inputValue.trim()) return;
-    const text = inputValue.trim();
-    setInputValue('');
-    if (promptMode === 'cover') {
-       requestCoverArt(text);
-    } else if (promptMode === 'video') {
-       requestVideo(text);
-    } else {
-       sendText(text);
-    }
-    setPromptMode('chat');
-  };
+  useEffect(() => {
+    const unsubs = [
+      eventBus.on(AppEvent.ToggleRecording, toggleRecording),
+      eventBus.on(AppEvent.SendMessage, ({ text, promptMode }) => {
+        if (!text) return;
+        if (promptMode === 'cover') requestCoverArt(text);
+        else if (promptMode === 'video') requestVideo(text);
+        else sendText(text);
+      }),
+      eventBus.on(AppEvent.FileUpload, (file: File | undefined) => {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const base64 = ev.target?.result as string;
+          sendVisionFrame(base64);
+        };
+        reader.readAsDataURL(file);
+      })
+    ];
+    return () => unsubs.forEach(unsub => unsub());
+  }, [toggleRecording, requestCoverArt, requestVideo, sendText, sendVisionFrame]);
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      const base64 = ev.target?.result as string;
-      sendVisionFrame(base64);
-    };
-    reader.readAsDataURL(file);
-  };
+
 
   return (
     <div className="absolute inset-0 flex flex-col bg-background overflow-hidden">
@@ -71,6 +71,7 @@ export const ChatScreen: React.FC = () => {
           <LiveChatMessage 
             key={msg.id} 
             msg={msg} 
+            onPlayTrack={playTrack}
             isGenerating={isGenerating} 
             isFirst={index === 0} 
           />
@@ -78,16 +79,7 @@ export const ChatScreen: React.FC = () => {
         <div ref={endOfMessagesRef} />
       </main>
 
-      <ChatInputBar 
-        inputValue={inputValue} 
-        setInputValue={setInputValue} 
-        handleSend={handleSend} 
-        handleFileUpload={handleFileUpload} 
-        promptMode={promptMode} 
-        setPromptMode={setPromptMode} 
-        toggleRecording={toggleRecording} 
-        isRecording={isRecording} 
-      />
+      <ChatInputBar isRecording={isRecording} />
     </div>
   );
 };

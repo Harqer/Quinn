@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Typography } from '../../components/atoms/Typography';
-import { Icon } from '../../components/atoms/Icon';
+import { Typography } from '../../components/core/Typography';
+import { Icon } from '../../components/core/Icon';
 import { narrativeService } from '../../services/narrativeService';
 import { useAppContext } from '../../contexts/AppContext';
 import { logger } from "../../lib/logger";
-import { PodcastInputBar } from '../../components/organisms/PodcastInputBar';
-import { PodcastResultCard } from '../../components/organisms/PodcastResultCard';
-import { PodcastThinkingState } from '../../components/molecules/PodcastThinkingState';
+import { PodcastInputBar } from '../../components/media/PodcastInputBar';
+import { PodcastResultCard } from '../../components/media/PodcastResultCard';
+import { PodcastThinkingState } from '../../components/media/PodcastThinkingState';
 
 export const PodcastGeneratorScreen: React.FC = () => {
   const [prompt, setPrompt] = useState('');

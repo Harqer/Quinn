@@ -17,8 +17,10 @@
 package com.example.jetcaster.ui.preview
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import com.musically.studio.ui.jetcaster.core.model.PodcastInfo
+import androidx.compose.ui.res.stringResource
+import com.example.jetcaster.wear.R
 
 public class WearPreviewPodcasts : PreviewParameterProvider<com.musically.studio.ui.jetcaster.core.model.PodcastInfo> {
     public override val values: Sequence<com.musically.studio.ui.jetcaster.core.model.PodcastInfo>
-        get() = sequenceOf(com.musically.studio.ui.jetcaster.core.model.PodcastInfo(uri = "stub", title = "Stub", author = "Stub", imageUrl = ""))
+        get() = sequenceOf(com.musically.studio.ui.jetcaster.core.model.PodcastInfo(uri = "preview_podcast_uri", title = "Preview Podcast", author = "Preview Author", imageUrl = ""))
 }

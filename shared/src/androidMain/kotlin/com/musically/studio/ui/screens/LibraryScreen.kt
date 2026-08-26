@@ -4,6 +4,7 @@
  */
 
 package com.musically.studio.ui.screens
+import com.musically.studio.ui.components.media.TrackItem
 import androidx.compose.material3.MaterialTheme
 
 import androidx.compose.foundation.background
@@ -27,14 +28,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.musically.studio.ui.MainViewModel
 import com.musically.studio.ui.*
-import com.musically.studio.ui.components.TrackItem
-import com.musically.studio.ui.components.molecules.LibraryFilterRow
-import com.musically.studio.ui.components.organisms.ConnectionsSection
-import com.musically.studio.ui.components.organisms.EmptyLibraryState
-import com.musically.studio.ui.components.organisms.LibraryErrorState
+import com.musically.studio.ui.components.feed.LibraryFilterRow
+import com.musically.studio.ui.components.feed.ConnectionsSection
+import com.musically.studio.ui.components.feed.EmptyLibraryState
+import com.musically.studio.ui.components.feed.LibraryErrorState
 import com.musically.studio.ui.navigation.Route
 import com.musically.studio.ui.theme.FormFactorPreviews
-import com.musically.studio.ui.theme.MaveBackground
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -190,13 +190,28 @@ fun LibraryScreen(
                                 youtubeConnected = youtubeConnected
                             )
                         }
-                        items(filteredTracks, key = { it.id }) { track ->
-                            TrackItem(
-                                track = track,
-                                onClick = { onNavigateToNowPlaying(track.id) },
-                                onAlbumClick = { onNavigateToAlbum(track.album.id) },
-                                onRemixClick = { viewModel.navigateTo(Route.JamRemix) }
-                            )
+                        if (filteredTracks.isEmpty() && !isLoading) {
+                            item(span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) {
+                                Box(
+                                    modifier = Modifier.fillMaxWidth().height(200.dp),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        text = "Your library is empty.",
+                                        style = MaterialTheme.typography.titleMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                        } else {
+                            items(filteredTracks, key = { it.id }) { track ->
+                                TrackItem(
+                                    track = track,
+                                    onClick = { onNavigateToNowPlaying(track.id) },
+                                    onAlbumClick = { onNavigateToAlbum(track.album.id) },
+                                    onRemixClick = { viewModel.navigateTo(Route.JamRemix) }
+                                )
+                            }
                         }
                     }
                 }

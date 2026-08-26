@@ -9,9 +9,10 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.media.AudioManager
 import android.os.IBinder
+import com.meta.wearable.dat.camera.Camera
+import com.meta.wearable.dat.camera.addCamera
+import com.meta.wearable.dat.camera.removeCamera
 import com.meta.wearable.dat.camera.Stream
-import com.meta.wearable.dat.camera.addStream
-import com.meta.wearable.dat.camera.removeStream
 import com.meta.wearable.dat.camera.types.StreamConfiguration
 import com.meta.wearable.dat.camera.types.VideoQuality
 import androidx.core.app.NotificationCompat
@@ -46,7 +47,7 @@ class WearableStreamingService : Service() {
 
     private val scope = CoroutineScope(Dispatchers.Main + SupervisorJob())
     private var activeSession: DeviceSession? = null
-    private var activeStream: Stream? = null
+    private var activeCamera: Camera? = null
     private var activeDisplay: Display? = null
     private var uiController: GlassesUIController? = null
 
@@ -55,19 +56,35 @@ class WearableStreamingService : Service() {
     private var isRecording = false
     private var isSessionPaused = false
 
+    private var currentAttempt = 1
+    private var sessionStateJob: Job? = null
+    private var deviceCollectorJob: Job? = null
+    private var displayStateJob: Job? = null
+    private var displayReady = false
+    private var isDeviceDisplayCapable = false
+    private var activeDeviceType: com.meta.wearable.dat.core.types.DeviceType? = null
+    private var isShuttingDown = false
+    private var reconnectJob: Job? = null
+
     companion object {
         private val _cameraFrames = MutableSharedFlow<ByteArray>(extraBufferCapacity = 1)
         val cameraFrames = _cameraFrames.asSharedFlow()
-        
+
         private val _audioFrames = MutableSharedFlow<String>(extraBufferCapacity = 10)
         val audioFrames = _audioFrames.asSharedFlow()
-        
+
         private val _interactionEvents = MutableSharedFlow<String>(extraBufferCapacity = 10)
         val interactionEvents = _interactionEvents.asSharedFlow()
         
         private val _isServiceActive = MutableStateFlow(false)
         val isServiceActive: StateFlow<Boolean> = _isServiceActive.asStateFlow()
         
+        private val _connectionStatus = MutableStateFlow<String>("DISCONNECTED")
+        val connectionStatus: StateFlow<String> = _connectionStatus.asStateFlow()
+
+        private val _batteryLevel = MutableStateFlow<Int>(100)
+        val batteryLevel: StateFlow<Int> = _batteryLevel.asStateFlow()
+
         private var instance: WearableStreamingService? = null
 
         fun updateUi(songTitle: String, coverArtUrl: String? = null, isPlaying: Boolean = false) {
@@ -89,9 +106,26 @@ class WearableStreamingService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        isShuttingDown = false
         instance = this
         _isServiceActive.value = true
         createNotificationChannel()
+        observeWearablesDevices()
+    }
+
+    private fun observeWearablesDevices() {
+        deviceCollectorJob?.cancel()
+        deviceCollectorJob = scope.launch {
+            Wearables.devices.collect { devices ->
+                // NOTE: getBatteryLevel() is not part of the public MWDAT 0.9.0 API.
+                // Battery level cannot be read without a private reflection hack that silently
+                // fails on any SDK version that doesn't expose it. Reporting as -1 (unknown).
+                if (devices.isNotEmpty() && _batteryLevel.value == 100) {
+                    _batteryLevel.value = -1
+                    Timber.d("[WEARABLE] getBatteryLevel not available in public MWDAT 0.9.0 — battery reported as unknown (-1)")
+                }
+            }
+        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -117,6 +151,7 @@ class WearableStreamingService : Service() {
                     stopSelf()
                     return@onSuccess
                 }
+                currentAttempt = 1
                 startWearableSession(deviceId)
             }.onFailure { error, _ ->
                 Timber.e("Failed to check Wearables permission: ${error.description}")
@@ -175,39 +210,78 @@ class WearableStreamingService : Service() {
 
     private fun startWearableSession(deviceId: String?) {
         scope.launch {
-            val targetDevice = deviceId?.let { id -> Wearables.devices.value.find { it.identifier == id } }
+            if (Wearables.registrationState.value != com.meta.wearable.dat.core.types.RegistrationState.REGISTERED) {
+                Timber.e("User is not registered. Cannot start WearableSession. Start registration first.")
+                _isServiceActive.value = false
+                stopSelf()
+                return@launch
+            }
+            // Address generic I420 pipeline assumption by explicitly pinning to the specific hardware generation
+            // Meta Wearables DAT pipeline is specifically for Ray-Ban Meta and similar smart glasses, not Quest/Horizon.
+            val availableDevices = Wearables.devices.value
+            val metadata = Wearables.devicesMetadata
             
-            if (Wearables.devices.value.isEmpty()) {
+            val targetDevice = deviceId?.let { id -> 
+                availableDevices.find { metadata[it]?.value?.name == id } 
+            } ?: availableDevices.find { 
+                val type = metadata[it]?.value?.deviceType
+                type == com.meta.wearable.dat.core.types.DeviceType.RAYBAN_META ||
+                type == com.meta.wearable.dat.core.types.DeviceType.META_GLASSES 
+            }
+            
+            if (availableDevices.isEmpty()) {
                 Timber.e("No devices found. Cannot start WearableSession. Please pair your glasses in the Meta AI app.")
                 _isServiceActive.value = false
                 stopSelf()
                 return@launch
             }
-
-            val sessionResult = if (targetDevice != null) {
-                Wearables.createSession(SpecificDeviceSelector(targetDevice))
-            } else {
-                Wearables.createSession(AutoDeviceSelector())
+            
+            if (targetDevice == null) {
+                Timber.e("No supported Ray-Ban Meta or Meta Glasses found. Aborting generic connection.")
+                _isServiceActive.value = false
+                stopSelf()
+                return@launch
             }
+
+            val deviceName = metadata[targetDevice]?.value?.name ?: "Unknown"
+            val deviceType = metadata[targetDevice]?.value?.deviceType
+            activeDeviceType = deviceType
+            isDeviceDisplayCapable = metadata[targetDevice]?.value?.isDisplayCapable() ?: false
+            
+            Timber.i("Pinned to specific hardware generation: $deviceType ($deviceName). Display capable: $isDeviceDisplayCapable")
+            val sessionResult = Wearables.createSession(SpecificDeviceSelector(targetDevice))
             
             sessionResult.onSuccess { session ->
                 activeSession = session
 
-                scope.launch {
+                sessionStateJob?.cancel()
+                sessionStateJob = scope.launch {
+                    launch {
+                        session.errors.collect { error ->
+                            Timber.e("DAT session error: ${error.description}")
+                            if (error == com.meta.wearable.dat.core.types.DeviceSessionError.DAT_APP_ON_THE_GLASSES_UPDATE_REQUIRED) {
+                                Timber.e("DAT app on glasses requires an update before this session can continue")
+                            }
+                        }
+                    }
                     session.state.collect { state ->
                         Timber.d("Session state changed: $state")
+                        _connectionStatus.value = state.name
                         when (state) {
                             DeviceSessionState.STARTED -> {
                                 Timber.i("Glasses session STARTED. Resuming stream processing.")
                                 isSessionPaused = false
+                                attachCapabilities(session)
                             }
                             DeviceSessionState.PAUSED -> {
                                 Timber.w("Glasses session PAUSED. Suspending stream processing.")
                                 isSessionPaused = true
                             }
                             DeviceSessionState.STOPPED -> {
-                                Timber.i("Glasses session STOPPED. Stopping service.")
-                                stopSelf()
+                                Timber.i("Glasses session STOPPED. Attempting reconnect...")
+                                if (!isShuttingDown && activeSession === session) {
+                                    handleSessionDropped(deviceId)
+                                }
                             }
                             else -> Unit
                         }
@@ -215,25 +289,79 @@ class WearableStreamingService : Service() {
                 }
 
                 session.start()
-                attachCapabilities(session)
             }.onFailure { error, _ ->
                 Timber.e("Failed to create session: ${error.description}")
-                stopSelf()
+                handleSessionDropped(deviceId)
+            }
+        }
+    }
+
+    private fun handleSessionDropped(deviceId: String?) {
+        try {
+            activeDisplay?.let { activeSession?.removeDisplay() }
+            activeCamera?.let { activeSession?.removeCamera() }
+            activeSession?.stop()
+        } catch (e: Exception) {
+            Timber.e(e, "Error cleaning up previous session")
+        }
+        activeDisplay = null
+        displayReady = false
+        activeCamera = null
+        activeSession = null
+        uiController = null
+        sessionStateJob?.cancel()
+        displayStateJob?.cancel()
+
+        reconnectJob?.cancel()
+        reconnectJob = scope.launch {
+            Timber.i("Session dropped. Re-checking device availability...")
+            // Wait before checking to avoid rapid loops if the device is stuck or restarting
+            delay(5000L)
+            
+            Wearables.devices.collect { availableDevices ->
+                if (isShuttingDown) return@collect
+                val metadata = Wearables.devicesMetadata
+                val targetDevice = deviceId?.let { id -> 
+                    availableDevices.find { metadata[it]?.value?.name == id } 
+                } ?: availableDevices.find { 
+                    val type = metadata[it]?.value?.deviceType
+                    type == com.meta.wearable.dat.core.types.DeviceType.RAYBAN_META ||
+                    type == com.meta.wearable.dat.core.types.DeviceType.META_GLASSES 
+                }
+
+                if (targetDevice != null && activeSession == null) {
+                    Timber.i("Device available after session drop, attempting to restart session...")
+                    startWearableSession(deviceId)
+                    this@launch.cancel()
+                }
             }
         }
     }
 
     private fun attachCapabilities(session: DeviceSession) {
-        activeDisplay?.let { session.removeDisplay() }
-        session.addDisplay(DisplayConfiguration()).onSuccess { display ->
-            activeDisplay = display
-            uiController = GlassesUIController(display)
-            updateWearableUi("", "") // Initial UI render
-            startStream(session)
-        }.onFailure { error, _ ->
-            Timber.e("Failed to add Display capability: ${error.description}")
-            startStream(session)
+        if (activeCamera != null) return
+        
+        if (isDeviceDisplayCapable && activeDisplay == null) {
+            session.addDisplay(DisplayConfiguration()).onSuccess { display ->
+                activeDisplay = display
+                displayReady = false
+                uiController = GlassesUIController(display, activeDeviceType)
+                displayStateJob?.cancel()
+                displayStateJob = scope.launch {
+                    display.state.collect { state ->
+                        Timber.d("Display state changed: $state")
+                        if (state == com.meta.wearable.dat.display.types.DisplayState.STARTED) {
+                            displayReady = true
+                            updateWearableUi("", "")
+                        }
+                    }
+                }
+            }.onFailure { error, _ ->
+                Timber.e("Failed to add Display capability: ${error.description}")
+            }
         }
+        
+        startStream(session)
     }
 
     private var frameCollectionJob: Job? = null
@@ -241,25 +369,26 @@ class WearableStreamingService : Service() {
     private var frameIntervalMs = 1000L / 15L
 
     private fun startStream(session: DeviceSession) {
-        activeStream?.let { session.removeStream() }
-        val targetFps = 15
-        frameIntervalMs = 1000L / targetFps
-        val config = StreamConfiguration(VideoQuality.MEDIUM, targetFps, false)
-        session.addStream(config).onSuccess { stream ->
-            activeStream = stream
+        session.removeCamera()
+        val targetFps = 7
+        frameIntervalMs = 1000L // Cap at 1 FPS for network efficiency
+        val config = StreamConfiguration(VideoQuality.LOW, targetFps, false)
+        session.addCamera(config).onSuccess { camera ->
+            activeCamera = camera
+            val stream = camera.stream
             
             scope.launch {
                 stream.state.collect { state ->
                     Timber.d("Stream state changed: $state")
-                    when (state.name) {
-                        "STREAMING" -> {
+                    when (state) {
+                        StreamState.STREAMING -> {
                             startFrameCollection(stream)
                         }
-                        "PAUSED", "STOPPED", "CLOSED" -> {
+                        StreamState.PAUSED, StreamState.STOPPED, StreamState.CLOSED -> {
                             stopFrameCollection()
-                            if (state.name == "CLOSED") {
+                            if (state == StreamState.CLOSED) {
                                 Timber.i("Stream CLOSED.")
-                                activeStream = null
+                                activeCamera = null
                             }
                         }
                         else -> Unit
@@ -271,7 +400,7 @@ class WearableStreamingService : Service() {
                 Timber.e("Failed to start stream: ${error.description}")
             }
         }.onFailure { error, _ ->
-            Timber.e("Failed to add Stream capability: ${error.description}")
+            Timber.e("Failed to add Camera capability: ${error.description}")
         }
     }
 
@@ -281,7 +410,7 @@ class WearableStreamingService : Service() {
             stream.videoStream.collect { frame ->
                 if (isSessionPaused) return@collect
                 val now = System.currentTimeMillis()
-                if (now - lastFrameTimeMs >= frameIntervalMs) {
+                if (now - lastFrameTimeMs >= frameIntervalMs - 15) { // Subtracted 15ms tolerance for scheduling jitter
                     lastFrameTimeMs = now
                     val bytes = ByteArray(frame.buffer.remaining())
                     frame.buffer.get(bytes)
@@ -299,7 +428,7 @@ class WearableStreamingService : Service() {
     private var autoDismissJob: Job? = null
 
     fun clearDisplay() {
-        if (isSessionPaused) return
+        if (!isDeviceDisplayCapable || isSessionPaused || !displayReady) return
         autoDismissJob?.cancel()
         scope.launch {
             activeDisplay?.sendContent {
@@ -331,10 +460,16 @@ class WearableStreamingService : Service() {
         coverArtUrl: String? = null,
         isPlaying: Boolean
     ) {
-        if (isSessionPaused) return
+        if (!isDeviceDisplayCapable || isSessionPaused || !displayReady) return
         autoDismissJob?.cancel()
         playerJob?.cancel()
         playerJob = scope.launch {
+            // NOTE: coverArtUrl is not rendered on the glasses display.
+            // MWDAT flexBox does not support remote image URLs; the album title in `title`
+            // already identifies the track. Remove this note when the SDK adds image support.
+            if (!coverArtUrl.isNullOrBlank()) {
+                Timber.d("[WEARABLE] coverArtUrl not rendered on glasses display — MWDAT flexBox does not support remote images")
+            }
             uiController?.showMusicPlayerCard(title, subtitle, isPlaying) {
                 emitInteraction("play_pause")
             }
@@ -432,9 +567,13 @@ class WearableStreamingService : Service() {
     }
 
     override fun onDestroy() {
+        isShuttingDown = true
         super.onDestroy()
         stopAudioRecording()
         autoDismissJob?.cancel()
+        playerJob?.cancel()
+        displayStateJob?.cancel()
+        stopFrameCollection()
         instance = null
         _isServiceActive.value = false
         
@@ -443,7 +582,7 @@ class WearableStreamingService : Service() {
             if (session != null) {
                 try {
                     activeDisplay?.let { session.removeDisplay() }
-                    activeStream?.let { session.removeStream() }
+                    activeCamera?.let { session.removeCamera() }
                     session.stop()
                 } catch (e: Exception) {
                     Timber.e(e, "Error during Meta Wearable session cleanup")

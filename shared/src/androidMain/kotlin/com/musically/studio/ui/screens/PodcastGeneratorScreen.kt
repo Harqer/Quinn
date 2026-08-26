@@ -1,5 +1,6 @@
 /**
  * @AtomicLevel: Template/Page
+import androidx.compose.material3.MaterialTheme
  * @SemanticPurpose: Android Component for PodcastGeneratorScreen.kt
  */
 
@@ -12,6 +13,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -21,9 +23,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.musically.studio.ui.MainViewModel
 import com.musically.studio.ui.*
-import com.musically.studio.ui.components.molecules.AIMessageBubble
-import com.musically.studio.ui.components.molecules.UserMessageBubble
-import com.musically.studio.ui.components.organisms.PodcastInputBar
+import com.musically.studio.ui.components.feed.AIMessageBubble
+import com.musically.studio.ui.components.feed.UserMessageBubble
+import com.musically.studio.ui.components.media.PodcastInputBar
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -37,11 +39,11 @@ fun PodcastGeneratorScreen(
     val context = LocalContext.current
     
     // Lumina Synth Design System Colors
-    val surfaceColor = com.musically.studio.ui.theme.LocalMaveColorScheme.current.surfaceContainerHigh
-    val backgroundColor = com.musically.studio.ui.theme.LocalMaveColorScheme.current.background
-    val primaryElectricViolet = com.musically.studio.ui.theme.MavePurple500
-    val secondaryNeonCyan = com.musically.studio.ui.theme.MaveCyan500
-    val onSurfaceColor = com.musically.studio.ui.theme.LocalMaveColorScheme.current.onSurface
+    val surfaceColor = MaterialTheme.colorScheme.surfaceContainerHigh
+    val backgroundColor = MaterialTheme.colorScheme.background
+    val primaryElectricViolet = MaterialTheme.colorScheme.primary
+    val secondaryNeonCyan = MaterialTheme.colorScheme.secondary
+    val onSurfaceColor = MaterialTheme.colorScheme.onSurface
     
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
@@ -70,7 +72,7 @@ fun PodcastGeneratorScreen(
                 },
                 navigationIcon = {
                     Box(modifier = Modifier.padding(start = 16.dp)) {
-                        com.musically.studio.ui.components.atoms.UserAvatarButton(
+                        com.musically.studio.ui.components.auth.UserAvatarButton(
                             photoUrl = viewModel.getUserPhotoUrl(),
                             displayName = viewModel.getUserDisplayName(),
                             onClick = onNavigateToSettings
@@ -111,7 +113,7 @@ fun PodcastGeneratorScreen(
                 isRecording = isRecording,
                 onRecordToggle = onMicClick,
                 onSend = {
-                    viewModel.generatePodcast(promptText)
+                    viewModel.generateNarrativeSeries(promptText, "podcast")
                     promptText = ""
                 },
                 surfaceColor = surfaceColor,

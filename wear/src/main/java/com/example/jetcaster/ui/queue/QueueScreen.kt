@@ -24,7 +24,13 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+
+
+import android.widget.Toast
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.example.jetcaster.wear.R
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -43,6 +49,8 @@ import androidx.wear.compose.material3.AlertDialog
 import androidx.wear.compose.material3.ButtonDefaults
 import androidx.wear.compose.material3.ButtonGroup
 import androidx.wear.compose.material3.FilledIconButton
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.IconButtonShapes
 import androidx.wear.compose.material3.ListHeader
@@ -97,6 +105,7 @@ fun QueueScreen(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
     val columnState = rememberTransformingLazyColumnState()
     ScreenScaffold(
         scrollState = columnState,
@@ -116,13 +125,14 @@ fun QueueScreen(
 
             QueueScreenState.Loading -> QueueScreenLoaded(
                 episodeList = emptyList(),
-                onPlayButtonClick = { },
-                onPlayEpisodes = { },
-                onDeleteQueueEpisodes = { },
-                onEpisodeItemClick = { },
+                onPlayButtonClick = onPlayButtonClick,
+                onPlayEpisodes = onPlayEpisodes,
+                onDeleteQueueEpisodes = onDeleteQueueEpisodes,
+                onEpisodeItemClick = onEpisodeItemClick,
                 columnState = columnState,
                 contentPadding = contentPadding,
                 placeholderState = placeholderState,
+                playEnabled = false,
             )
 
             QueueScreenState.Empty -> QueueScreenEmpty(onDismiss)
@@ -141,6 +151,7 @@ fun QueueScreenLoaded(
     contentPadding: PaddingValues,
     placeholderState: PlaceholderState,
     modifier: Modifier = Modifier,
+    playEnabled: Boolean = true,
 ) {
     val transformationSpec = rememberTransformationSpec()
     TransformingLazyColumn(
@@ -161,7 +172,7 @@ fun QueueScreenLoaded(
                 transformation = SurfaceTransformation(transformationSpec),
             ) {
                 Text(
-                    text = "Stub",
+                    text = stringResource(R.string.loading),
                 )
             }
         }
@@ -176,12 +187,12 @@ fun QueueScreenLoaded(
                     .fillMaxWidth()
                     .padding(8.dp)
                     .transformedHeight(this, transformationSpec),
+                enabled = playEnabled,
             )
         }
         items(episodeList) { episode ->
             MediaContent(
                 episode = episode,
-                episodeArtworkPlaceholder = androidx.compose.ui.graphics.painter.ColorPainter(androidx.compose.ui.graphics.Color.Gray),
                 onItemClick = onEpisodeItemClick,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -198,8 +209,8 @@ fun QueueScreenEmpty(onDismiss: () -> Unit, modifier: Modifier = Modifier) {
     AlertDialog(
         visible = true,
         onDismissRequest = { onDismiss() },
-        title = { Text("Stub") },
-        text = { Text("Stub") },
+        title = { Text(stringResource(R.string.loading)) },
+        text = { Text(stringResource(R.string.loading)) },
         modifier = modifier,
     )
 }
@@ -238,8 +249,8 @@ fun ButtonsContent(
                 shapes = IconButtonShapes(MaterialTheme.shapes.medium),
             ) {
                 Icon(
-                    painter = androidx.compose.ui.graphics.painter.ColorPainter(androidx.compose.ui.graphics.Color.Gray),
-                    contentDescription = "Stub",
+                    imageVector = Icons.Default.PlayArrow,
+                    contentDescription = stringResource(R.string.loading),
                 )
             }
             FilledIconButton(
@@ -252,9 +263,8 @@ fun ButtonsContent(
                 enabled = enabled,
             ) {
                 Icon(
-                    painter = androidx.compose.ui.graphics.painter.ColorPainter(androidx.compose.ui.graphics.Color.Gray),
-                    contentDescription =
-                        "Stub",
+                    imageVector = Icons.Default.Close,
+                    contentDescription = stringResource(R.string.loading),
                 )
             }
         }
@@ -271,13 +281,14 @@ fun QueueScreenLoadedPreview(
     val columnState = rememberTransformingLazyColumnState()
     QueueScreenLoaded(
         episodeList = listOf(episode),
-        onPlayButtonClick = { },
-        onPlayEpisodes = { },
-        onDeleteQueueEpisodes = { },
-        onEpisodeItemClick = { },
+        onPlayButtonClick = {},
+        onPlayEpisodes = {},
+        onDeleteQueueEpisodes = {},
+        onEpisodeItemClick = {},
         columnState = columnState,
         contentPadding = PaddingValues(),
         placeholderState = rememberPlaceholderState(isVisible = false),
+        playEnabled = false,
     )
 }
 
@@ -285,5 +296,6 @@ fun QueueScreenLoadedPreview(
 @WearPreviewFontScales
 @Composable
 fun QueueScreenEmptyPreview() {
+    val context = androidx.compose.ui.platform.LocalContext.current
     QueueScreenEmpty(onDismiss = {})
 }

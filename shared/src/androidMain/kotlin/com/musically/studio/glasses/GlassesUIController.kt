@@ -10,11 +10,31 @@ import com.meta.wearable.dat.display.views.IconStyle
 
 import timber.log.Timber
 
+import com.meta.wearable.dat.core.types.DeviceType
+
 /**
  * Controller for managing the UI displayed on the Meta Wearables glasses.
  * Adheres to the AGENTS.md rule: exactly one root view (flexBox or video) per sendContent.
  */
-class GlassesUIController(private val display: Display) {
+class GlassesUIController(
+    private val display: Display,
+    private val deviceType: DeviceType?
+) {
+
+    // Helper to determine optimal padding/gap based on the hardware
+    private val defaultPadding: Int
+        get() = when (deviceType) {
+            DeviceType.RAYBAN_META -> 16
+            DeviceType.META_GLASSES -> 24
+            else -> 16
+        }
+
+    private val defaultGap: Int
+        get() = when (deviceType) {
+            DeviceType.RAYBAN_META -> 8
+            DeviceType.META_GLASSES -> 12
+            else -> 8
+        }
 
     /**
      * Shows a status card on the glasses while the AI is listening or generating.
@@ -22,8 +42,8 @@ class GlassesUIController(private val display: Display) {
     suspend fun showStatusCard(status: String, description: String, iconName: IconName = IconName.GEAR, onClick: (() -> Unit)? = null) {
         display.sendContent {
             flexBox(
-                gap = 12,
-                padding = 24,
+                gap = defaultGap,
+                padding = defaultPadding,
                 background = FlexBoxBackground.CARD,
                 onClick = onClick ?: { Timber.d("GlassesUIController: Status card clicked") }
             ) {
@@ -39,8 +59,8 @@ class GlassesUIController(private val display: Display) {
     suspend fun showMusicPlayerCard(title: String, subtitle: String? = null, isPlaying: Boolean = false, onClick: (() -> Unit)? = null) {
         display.sendContent {
             flexBox(
-                gap = 8,
-                padding = 16,
+                gap = defaultGap,
+                padding = defaultPadding,
                 background = FlexBoxBackground.CARD,
                 onClick = onClick ?: { Timber.d("GlassesUIController: Music player card clicked") }
             ) {
@@ -71,8 +91,8 @@ class GlassesUIController(private val display: Display) {
     suspend fun showTrackCompleteCard(trackName: String, onPlayClick: () -> Unit, onRemixClick: () -> Unit) {
         display.sendContent {
             flexBox(
-                gap = 12,
-                padding = 24,
+                gap = defaultGap,
+                padding = defaultPadding,
                 background = FlexBoxBackground.CARD,
                 onClick = { Timber.d("GlassesUIController: Track complete card body clicked") }
             ) {
@@ -82,7 +102,7 @@ class GlassesUIController(private val display: Display) {
                 button(
                     label = "Play",
                     style = ButtonStyle.PRIMARY,
-                    iconName = IconName.CHECKMARK,
+                    iconName = IconName.MUSIC_NOTE,
                     onClick = onPlayClick
                 )
                 

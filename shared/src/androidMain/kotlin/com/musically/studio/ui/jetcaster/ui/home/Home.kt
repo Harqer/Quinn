@@ -45,11 +45,17 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -89,6 +95,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import android.app.Activity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -96,6 +104,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.window.core.layout.WindowSizeClass
+import com.meta.wearable.dat.core.Wearables
 import com.musically.studio.ui.jetcaster.core.model.EpisodeInfo
 import com.musically.studio.ui.jetcaster.core.model.FilterableCategoriesModel
 import com.musically.studio.ui.jetcaster.core.model.LibraryInfo
@@ -180,14 +189,26 @@ private fun getExcludedVerticalBounds(posture: Posture, hingePolicy: HingePolicy
 }
 
 @Composable
-fun MainScreen(windowSizeClass: WindowSizeClass, navigateToPlayer: (EpisodeInfo) -> Unit, viewModel: HomeViewModel) {
+fun MainScreen(
+    windowSizeClass: WindowSizeClass, 
+    navigateToPlayer: (EpisodeInfo) -> Unit, 
+    navigateToSettings: () -> Unit = {},
+    navigateToChat: () -> Unit = {},
+    viewModel: HomeViewModel
+) {
     val homeScreenUiState by viewModel.state.collectAsStateWithLifecycle()
     val uiState = homeScreenUiState
     Box {
+        val context = LocalContext.current
         HomeScreenReady(
             uiState = uiState,
             windowSizeClass = windowSizeClass,
             navigateToPlayer = navigateToPlayer,
+            navigateToSettings = navigateToSettings,
+            navigateToChat = navigateToChat,
+            onWearablesClick = { 
+                (context as? Activity)?.let { Wearables.startRegistration(it) }
+            },
             viewModel = viewModel,
         )
 
@@ -222,6 +243,9 @@ private fun HomeScreenReady(
     uiState: HomeScreenUiState,
     windowSizeClass: WindowSizeClass,
     navigateToPlayer: (EpisodeInfo) -> Unit,
+    navigateToSettings: () -> Unit,
+    navigateToChat: () -> Unit,
+    onWearablesClick: () -> Unit,
     viewModel: HomeViewModel,
 ) {
     val navigator = rememberSupportingPaneScaffoldNavigator<String>(
@@ -256,6 +280,9 @@ private fun HomeScreenReady(
                         }
                     },
                     navigateToPlayer = navigateToPlayer,
+                    navigateToSettings = navigateToSettings,
+                    navigateToChat = navigateToChat,
+                    onWearablesClick = onWearablesClick,
                     modifier = Modifier.fillMaxSize(),
                     onSearch = { viewModel.searchPodcasts(it) }
                 )
@@ -291,7 +318,13 @@ private fun HomeScreenReady(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun HomeAppBar(isExpanded: Boolean, onSearch: (String) -> Unit, modifier: Modifier = Modifier) {
+private fun HomeAppBar(
+    isExpanded: Boolean, 
+    onSearch: (String) -> Unit, 
+    onSettingsClick: () -> Unit,
+    onWearablesClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     var queryText by remember { mutableStateOf("") }
     var expanded by remember { mutableStateOf(false) }
     Row(
@@ -323,10 +356,20 @@ private fun HomeAppBar(isExpanded: Boolean, onSearch: (String) -> Unit, modifier
                         )
                     },
                     trailingIcon = {
-                        Icon(
-                            painterResource(id = R.drawable.ic_account_circle),
-                            contentDescription = stringResource(R.string.cd_account),
-                        )
+                        Row {
+                            IconButton(onClick = onWearablesClick) {
+                                Icon(
+                                    imageVector = Icons.Default.Build,
+                                    contentDescription = "Connect Smart Glasses",
+                                )
+                            }
+                            IconButton(onClick = onSettingsClick) {
+                                Icon(
+                                    painterResource(id = R.drawable.ic_account_circle),
+                                    contentDescription = stringResource(R.string.cd_account),
+                                )
+                            }
+                        }
                     },
                     interactionSource = null,
                     modifier = if (isExpanded) Modifier.fillMaxWidth() else Modifier,
@@ -366,6 +409,9 @@ private fun HomeScreen(
     onHomeAction: (HomeAction) -> Unit,
     navigateToPodcastDetails: (PodcastInfo) -> Unit,
     navigateToPlayer: (EpisodeInfo) -> Unit,
+    navigateToSettings: () -> Unit,
+    navigateToChat: () -> Unit,
+    onWearablesClick: () -> Unit,
     modifier: Modifier = Modifier,
     onSearch: (String) -> Unit = {},
 ) {
@@ -387,6 +433,8 @@ private fun HomeScreen(
                     HomeAppBar(
                         isExpanded = isHomeAppBarExpanded,
                         onSearch = onSearch,
+                        onSettingsClick = navigateToSettings,
+                        onWearablesClick = onWearablesClick,
                         modifier = Modifier.fillMaxWidth(),
                     )
                     if (isLoading) {
@@ -396,6 +444,14 @@ private fun HomeScreen(
                                 .padding(horizontal = 16.dp),
                         )
                     }
+                }
+            },
+            floatingActionButton = {
+                FloatingActionButton(onClick = navigateToChat) {
+                    Icon(
+                        imageVector = Icons.Default.Email,
+                        contentDescription = "Chat"
+                    )
                 }
             },
             snackbarHost = {

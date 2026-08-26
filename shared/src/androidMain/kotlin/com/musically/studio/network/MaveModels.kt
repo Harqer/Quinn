@@ -1,87 +1,143 @@
 package com.musically.studio.network
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerialName
 
+@Serializable
 data class MaveArtist(
-    @SerializedName("id") val id: String,
-    @SerializedName("name") val name: String
+    @SerialName("id") val id: String,
+    @SerialName("name") val name: String
 )
 
+@Serializable
 data class MaveImage(
-    @SerializedName("url") val url: String,
-    @SerializedName("height") val height: Int? = null,
-    @SerializedName("width") val width: Int? = null
+    @SerialName("url") val url: String,
+    @SerialName("height") val height: Int? = null,
+    @SerialName("width") val width: Int? = null
 )
 
+@Serializable
 data class MaveAlbum(
-    @SerializedName("id") val id: String,
-    @SerializedName("name") val name: String,
-    @SerializedName("artists") val artists: List<MaveArtist>? = null,
-    @SerializedName("images") val images: List<MaveImage>,
-    @SerializedName("description") val description: String? = null,
-    @SerializedName("likes") val likes: Int = 0,
-    @SerializedName("durationMs") val durationMs: Long = 0L
+    @SerialName("id") val id: String,
+    @SerialName("name") val name: String,
+    @SerialName("artists") val artists: List<MaveArtist>? = null,
+    @SerialName("images") val images: List<MaveImage>,
+    @SerialName("description") val description: String? = null,
+    @SerialName("likes") val likes: Int = 0,
+    @SerialName("durationMs") val durationMs: Long = 0L
 )
 
+@Serializable
 data class MaveLyricLine(
-    @SerializedName("text") val text: String,
-    @SerializedName("startMs") val startMs: Long,
-    @SerializedName("endMs") val endMs: Long
+    @SerialName("text") val text: String,
+    @SerialName("startMs") val startMs: Long,
+    @SerialName("endMs") val endMs: Long
 )
 
+@Serializable
+data class MaveHomeSection(
+    val id: String,
+    val title: String,
+    val type: String
+)
+
+@Serializable
+data class MaveUser(
+    val displayName: String? = null,
+    val avatarUrl: String? = null
+)
+
+@Serializable
+data class UserSettings(
+    val id: String = "",
+    val isPremium: Boolean = false,
+    val theme: String = "system",
+    val parentalControlsEnabled: Boolean = false,
+    val notificationsEnabled: Boolean = true,
+    val appsDevicesEnabled: Boolean = true,
+    val offlineMode: Boolean = false,
+    val allowAiAnalysis: Boolean = true,
+    val user: MaveUser? = null
+)
+
+@Serializable
+data class PaymentHistoriesItem(
+    val id: String = "",
+    val createdAt: String = "",
+    val amount: Int = 0,
+    val status: String = "completed"
+)
+
+@Serializable
 data class MaveTrack(
-    @SerializedName("id") val id: String,
-    @SerializedName("name") val name: String,
-    @SerializedName("artists") val artists: List<MaveArtist>,
-    @SerializedName("album") val album: MaveAlbum,
-    @SerializedName("userId") val userId: String? = null, // Mave Creator UID if community track
-    @SerializedName("durationMs") val durationMs: Long = 0L,
-    @SerializedName("videoUrl") val videoUrl: String? = null,
-    @SerializedName("audioUrl") val audioUrl: String? = null,
-    @SerializedName("lyrics") val lyrics: List<MaveLyricLine>? = null,
-    @SerializedName("prompt") val prompt: String? = null
+    @SerialName("id") val id: String,
+    @SerialName("name") val name: String,
+    @SerialName("artists") val artists: List<MaveArtist>,
+    @SerialName("album") val album: MaveAlbum,
+    @SerialName("userId") val userId: String? = null, // Mave Creator UID if community track
+    @SerialName("durationMs") val durationMs: Long = 0L,
+    @SerialName("videoUrl") val videoUrl: String? = null,
+    @SerialName("audioUrl") val audioUrl: String? = null,
+    @SerialName("lyrics") val lyrics: List<MaveLyricLine>? = null,
+    @SerialName("prompt") val prompt: String? = null
 )
 
+@Serializable
 data class MaveTrackItem(
-    @SerializedName("track") val track: MaveTrack
+    @SerialName("track") val track: MaveTrack
 )
 
+@Serializable
 data class MaveTracksResponse(
-    @SerializedName("items") val items: List<MaveTrackItem>
+    @SerialName("items") val items: List<MaveTrackItem>
 )
 
+@Serializable
 data class MavePlaylist(
-    @SerializedName("id") val id: String,
-    @SerializedName("name") val name: String,
-    @SerializedName("coverUrl") val coverUrl: String?,
-    @SerializedName("creator") val creator: String? = null,
-    @SerializedName("tracks") val tracks: List<MaveTrack> = emptyList(),
-    @SerializedName("likes") val likes: Int = 0,
-    @SerializedName("durationMs") val durationMs: Long = 0L,
-    @SerializedName("description") val description: String? = null
+    @SerialName("id") val id: String,
+    @SerialName("name") val name: String,
+    @SerialName("coverUrl") val coverUrl: String?,
+    @SerialName("creator") val creator: String? = null,
+    @SerialName("tracks") val tracks: List<MaveTrack> = emptyList(),
+    @SerialName("likes") val likes: Int = 0,
+    @SerialName("durationMs") val durationMs: Long = 0L,
+    @SerialName("description") val description: String? = null
 )
 
+@Serializable
 data class MaveCategory(
-    @SerializedName("id") val id: String,
-    @SerializedName("name") val name: String,
-    @SerializedName("colorHex") val colorHex: String?,
-    @SerializedName("imageUrl") val imageUrl: String?
+    @SerialName("id") val id: String,
+    @SerialName("name") val name: String,
+    @SerialName("colorHex") val colorHex: String?,
+    @SerialName("imageUrl") val imageUrl: String?
 )
 
+@Serializable
 data class MavePodcast(
-    @SerializedName("id") val id: String,
-    @SerializedName("name") val name: String,
-    @SerializedName("publisher") val publisher: String,
-    @SerializedName("imageUrl") val imageUrl: String?,
-    @SerializedName("description") val description: String?
+    @SerialName("id") val id: String,
+    @SerialName("name") val name: String,
+    @SerialName("publisher") val publisher: String,
+    @SerialName("imageUrl") val imageUrl: String?,
+    @SerialName("description") val description: String?
 )
 
+@Serializable
 data class MaveAudiobook(
-    @SerializedName("id") val id: String,
-    @SerializedName("title") val title: String,
-    @SerializedName("author") val author: String,
-    @SerializedName("narrator") val narrator: String?,
-    @SerializedName("imageUrl") val imageUrl: String?,
-    @SerializedName("duration") val duration: Int?,
-    @SerializedName("audioUrl") val audioUrl: String?
+    @SerialName("id") val id: String,
+    @SerialName("title") val title: String,
+    @SerialName("author") val author: String,
+    @SerialName("narrator") val narrator: String?,
+    @SerialName("imageUrl") val imageUrl: String?,
+    @SerialName("duration") val duration: Int?,
+    @SerialName("audioUrl") val audioUrl: String?
+)
+
+@Serializable
+data class MaveEpisode(
+    @SerialName("id") val id: String,
+    @SerialName("title") val title: String,
+    @SerialName("description") val description: String?,
+    @SerialName("durationMs") val durationMs: Long,
+    @SerialName("audioUrl") val audioUrl: String?,
+    @SerialName("show") val show: MavePodcast
 )

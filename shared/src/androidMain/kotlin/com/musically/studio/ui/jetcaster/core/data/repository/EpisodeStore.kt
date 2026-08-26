@@ -31,15 +31,15 @@ class RealEpisodeStore @Inject constructor(
                 uri = episodeData.id,
                 title = episodeData.title,
                 summary = episodeData.description ?: "",
-                duration = Duration.ofMillis(episodeData.durationMs.toLong()),
+                duration = Duration.ofMillis(episodeData.durationMs),
                 published = OffsetDateTime.now(),
                 mediaUrls = listOfNotNull(episodeData.audioUrl)
             )
             val podcastInfo = PodcastInfo(
                 uri = episodeData.show.id,
-                title = episodeData.show.title,
-                author = "Lyria Audio Studio",
-                imageUrl = episodeData.show.coverUrl ?: ""
+                title = episodeData.show.name,
+                author = episodeData.show.publisher,
+                imageUrl = episodeData.show.imageUrl ?: ""
             )
             emit(PodcastToEpisodeInfo(episode = epInfo, podcast = podcastInfo))
         } else {

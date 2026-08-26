@@ -332,7 +332,7 @@ query ListFaqItems @auth(level: PUBLIC) {
 }
 
 query ListAIPresets @auth(level: PUBLIC) {
-  aIPresets(where: { isActive: { eq: true } }) {
+  aiPresets(where: { isActive: { eq: true } }) {
     id
     name
     promptFragment
@@ -449,6 +449,33 @@ query GetMusicVideoForTrack($trackId: String!) @auth(level: PUBLIC) {
     videoUrl
     promptUsed
     motionPreset
+    createdAt
+  }
+}
+
+query GetLatestEpisodes @auth(level: PUBLIC) {
+  episodes(orderBy: [{ publishDate: DESC }], limit: 10) {
+    id
+    title
+    description
+    publishDate
+    durationMs
+    audioUrl
+    coverUrl
+    show {
+      id
+      title
+      publisher
+      coverUrl
+    }
+  }
+}
+
+query ListChatMessages($userId: String!) @auth(level: USER) {
+  chatMessages(where: { user: { uid: { eq: $userId } } }, orderBy: [{ createdAt: ASC }]) {
+    id
+    sender
+    text
     createdAt
   }
 }

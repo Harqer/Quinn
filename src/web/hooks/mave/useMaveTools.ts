@@ -4,6 +4,7 @@ import { logger } from "../../lib/logger";
 import { getFunctions, httpsCallable } from 'firebase/functions';
 import { useMaveAuth } from './useMaveAuth';
 import { musicService } from '../../services/MusicService';
+import { supabase } from '../../lib/supabase';
 
 export function useMaveTools(
   setMessages: React.Dispatch<React.SetStateAction<MaveMessage[]>>,
@@ -139,17 +140,17 @@ export function useMaveTools(
         case 'generate_video': {
           const responseId = Date.now().toString();
           setMessages(prev => [{ id: responseId, text: 'Generating your music video...', sender: 'mave' as const }, ...prev].slice(0, 15));
-          const res = await fetch(`${baseUrl}/api/music/video`, {
-            method: 'POST', headers,
-            body: JSON.stringify({ prompt: toolCall.args?.prompt })
+          const { data, error } = await supabase.functions.invoke('generate-video', {
+            body: { prompt: toolCall.args?.prompt },
+            headers: authToken ? { Authorization: `Bearer ${authToken}` } : undefined
           });
-          const data = await res.json();
-          if (data.url) {
-            setVideoMotionUrl(data.url);
-            setMessages(prev => prev.map(m => m.id === responseId ? { ...m, text: 'Your music video is ready!', videoUrl: data.url, type: 'video' } : m));
-          } else {
-            throw new Error(data.error || 'Video generation failed');
+          
+          if (error || !data?.url) {
+            throw new Error(data?.error || error?.message || 'Video generation failed');
           }
+          
+          setVideoMotionUrl(data.url);
+          setMessages(prev => prev.map(m => m.id === responseId ? { ...m, text: 'Your music video is ready!', videoUrl: data.url, type: 'video' } : m));
           break;
         }
 

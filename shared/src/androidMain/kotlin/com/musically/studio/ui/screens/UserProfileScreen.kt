@@ -4,6 +4,8 @@
  */
 
 package com.musically.studio.ui.screens
+import com.musically.studio.ui.components.feed.profileHeader
+import com.musically.studio.ui.components.media.userSongsSection
 import androidx.compose.material3.MaterialTheme
 
 import androidx.compose.foundation.layout.*
@@ -18,12 +20,10 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.musically.studio.ui.AccountDeletionState
 import com.musically.studio.ui.*
-import com.musically.studio.ui.components.organisms.DeleteAccountDialog
-import com.musically.studio.ui.components.organisms.SignOutDialog
-import com.musically.studio.ui.components.organisms.UserProfileTopBar
-import com.musically.studio.ui.components.organisms.UserAccountActions
-import com.musically.studio.ui.components.organisms.profileHeader
-import com.musically.studio.ui.components.organisms.userSongsSection
+import com.musically.studio.ui.components.auth.DeleteAccountDialog
+import com.musically.studio.ui.components.auth.SignOutDialog
+import com.musically.studio.ui.components.feed.UserProfileTopBar
+import com.musically.studio.ui.components.auth.UserAccountActions
 import timber.log.Timber
 
 @OptIn(ExperimentalMaterial3Api::class)

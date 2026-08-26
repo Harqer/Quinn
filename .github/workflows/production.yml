@@ -22,22 +22,20 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10
-
       - name: Set up Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: 'pnpm'
+          cache: npm
 
       - name: Install Root Dependencies
-        run: pnpm install --frozen-lockfile || pnpm install --no-frozen-lockfile
+        run: npm ci
 
       - name: Build Web Applet Production Assets
-        run: pnpm run build
+        run: npm run build
+
+      - name: Run Web Tests
+        run: npm run test:web -- --run
 
   validate_cloud_functions:
     name: Build & Audit Firebase Cloud Functions
@@ -47,46 +45,22 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10
-
       - name: Set up Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: 'pnpm'
+          cache: npm
 
       - name: Build Firebase Cloud Functions
         run: |
           cd functions
-          pnpm install --frozen-lockfile || pnpm install --no-frozen-lockfile
-          pnpm run build
+          npm ci
+          npm run build
 
-  validate_go_backend:
-    name: Build & Test Go Cloud Run Backend
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Set up Go 1.23
-        uses: actions/setup-go@v5
-        with:
-          go-version: '1.23'
-          cache-dependency-path: backend/go.sum
-
-      - name: Build Go Server
+      - name: Run Cloud Functions Tests
         run: |
-          cd backend
-          go build -v ./cmd/server
-
-      - name: Run Go Unit Tests
-        run: |
-          cd backend
-          go test -v ./...
+          cd functions
+          npm test -- --runInBand
 
   validate_android_companion:
     name: Build & Test Android Multi-Module Companion

@@ -16,5 +16,5 @@ data class AudioDevice(
 )
 
 enum class DeviceType {
-    PHONE, LAPTOP, CAST, SPEAKER, BLUETOOTH
+    PHONE, LAPTOP, CAST, SPEAKER, BLUETOOTH, SMART_GLASSES
 }

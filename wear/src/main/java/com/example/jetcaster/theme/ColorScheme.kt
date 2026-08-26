@@ -18,60 +18,50 @@ package com.example.jetcaster.theme
 
 import androidx.compose.ui.graphics.Color
 import androidx.wear.compose.material3.ColorScheme
-import com.musically.studio.ui.theme.MaveBackground
-import com.musically.studio.ui.theme.MaveBrand
-import com.musically.studio.ui.theme.MaveBlueGray200
-import com.musically.studio.ui.theme.MaveBlueGray400
-import com.musically.studio.ui.theme.MaveError
-import com.musically.studio.ui.theme.MaveGreenLight
-import com.musically.studio.ui.theme.MaveOnSurface
-import com.musically.studio.ui.theme.MaveOnSurfaceVariant
-import com.musically.studio.ui.theme.MavePrimary
-import com.musically.studio.ui.theme.MaveSurface
-import com.musically.studio.ui.theme.MaveSurfaceContainer
-import com.musically.studio.ui.theme.MaveSurfaceVariant2
-import com.musically.studio.ui.theme.MaveSurfaceVariant3
-import com.musically.studio.ui.theme.MaveSurfaceVariant4
+import com.musically.studio.ui.theme.backgroundDark
+import com.musically.studio.ui.theme.primaryDark
+import com.musically.studio.ui.theme.secondaryDark
+import com.musically.studio.ui.theme.secondaryContainerDark
+import com.musically.studio.ui.theme.tertiaryDark
+import com.musically.studio.ui.theme.tertiaryContainerDark
+import com.musically.studio.ui.theme.errorDark
+import com.musically.studio.ui.theme.onBackgroundDark
+import com.musically.studio.ui.theme.onSurfaceDark
+import com.musically.studio.ui.theme.onSurfaceVariantDark
+import com.musically.studio.ui.theme.surfaceContainerDark
+import com.musically.studio.ui.theme.surfaceDark
+import com.musically.studio.ui.theme.surfaceContainerHighDark
+import com.musically.studio.ui.theme.outlineDark
+import com.musically.studio.ui.theme.outlineVariantDark
 
 /**
- * Wear OS color scheme using Mave semantic brand tokens.
- *
- * No hardcoded RGB values — every slot maps to a named Mave token.
- *
- * Token mapping:
- *   primary / primaryDim  → MavePrimary     (#53E076)
- *   background            → MaveBackground  (#121212)
- *   surfaceContainer      → MaveSurfaceContainer (#282828)
- *   onSurface             → MaveOnSurface   (#FFFFFF)
- *   onSurfaceVariant      → MaveOnSurfaceVariant (#B3B3B3)
- *   secondary             → MaveBrand       (#1DB954)  — Spotify-green accent
- *   tertiary              → MaveBlueGray200            — neutral highlight
+ * Wear OS color scheme using new semantic brand tokens.
  */
 internal val wearColorPalette: ColorScheme = ColorScheme(
-    primary = MavePrimary,
-    primaryDim = MaveBrand,
-    onPrimary = MaveBackground,
-    primaryContainer = MaveSurfaceContainer,
-    onPrimaryContainer = MavePrimary,
-    secondary = MaveBrand,
-    secondaryDim = MaveBrand,
-    onSecondary = MaveBackground,
-    secondaryContainer = MaveSurfaceVariant2,
-    onSecondaryContainer = MaveGreenLight,
-    tertiary = MaveBlueGray200,
-    onTertiary = MaveBackground,
-    tertiaryContainer = MaveSurfaceVariant4,
-    error = MaveError,
+    primary = primaryDark,
+    primaryDim = primaryDark,
+    onPrimary = backgroundDark,
+    primaryContainer = surfaceContainerDark,
+    onPrimaryContainer = primaryDark,
+    secondary = secondaryDark,
+    secondaryDim = secondaryDark,
+    onSecondary = backgroundDark,
+    secondaryContainer = secondaryContainerDark,
+    onSecondaryContainer = secondaryDark,
+    tertiary = tertiaryDark,
+    onTertiary = backgroundDark,
+    tertiaryContainer = tertiaryContainerDark,
+    error = errorDark,
     onError = Color(0xFF690005),
     errorContainer = Color(0xFF93000A),
     onErrorContainer = Color(0xFFFFDAD6),
-    background = MaveBackground,
-    onBackground = MaveOnSurface,
-    onSurface = MaveOnSurface,
-    onSurfaceVariant = MaveOnSurfaceVariant,
-    surfaceContainer = MaveSurfaceContainer,
-    surfaceContainerLow = MaveSurface,
-    surfaceContainerHigh = MaveSurfaceVariant3,
-    outline = MaveSurfaceVariant3,
-    outlineVariant = MaveSurfaceContainer,
+    background = backgroundDark,
+    onBackground = onBackgroundDark,
+    onSurface = onSurfaceDark,
+    onSurfaceVariant = onSurfaceVariantDark,
+    surfaceContainer = surfaceContainerDark,
+    surfaceContainerLow = surfaceDark,
+    surfaceContainerHigh = surfaceContainerHighDark,
+    outline = outlineDark,
+    outlineVariant = outlineVariantDark,
 )

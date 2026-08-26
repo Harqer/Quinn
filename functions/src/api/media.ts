@@ -1,14 +1,10 @@
 import * as logger from "firebase-functions/logger";
 import { onCall, HttpsError } from "firebase-functions/v2/https";
 import { defineSecret } from "firebase-functions/params";
-import { checkFreeQuota } from "../auth";
-import { executeMutation } from "../dataconnect";
-import { getStorage } from "firebase-admin/storage";
+import { checkFreeQuota, checkGenerationRateLimit } from "../auth";
+import { saveGeneratedMedia, requireText } from "../storage";
 import { genkit } from "genkit";
 import { googleAI } from "@genkit-ai/googleai";
-import * as fs from "fs";
-import * as path from "path";
-import * as os from "os";
 
 const GEMINI_API_KEY = defineSecret("GEMINI_API_KEY");
 
@@ -24,17 +20,26 @@ export const generateVisualMedia = onCall(
       throw new HttpsError("unauthenticated", "The function must be called while authenticated.");
     }
 
+    const { preset, intent } = request.data || {};
+    let prompt: string;
+    if (typeof intent !== "string" || !["cover_art", "video_motion"].includes(intent)) {
+      throw new HttpsError("invalid-argument", "intent must be cover_art or video_motion.");
+    }
+    try {
+      prompt = requireText(preset || "album cover art", "preset", 1000);
+    } catch {
+      throw new HttpsError("invalid-argument", "preset must be a valid string.");
+    }
+    await checkGenerationRateLimit(request.auth.uid, "visual_media");
     await checkFreeQuota(request.auth.uid);
-
-    const { preset, intent } = request.data;
     
     const ai = genkit({
       plugins: [googleAI({ apiKey: GEMINI_API_KEY.value() })]
     });
     
     try {
-      const detailedPrompt = await import("../agents/imageGenAgent").then(m => m.buildExpertArtPrompt(GEMINI_API_KEY.value(), preset || "album cover art", preset));
-      logger.info(`Generated detailed prompt for ${preset}: ${detailedPrompt}`);
+      const detailedPrompt = await import("../agents/imageGenAgent").then(m => m.buildExpertArtPrompt(GEMINI_API_KEY.value(), prompt, undefined));
+      logger.info("Generated visual-media prompt", { intent });
 
       const response = await ai.generate({
         model: "googleai/imagen-3.0-generate-001",
@@ -58,38 +63,15 @@ export const generateVisualMedia = onCall(
         throw new Error("No image generated or unrecognized format");
       }
 
-      const imageBuffer = Buffer.from(base64Image, "base64");
-      const filename = `${Date.now()}.jpg`;
-      const tempFilePath = path.join(os.tmpdir(), filename);
-      fs.writeFileSync(tempFilePath, imageBuffer);
-      
-      const bucket = getStorage().bucket();
-      const destination = `visual-media/${request.auth.uid}/${filename}`;
-      await bucket.upload(tempFilePath, {
-        destination: destination,
-        metadata: {
-          contentType: 'image/jpeg',
-        }
-      });
-      
-      const fileRef = bucket.file(destination);
-      await fileRef.makePublic();
-      const publicUrl = fileRef.publicUrl();
-
-      await executeMutation("CreatePodcast", {
-        title: preset,
-        publisher: request.auth.uid,
-        description: detailedPrompt,
-        storyContext: publicUrl
-      });
+      const { url } = await saveGeneratedMedia(request.auth.uid, "cover", "jpg", "image/jpeg", Buffer.from(base64Image, "base64"));
 
       return {
-        url: publicUrl,
+        url,
         prompt_used: detailedPrompt
       };
-    } catch (err: any) {
+    } catch (err) {
       logger.error(err);
-      throw new HttpsError("internal", `Failed to generate visual media: ${err.message || err}`);
+      throw new HttpsError("internal", "Unable to generate visual media.");
     }
   }
 );

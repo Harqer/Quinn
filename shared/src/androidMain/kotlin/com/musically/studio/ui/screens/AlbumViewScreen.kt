@@ -5,6 +5,8 @@
 
 package com.musically.studio.ui.screens
 
+import androidx.compose.material3.MaterialTheme
+
 import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -36,8 +38,8 @@ import com.musically.studio.shared.R
 import com.musically.studio.network.MaveTrack
 import com.musically.studio.ui.MainViewModel
 import com.musically.studio.ui.*
-import com.musically.studio.ui.components.organisms.AlbumHeader
-import com.musically.studio.ui.components.molecules.AlbumTrackItem
+import com.musically.studio.ui.components.media.AlbumHeader
+import com.musically.studio.ui.components.media.AlbumTrackItem
 import com.musically.studio.ui.theme.FormFactorPreviews
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -76,7 +78,7 @@ fun AlbumViewScreen(
 
 
     Scaffold(
-        containerColor = com.musically.studio.ui.theme.MaveBackground,
+        containerColor = androidx.compose.material3.MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
                 title = {},
@@ -99,7 +101,7 @@ fun AlbumViewScreen(
                     .height(400.dp)
                     .background(
                         Brush.verticalGradient(
-                            colors = listOf(bgColor, com.musically.studio.ui.theme.MaveBackground)
+                            colors = listOf(bgColor, androidx.compose.material3.MaterialTheme.colorScheme.background)
                         )
                     )
             )

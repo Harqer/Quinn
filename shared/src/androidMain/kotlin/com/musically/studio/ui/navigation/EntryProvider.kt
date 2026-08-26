@@ -13,6 +13,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import io.github.jan.supabase.auth.auth
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -24,7 +26,7 @@ import com.musically.studio.ui.*
 import com.musically.studio.ui.screens.*
 import com.musically.studio.ui.screens.onboarding.*
 import androidx.navigation3.runtime.metadata
-import com.musically.studio.ui.components.organisms.EmptyPaneState
+import com.musically.studio.ui.components.core.EmptyPaneState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Chat
@@ -37,6 +39,8 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import timber.log.Timber
+import com.musically.studio.ui.components.core.NotFound404Card
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 fun maveEntryProvider(
@@ -189,7 +193,7 @@ fun maveEntryProvider(
                 session = session,
                 onAddInstrument = { jamViewModel.addLayer("Add $it") },
                 onEndJam = { navigator.goBack() },
-                localUserId = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.uid ?: "",
+                localUserId = viewModel.supabaseClient.auth.currentSessionOrNull()?.user?.id ?: "",
                 instruments = jamViewModel.instruments.collectAsStateWithLifecycle().value
             )
         }
@@ -224,7 +228,7 @@ fun maveEntryProvider(
                 isPlaying = session.currentTriviaState == com.musically.studio.network.TriviaState.PLAYING_AUDIO.name,
                 wasCorrect = session.lastGuessCorrect,
                 actualSong = session.lastActualSong,
-                localUserId = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.uid ?: ""
+                localUserId = viewModel.supabaseClient.auth.currentSessionOrNull()?.user?.id ?: ""
             )
         }
     }
@@ -278,6 +282,8 @@ fun maveEntryProvider(
             navigateToPlayer = { episode ->
                 navigator.navigate(Route.NowPlaying(episode.uri))
             },
+            navigateToSettings = { navigator.navigate(Route.Settings) },
+            navigateToChat = { navigator.navigate(Route.Chat) },
             viewModel = jetcasterViewModel
         )
     }
@@ -385,6 +391,8 @@ fun maveEntryProvider(
                     // we'll pass Route.Podcast and hope the navigation resolves or we'll add Route.NowPlaying(episode.uri)
                     navigator.navigate(Route.NowPlaying(episode.uri))
                 },
+                navigateToSettings = { navigator.navigate(Route.Settings) },
+                navigateToChat = { navigator.navigate(Route.Chat) },
                 viewModel = jetcasterViewModel
             )
         } else {
@@ -491,7 +499,7 @@ fun maveEntryProvider(
     }
 
     entry<Route.MfaVerification> {
-        val resolver = viewModel.mfaResolver
+        val resolver: Any? = null
         if (resolver != null) {
             com.musically.studio.ui.screens.onboarding.MfaVerificationScreen(
                 viewModel = viewModel,
@@ -593,7 +601,7 @@ fun maveEntryProvider(
     }
 
     entry<Route.NotFound> {
-        com.musically.studio.ui.components.organisms.NotFound404Card(
+        com.musically.studio.ui.components.core.NotFound404Card(
             onNavigateBack = { navigator.goBack() }
         )
     }

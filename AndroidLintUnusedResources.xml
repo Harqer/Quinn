@@ -1,0 +1,3473 @@
+<problems>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/res/values/strings.xml</file>
+  <line>4</line>
+  <module>Mave.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.google_web_client_id&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;google_web_client_id&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>27</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/res/values/strings.xml</file>
+  <line>7</line>
+  <module>Mave.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.auth_deep_link_url&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;auth_deep_link_url&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>25</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/res/values/themes.xml</file>
+  <line>9</line>
+  <module>Mave.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/res/values/themes.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.style.Theme_Mave_FirebaseAuth&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;Theme.Mave.FirebaseAuth&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>30</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/delete.xml</file>
+  <line>17</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/delete.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.delete&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;24dp&quot; android:heig...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>759</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/delete.xml</file>
+  <line>17</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/delete.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.delete&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;24dp&quot; android:heig...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>759</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/ic_home.xml</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/ic_home.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.ic_home&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;24dp&quot; andr...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>357</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/ic_home.xml</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/ic_home.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.ic_home&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;24dp&quot; andr...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>357</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/ic_info.xml</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/ic_info.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.ic_info&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;24dp&quot; andr...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>1019</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/ic_info.xml</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/ic_info.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.ic_info&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;24dp&quot; andr...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>1019</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/ic_person.xml</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/ic_person.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.ic_person&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;24dp&quot; andr...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>586</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/ic_person.xml</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/ic_person.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.ic_person&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;24dp&quot; andr...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>586</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/ic_remove.xml</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/ic_remove.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.ic_remove&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;24dp&quot; andr...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>317</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/ic_remove.xml</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/ic_remove.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.ic_remove&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;24dp&quot; andr...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>317</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/ic_settings.xml</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/ic_settings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.ic_settings&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;24dp&quot; andr...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>834</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/ic_settings.xml</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/ic_settings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.ic_settings&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;24dp&quot; andr...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>834</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/music.xml</file>
+  <line>17</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/music.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.music&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;24dp&quot; android:heig...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>471</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/music.xml</file>
+  <line>17</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/music.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.music&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;24dp&quot; android:heig...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>471</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/new_releases.xml</file>
+  <line>2</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/new_releases.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.new_releases&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;48dp&quot; android:heig...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>851</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/new_releases.xml</file>
+  <line>2</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/new_releases.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.new_releases&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;48dp&quot; android:heig...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>851</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/outline_pause_24.xml</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/outline_pause_24.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.outline_pause_24&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:height=&quot;24dp&quot; android:tin...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>531</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/outline_pause_24.xml</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/outline_pause_24.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.outline_pause_24&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:height=&quot;24dp&quot; android:tin...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>531</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/outline_pause_24.xml</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/outline_pause_24.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.outline_pause_24&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:height=&quot;24dp&quot; android:tin...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>531</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/outline_play_arrow_24.xml</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/outline_play_arrow_24.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.outline_play_arrow_24&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:height=&quot;24dp&quot; android:vi...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>362</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/outline_play_arrow_24.xml</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/outline_play_arrow_24.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.outline_play_arrow_24&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:height=&quot;24dp&quot; android:vi...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>362</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/outline_play_arrow_24.xml</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/outline_play_arrow_24.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.outline_play_arrow_24&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:height=&quot;24dp&quot; android:vi...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>362</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/outline_skip_next_24.xml</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/outline_skip_next_24.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.outline_skip_next_24&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:height=&quot;24dp&quot; android:tin...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>425</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/outline_skip_next_24.xml</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/outline_skip_next_24.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.outline_skip_next_24&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:height=&quot;24dp&quot; android:tin...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>425</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/outline_skip_next_24.xml</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/outline_skip_next_24.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.outline_skip_next_24&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:height=&quot;24dp&quot; android:tin...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>425</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/play.xml</file>
+  <line>17</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/play.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.play&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;24dp&quot; android:heig...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>381</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/play.xml</file>
+  <line>17</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/play.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.play&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;24dp&quot; android:heig...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>381</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/podcast.xml</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/podcast.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.podcast&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;48dp&quot; android:heig...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>1111</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/podcast.xml</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/podcast.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.podcast&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;48dp&quot; android:heig...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>1111</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/refresh.xml</file>
+  <line>2</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/refresh.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.refresh&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;24dp&quot; android:heig...</highlighted_element>
+  <language>XML</language>
+  <offset>4</offset>
+  <length>623</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/refresh.xml</file>
+  <line>2</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/refresh.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.refresh&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;24dp&quot; android:heig...</highlighted_element>
+  <language>XML</language>
+  <offset>4</offset>
+  <length>623</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/speed_15x.xml</file>
+  <line>2</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/speed_15x.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.speed_15x&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;48dp&quot; android:heig...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>621</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/speed_15x.xml</file>
+  <line>2</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/speed_15x.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.speed_15x&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;48dp&quot; android:heig...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>621</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/speed_1x.xml</file>
+  <line>2</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/speed_1x.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.speed_1x&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;48dp&quot; android:heig...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>452</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/speed_1x.xml</file>
+  <line>2</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/speed_1x.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.speed_1x&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;48dp&quot; android:heig...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>452</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/speed_2x.xml</file>
+  <line>2</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/speed_2x.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.speed_2x&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;48dp&quot; android:heig...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>692</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/speed_2x.xml</file>
+  <line>2</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/speed_2x.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.speed_2x&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;48dp&quot; android:heig...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>692</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/splashscreen.xml</file>
+  <line>15</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/splashscreen.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.splashscreen&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;layer-list xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;&gt; &lt;item android:wi...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>289</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/up_next.xml</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/up_next.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.up_next&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;48dp&quot; android:heig...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>446</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/up_next.xml</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/up_next.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.up_next&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;48dp&quot; android:heig...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>446</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview.png</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview.png" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.widget_preview&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element />
+  <language />
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview.png</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview.png" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.widget_preview&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element />
+  <language />
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview.png</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview.png" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.widget_preview&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element />
+  <language />
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview_image_shape.xml</file>
+  <line>17</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview_image_shape.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.widget_preview_image_shape&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;shape xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:shape=&quot;rectangle&quot;&gt; ...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>142</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview_image_shape.xml</file>
+  <line>17</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview_image_shape.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.widget_preview_image_shape&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;shape xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:shape=&quot;rectangle&quot;&gt; ...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>142</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview_image_shape.xml</file>
+  <line>17</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview_image_shape.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.widget_preview_image_shape&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;shape xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:shape=&quot;rectangle&quot;&gt; ...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>142</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview_thumbnail.png</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview_thumbnail.png" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.widget_preview_thumbnail&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element />
+  <language />
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview_thumbnail.png</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview_thumbnail.png" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.widget_preview_thumbnail&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element />
+  <language />
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview_thumbnail.png</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable/widget_preview_thumbnail.png" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.widget_preview_thumbnail&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element />
+  <language />
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable-nodpi/mave_brand_light.png</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable-nodpi/mave_brand_light.png" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.mave_brand_light&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element />
+  <language />
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable-nodpi/mave_brand_light.png</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable-nodpi/mave_brand_light.png" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.mave_brand_light&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element />
+  <language />
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/drawable-nodpi/mave_brand_light.png</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/drawable-nodpi/mave_brand_light.png" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.drawable.mave_brand_light&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element />
+  <language />
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/layout/widget_preview.xml</file>
+  <line>5</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/layout/widget_preview.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.layout.widget_preview&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;FrameLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; xmlns:app=&quot;http://schema...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>2138</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/layout/widget_preview.xml</file>
+  <line>5</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/layout/widget_preview.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.layout.widget_preview&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;FrameLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; xmlns:app=&quot;http://schema...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>2138</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/layout/widget_preview.xml</file>
+  <line>5</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/layout/widget_preview.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.layout.widget_preview&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>&lt;FrameLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; xmlns:app=&quot;http://schema...</highlighted_element>
+  <language>XML</language>
+  <offset>0</offset>
+  <length>2138</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/mipmap-hdpi/ic_launcher_round.png</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/mipmap-hdpi/ic_launcher_round.png" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.mipmap.ic_launcher_round&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element />
+  <language />
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/mipmap-hdpi/ic_launcher_round.png</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/mipmap-hdpi/ic_launcher_round.png" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.mipmap.ic_launcher_round&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element />
+  <language />
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/mipmap-hdpi/ic_launcher_round.png</file>
+  <line>1</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/mipmap-hdpi/ic_launcher_round.png" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.mipmap.ic_launcher_round&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element />
+  <language />
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/colors.xml</file>
+  <line>20</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/colors.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.light_purple&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;light_purple&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/colors.xml</file>
+  <line>20</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/colors.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.light_purple&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;light_purple&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/colors.xml</file>
+  <line>20</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/colors.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.light_purple&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;light_purple&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/dimens.xml</file>
+  <line>16</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/dimens.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.dimen.splash_screen_icon_size&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;splash_screen_icon_size&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>30</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/sizes.xml</file>
+  <line>3</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/sizes.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.dimen.widget_preview_icon_height&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;widget_preview_icon_height&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>33</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/sizes.xml</file>
+  <line>3</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/sizes.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.dimen.widget_preview_icon_height&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;widget_preview_icon_height&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>33</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/sizes.xml</file>
+  <line>3</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/sizes.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.dimen.widget_preview_icon_height&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;widget_preview_icon_height&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>33</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>23</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.your_podcasts&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;your_podcasts&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>20</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>23</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.your_podcasts&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;your_podcasts&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>20</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>23</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.your_podcasts&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;your_podcasts&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>20</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>26</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.home_library&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;home_library&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>26</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.home_library&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;home_library&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>26</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.home_library&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;home_library&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>27</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.home_discover&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;home_discover&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>20</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>27</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.home_discover&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;home_discover&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>20</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>27</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.home_discover&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;home_discover&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>20</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>53</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_follow&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_follow&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>16</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>53</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_follow&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_follow&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>16</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>53</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_follow&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_follow&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>16</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>55</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_forward10&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_forward10&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>55</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_forward10&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_forward10&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>55</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_forward10&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_forward10&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>58</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_pause&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_pause&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>15</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>58</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_pause&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_pause&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>15</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>58</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_pause&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_pause&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>15</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>60</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_replay10&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_replay10&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>18</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>60</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_replay10&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_replay10&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>18</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>60</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_replay10&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_replay10&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>18</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>61</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_search&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_search&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>16</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>61</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_search&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_search&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>16</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>61</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_search&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_search&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>16</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>63</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_skip_next&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_skip_next&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>63</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_skip_next&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_skip_next&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>63</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_skip_next&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_skip_next&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>64</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_skip_previous&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_skip_previous&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>23</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>64</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_skip_previous&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_skip_previous&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>23</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>64</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_skip_previous&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_skip_previous&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>23</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>65</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_unfollow&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_unfollow&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>18</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>65</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_unfollow&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_unfollow&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>18</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>65</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_unfollow&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_unfollow&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>18</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>67</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_podcast_image&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_podcast_image&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>23</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>67</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_podcast_image&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_podcast_image&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>23</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>67</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_podcast_image&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_podcast_image&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>23</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>68</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.subscribe&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;subscribe&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>16</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>68</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.subscribe&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;subscribe&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>16</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>68</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.subscribe&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;subscribe&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>16</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>69</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.subscribed&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;subscribed&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>17</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>69</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.subscribed&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;subscribed&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>17</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml</file>
+  <line>69</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.subscribed&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;subscribed&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>17</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/styles.xml</file>
+  <line>18</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/styles.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.style.MyWidgetTheme&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;MyWidgetTheme&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>20</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/styles.xml</file>
+  <line>18</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/styles.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.style.MyWidgetTheme&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;MyWidgetTheme&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>20</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/styles.xml</file>
+  <line>18</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/styles.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.style.MyWidgetTheme&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;MyWidgetTheme&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>20</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>4</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.background_elevated&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;background_elevated&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>26</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>4</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.background_elevated&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;background_elevated&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>26</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>5</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.background_elevated_high&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;background_elevated_high&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>31</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>5</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.background_elevated_high&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;background_elevated_high&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>31</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>5</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.background_elevated_high&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;background_elevated_high&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>31</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>6</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.gradient_red_light&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;gradient_red_light&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>25</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>6</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.gradient_red_light&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;gradient_red_light&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>25</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>6</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.gradient_red_light&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;gradient_red_light&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>25</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>7</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.gradient_red_mid1&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;gradient_red_mid1&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>24</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>7</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.gradient_red_mid1&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;gradient_red_mid1&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>24</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>7</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.gradient_red_mid1&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;gradient_red_mid1&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>24</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>8</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.gradient_red_mid2&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;gradient_red_mid2&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>24</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>8</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.gradient_red_mid2&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;gradient_red_mid2&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>24</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>8</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.gradient_red_mid2&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;gradient_red_mid2&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>24</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>9</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.gradient_red_start&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;gradient_red_start&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>25</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>9</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.gradient_red_start&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;gradient_red_start&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>25</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>9</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.gradient_red_start&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;gradient_red_start&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>25</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>10</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.primary&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;primary&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>14</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>10</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.primary&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;primary&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>14</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>11</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.primary_variant&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;primary_variant&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>22</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>11</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.primary_variant&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;primary_variant&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>22</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>11</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.primary_variant&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;primary_variant&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>22</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>12</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.secondary&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;secondary&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>16</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>12</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.secondary&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;secondary&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>16</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>13</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.text_primary&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;text_primary&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>13</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.text_primary&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;text_primary&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>14</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.text_secondary&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;text_secondary&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>21</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>14</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.text_secondary&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;text_secondary&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>21</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>14</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.text_secondary&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;text_secondary&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>21</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>19</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.project_id&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;project_id&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>17</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>19</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.project_id&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;project_id&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>17</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>19</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.project_id&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;project_id&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>17</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>20</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.title_home&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;title_home&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>17</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>20</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.title_home&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;title_home&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>17</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>20</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.title_home&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;title_home&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>17</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>21</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.title_library&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;title_library&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>20</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>21</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.title_library&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;title_library&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>20</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>21</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.title_library&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;title_library&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>20</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>22</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.title_search&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;title_search&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>22</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.title_search&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;title_search&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>22</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.title_search&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;title_search&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>25</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.more_options&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;more_options&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>25</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.more_options&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;more_options&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>25</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.more_options&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;more_options&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>26</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.unknown_album&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;unknown_album&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>20</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>26</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.unknown_album&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;unknown_album&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>20</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>26</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.unknown_album&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;unknown_album&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>20</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>27</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.unknown_artist&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;unknown_artist&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>21</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>27</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.unknown_artist&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;unknown_artist&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>21</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>27</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.unknown_artist&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;unknown_artist&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>21</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>28</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.album_bullet&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;album_bullet&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>28</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.album_bullet&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;album_bullet&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>28</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.album_bullet&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;album_bullet&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>29</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.like_content_desc&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;like_content_desc&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>24</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>29</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.like_content_desc&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;like_content_desc&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>24</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>29</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.like_content_desc&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;like_content_desc&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>24</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>31</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.play_content_desc&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;play_content_desc&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>24</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>31</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.play_content_desc&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;play_content_desc&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>24</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>31</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.play_content_desc&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;play_content_desc&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>24</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>34</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.empty_library_title&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;empty_library_title&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>26</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>34</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.empty_library_title&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;empty_library_title&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>26</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>34</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.empty_library_title&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;empty_library_title&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>26</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>35</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.empty_library_message&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;empty_library_message&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>28</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>35</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.empty_library_message&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;empty_library_message&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>28</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>35</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.empty_library_message&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;empty_library_message&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>28</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>36</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.start_creating&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;start_creating&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>21</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>36</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.start_creating&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;start_creating&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>21</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>36</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.start_creating&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;start_creating&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>21</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>39</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.connect_to_a_device&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;connect_to_a_device&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>26</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>39</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.connect_to_a_device&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;connect_to_a_device&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>26</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>39</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.connect_to_a_device&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;connect_to_a_device&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>26</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>40</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.current_device&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;current_device&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>21</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>40</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.current_device&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;current_device&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>21</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>40</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.current_device&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;current_device&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>21</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>41</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.glasses_content_desc&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;glasses_content_desc&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>27</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>41</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.glasses_content_desc&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;glasses_content_desc&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>27</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>41</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.glasses_content_desc&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;glasses_content_desc&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>27</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>42</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.ray_ban_meta_smart_glasses&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;ray_ban_meta_smart_glasses&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>33</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>42</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.ray_ban_meta_smart_glasses&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;ray_ban_meta_smart_glasses&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>33</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>42</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.ray_ban_meta_smart_glasses&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;ray_ban_meta_smart_glasses&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>33</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>43</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.connected&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;connected&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>16</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>43</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.connected&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;connected&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>16</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>43</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.connected&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;connected&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>16</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>44</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.disconnected&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;disconnected&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>44</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.disconnected&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;disconnected&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>44</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.disconnected&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;disconnected&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>45</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.other_devices&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;other_devices&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>20</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>45</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.other_devices&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;other_devices&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>20</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>45</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.other_devices&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;other_devices&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>20</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>46</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.bluetooth_content_desc&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;bluetooth_content_desc&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>29</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>46</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.bluetooth_content_desc&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;bluetooth_content_desc&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>29</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>46</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.bluetooth_content_desc&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;bluetooth_content_desc&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>29</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>47</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.bluetooth_or_airplay&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;bluetooth_or_airplay&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>27</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>47</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.bluetooth_or_airplay&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;bluetooth_or_airplay&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>27</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>47</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.bluetooth_or_airplay&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;bluetooth_or_airplay&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>27</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>48</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.style.Theme_Mave&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;Theme.Mave&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>17</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml</file>
+  <line>48</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values/values.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.style.Theme_Mave&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;Theme.Mave&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>17</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values-round/themes.xml</file>
+  <line>18</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values-round/themes.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.style.Theme_App&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;Theme.App&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>16</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values-round/themes.xml</file>
+  <line>20</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values-round/themes.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.style.Theme_App_Starting&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;Theme.App.Starting&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>25</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values-v31/colors.xml</file>
+  <line>18</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values-v31/colors.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.colorAppWidgetBackground&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;colorAppWidgetBackground&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>31</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values-v31/colors.xml</file>
+  <line>18</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values-v31/colors.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.colorAppWidgetBackground&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;colorAppWidgetBackground&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>31</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/shared/src/androidMain/res/values-v31/colors.xml</file>
+  <line>18</line>
+  <module>Mave.shared.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/shared/src/androidMain/res/values-v31/colors.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.color.colorAppWidgetBackground&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;colorAppWidgetBackground&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>31</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tv/src/main/res/mipmap-hdpi/ic_launcher_round.png</file>
+  <line>1</line>
+  <module>Mave.tv.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tv/src/main/res/mipmap-hdpi/ic_launcher_round.png" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.mipmap.ic_launcher_round&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element />
+  <language />
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml</file>
+  <line>19</line>
+  <module>Mave.tv.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.message_not_available_feature&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;message_not_available_feature&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>36</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml</file>
+  <line>23</line>
+  <module>Mave.tv.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.display_error_state&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;display_error_state&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>26</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml</file>
+  <line>26</line>
+  <module>Mave.tv.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.section_podcast&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;section_podcast&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>22</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml</file>
+  <line>27</line>
+  <module>Mave.tv.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.section_latest_episodes&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;section_latest_episodes&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>30</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml</file>
+  <line>28</line>
+  <module>Mave.tv.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.label_subscribe&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;label_subscribe&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>22</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml</file>
+  <line>29</line>
+  <module>Mave.tv.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.label_unsubscribe&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;label_unsubscribe&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>24</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml</file>
+  <line>30</line>
+  <module>Mave.tv.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.label_info&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;label_info&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>17</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml</file>
+  <line>31</line>
+  <module>Mave.tv.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.label_play&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;label_play&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>17</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml</file>
+  <line>32</line>
+  <module>Mave.tv.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.label_pause&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;label_pause&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>18</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml</file>
+  <line>33</line>
+  <module>Mave.tv.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.label_skip&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;label_skip&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>17</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml</file>
+  <line>34</line>
+  <module>Mave.tv.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.label_rewind&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;label_rewind&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml</file>
+  <line>35</line>
+  <module>Mave.tv.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.label_next_episode&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;label_next_episode&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>25</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml</file>
+  <line>36</line>
+  <module>Mave.tv.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.label_previous_episode&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;label_previous_episode&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>29</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml</file>
+  <line>37</line>
+  <module>Mave.tv.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.label_listen&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;label_listen&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml</file>
+  <line>38</line>
+  <module>Mave.tv.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.label_podcast&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;label_podcast&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>20</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml</file>
+  <line>39</line>
+  <module>Mave.tv.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.label_episode&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;label_episode&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>20</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml</file>
+  <line>40</line>
+  <module>Mave.tv.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.label_latest_episode&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;label_latest_episode&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>27</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml</file>
+  <line>44</line>
+  <module>Mave.tv.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.label_add_playlist&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;label_add_playlist&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>25</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml</file>
+  <line>61</line>
+  <module>Mave.tv.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.elapsed_time&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;elapsed_time&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml</file>
+  <line>62</line>
+  <module>Mave.tv.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tv/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.minutes_seconds&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;minutes_seconds&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>22</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>21</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.podcasts&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;podcasts&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>15</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>24</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.home_library&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;home_library&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>25</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.queue&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;queue&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>12</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>26</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.up_next&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;up_next&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>14</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>27</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.home_discover&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;home_discover&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>20</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>28</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.settings&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;settings&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>15</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>29</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.entity_no_featured_podcasts&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;entity_no_featured_podcasts&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>34</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>30</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.entity_no_featured_podcasts_dialog_cancel_button_content_description&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;entity_no_featured_podcasts_dialog_cancel_button_content_description&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>75</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>31</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.entity_no_featured_podcasts_dialog_refresh_button_content_description&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;entity_no_featured_podcasts_dialog_refresh_button_content_description&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>76</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>33</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.speed_button_content_description&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;speed_button_content_description&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>39</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>34</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.download_button_content_description&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;download_button_content_description&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>42</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>35</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.button_play_content_description&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;button_play_content_description&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>38</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>36</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.button_delete_queue_content_description&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;button_delete_queue_content_description&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>46</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>53</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_search&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_search&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>16</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>59</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_skip_previous&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_skip_previous&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>23</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>60</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_reply10&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_reply10&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>17</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>61</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_forward30&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_forward30&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>62</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_skip_next&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_skip_next&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>63</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_unfollow&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_unfollow&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>18</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>64</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.cd_follow&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;cd_follow&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>16</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>67</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.nothing_playing&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;nothing_playing&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>22</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>69</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.speed&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;speed&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>12</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>70</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.increase_playback_speed&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;increase_playback_speed&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>30</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>71</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.decrease_playback_speed&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;decrease_playback_speed&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>30</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>72</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.change_playback_speed_content_description&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;change_playback_speed_content_description&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>48</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>76</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.podcasts_no_episode_podcasts&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;podcasts_no_episode_podcasts&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>35</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>77</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.no_title&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;no_title&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>15</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>78</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.podcasts_failed_dialog_cancel_button_content_description&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;podcasts_failed_dialog_cancel_button_content_description&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>63</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>80</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.display_nothing_in_queue&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;display_nothing_in_queue&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>31</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>81</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.add_episode_to_queue&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;add_episode_to_queue&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>27</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>82</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.no_episodes_from_queue&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;no_episodes_from_queue&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>29</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>83</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.add_to_queue_content_description&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;add_to_queue_content_description&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>39</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml</file>
+  <line>84</line>
+  <module>Mave.wear.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/wear/src/main/res/values/strings.xml" />
+  <problem_class id="AndroidLintUnusedResources" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused resources</problem_class>
+  <hints />
+  <description>&lt;html&gt;The resource &lt;code&gt;R.string.episode_info_not_available&lt;/code&gt; appears to be unused&lt;/html&gt;</description>
+  <highlighted_element>name=&quot;episode_info_not_available&quot;</highlighted_element>
+  <language>XML</language>
+  <offset>12</offset>
+  <length>33</length>
+</problem>
+</problems>

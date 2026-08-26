@@ -1,0 +1,78 @@
+{
+    "data_safety_mismatches": [],
+    "findings": [
+        {
+            "evidence": "MainActivity.kt lines 139-142: 'AuthSideEffect.AccountDeleted -> { mainViewModel.clearNavigation(); mainViewModel.navigateTo(Route.Welcome) }' proves a deletion flow emits an event into the UI layer. Lines 132-134 comment: 'Navigation on sign-out and deletion is handled by UserProfileScreen's onSignedOut callback which routes to Route.Login.' The classes implementing the deletion call (UserProfileScreen, MainViewModel, repository behind clearNavigation/handleEmailLink abstractions) are absent from the provided audit snapshot, so compliance of the actual deletion logic cannot be confirmed.\n\n**Critic Verification**: Automatically verified (bypassed critic review). (Confidence: High)",
+            "files_involved": [
+                "app/src/main/java/com/musically/studio/MainActivity.kt"
+            ],
+            "finding_id": "17",
+            "issue_summary": "The app handles user accounts (Google Sign-In, email-link auth, MFA). An in-app account deletion mechanism appears to exist: MainActivity observes an AccountDeleted side effect and comments reference deletion handled by UserProfileScreen. However, the deletion implementation itself (UserProfileScreen/MainViewModel/auth repository) is not included in the audited source snapshot, so it cannot be verified whether deletion purges remote backend records or merely clears local session state.",
+            "policy_id": "account_deletion",
+            "recommendation": "Informational - double-check your backend/configuration: ensure the in-app deletion entry point (under User Profile / Account Settings, reachable from Route.Login/UserProfileScreen flows) invokes the remote delete/purge API for the backend user record (e.g., Supabase auth admin delete or Firebase deleteUser) rather than only calling clearPreferences()/signOut(), and confirm any remotely cached preferences or device identifiers tied to the account are also erased. No violation is flagged here because the visible evidence indicates a deletion flow exists and its internals are hidden behind interfaces not present in the audited sources.",
+            "severity": "SUGGESTION"
+        },
+        {
+            "evidence": "No AudioRecord or MediaRecorder usage exists in any visible source file. Voice capture is delegated entirely to WearableStreamingService.startVoiceRecording()/stopVoiceRecording() called from MaveAppFunctionService.kt line 160 and LyriaCarScreen.kt lines 25-29, but the WearableStreamingService class definition is not present in the audited source tree, so recorder-loop lifecycle behavior (whether capture stops when the app is minimized or lacks a visible indicator) cannot be inspected.\n\n**Critic Verification**: Automatically verified (bypassed critic review). (Confidence: High)",
+            "files_involved": [
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/appfunctions/MaveAppFunctionService.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/auto/LyriaCarScreen.kt"
+            ],
+            "finding_id": "15",
+            "issue_summary": "Continuous-capture compliance of the voice recording loop cannot be verified because the recording implementation resides in WearableStreamingService, whose source is absent from the codebase.",
+            "policy_id": "audio_recording_policy",
+            "recommendation": "Double-check the WearableStreamingService implementation (wherever it lives) against two requirements: (1) any AudioRecord/MediaRecorder loop must be torn down when the app goes to background without an active foreground-service notification showing a microphone/recording indicator, and (2) recording must stop on stopVoiceRecording(), stream/session stop, and task removal - never continue silently after minimization. Add a regression test asserting the recorder is released on lifecycle stop events.",
+            "severity": "SUGGESTION"
+        },
+        {
+            "evidence": "app/src/main/AndroidManifest.xml declares two foreground services: .WearableStreamingService with android:foregroundServiceType=\"camera|microphone|mediaPlayback\" (line 44) and com.musically.studio.audio.PlaybackService with android:foregroundServiceType=\"mediaPlayback\" (line 50); app/build.gradle.kts sets targetSdk = 35 (line 43). Permissions FOREGROUND_SERVICE plus typed FOREGROUND_SERVICE_CAMERA/MICROPHONE/MEDIA_PLAYBACK are correctly declared (manifest lines 8-11). No specialUse type is used, so no PROPERTY_SPECIAL_USE_FGS_SUBTYPE tag is required.\n\n**Critic Verification**: Automatically verified (bypassed critic review). (Confidence: High)",
+            "files_involved": [
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/build.gradle.kts",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/AndroidManifest.xml"
+            ],
+            "finding_id": "13",
+            "issue_summary": "App uses foreground services of types camera|microphone|mediaPlayback and mediaPlayback while targeting API 35+, which requires a completed Foreground Service declaration in Play Console for each type used.",
+            "policy_id": "foreground_services_policy",
+            "recommendation": "Before submitting to Play, complete the Foreground Service declaration in Play Console (App content section) for each FGS type used (camera, microphone, mediaPlayback): provide a functional description, a demonstration video of each feature (glasses live session, media playback), and select the matching use-case category (e.g., camera: 'Camera streaming for connected wearable device'; mediaPlayback: 'Music and audio playback').",
+            "severity": "SUGGESTION"
+        },
+        {
+            "evidence": "MainActivity.kt lines 13-18 import androidx.credentials.CredentialManager/GetCredentialRequest/GetDigitalCredentialOption; lines 32-33 import GetGoogleIdOption and GoogleIdTokenCredential (Sign in with Google). Lines 112-130 collect mainViewModel.authSideEffect and handle RequireEmailSetup and LaunchMfaVerification (navigating to Route.MfaVerification) plus LaunchVerifiedEmail. Lines 132-142 handle SignedOut and AccountDeleted side effects, with the comment 'Navigation on sign-out and deletion is handled by UserProfileScreen's onSignedOut callback which routes to Route.Login', confirming a dedicated Login destination. Lines 213-220 handle Supabase auth email links (viewModel.handleEmailLink) via ACTION_VIEW deep links. themes.xml lines 9-14 define Theme.Mave.FirebaseAuth. strings.xml lines 4-7 declare google_web_client_id and the auth deep link host https://musically-studio.firebaseapp.com/finishSignUp. AndroidManifest.xml lines 80-85 register an autoVerify VIEW intent-filter for that auth host.\n\n**Critic Verification**: Independently confirmed every citation: MainActivity.kt lines 13-18 import androidx.credentials.CredentialManager/GetCredentialRequest/GetDigitalCredentialOption and lines 32-33 import GetGoogleIdOption/GoogleIdTokenCredential (Sign in with Google); lines 112-144 collect mainViewModel.authSideEffect handling RequireEmailSetup, LaunchMfaVerification navigating to Route.MfaVerification (line 118), LaunchVerifiedEmail, plus SignedOut/AccountDeleted with the comment at lines 132-134 confirming 'UserProfileScreen's onSignedOut callback which routes to Route.Login'; handleIntent lines 208-221 route ACTION_VIEW deep links containing 'supabase' to viewModel.handleEmailLink; strings.xml lines 4-7 declare google_web_client_id and the auth deep link host musically-studio.firebaseapp.com with path finishSignUp; themes.xml lines 9-14 define Theme.Mave.FirebaseAuth; AndroidManifest.xml lines 80-85 register an autoVerify VIEW intent-filter using @string/auth_deep_link_scheme/@string/auth_deep_link_host. Corroborating dependencies in app/build.gradle.kts (libs.supabase.bom/libs.supabase.auth lines 144-145, libs.googleid.library line 176) confirm these are real, wired integrations rather than dead imports. A genuine authentication/login flow gates app features, so the stated Play Console administrative requirements (reviewer demo credentials and a public account-deletion link, the latter additionally relevant since AccountDeleted flows prove account creation/deletion support) are accurate and applicable. (Confidence: High)",
+            "files_involved": [
+                "app/src/main/AndroidManifest.xml",
+                "app/src/main/java/com/musically/studio/MainActivity.kt",
+                "app/src/main/res/values/strings.xml",
+                "app/src/main/res/values/themes.xml"
+            ],
+            "finding_id": "16",
+            "issue_summary": "The app implements a real authentication/login flow: Google Sign-In via AndroidX Credential Manager (GetGoogleIdOption/GoogleIdTokenCredential), email-link authentication handled through Supabase/Firebase deep links, an MFA verification route, and explicit signed-out navigation to a Login route. Because features are gated behind this authentication interface, Play Console administrative setup is required before review.",
+            "policy_id": "login_credentials",
+            "recommendation": "Administrative Console Requirements: because the app implements a login flow, you MUST complete two manual setup steps in the Play Console dashboard to pass review: 1) Reviewer Demo Credentials - submit active, non-expiring test credentials so Google Play reviewers can reach the gated features behind Route.Login/MFA; 2) Account Deletion Link - submit a public-facing web link for account deletion to satisfy Google Play's data deletion policies.",
+            "severity": "IMPORTANT"
+        }
+    ],
+    "manual_review": [
+        {
+            "issue_summary": "Foreground service WearableStreamingService is launched via startForegroundService() but its implementation contains no associated startForeground() or notification-builder logic in the codebase, risking ForegroundServiceDidNotStartInTimeException and an invisible background camera/mic session."
+        }
+    ],
+    "metadata": {
+        "app_id": "com.example.jetcaster.tv",
+        "overall_compliance": "Needs review",
+        "scan_date": "2026-08-23T01:55:27.691228"
+    },
+    "suggested_declaration": {
+        "collected_data": [
+            {
+                "data_type": "Voice or sound recordings",
+                "linked_to_user": true,
+                "purpose": "App functionality"
+            },
+            {
+                "data_type": "User IDs",
+                "linked_to_user": true,
+                "purpose": "App functionality - Account management and authentication"
+            }
+        ]
+    }
+}

@@ -62,3 +62,4 @@ if not _descriptor._USE_C_DESCRIPTORS:
     _globals['_BUILDINFO']._serialized_end = 1962
     _globals['_BLASTRADIUSCONTAINER']._serialized_start = 1965
     _globals['_BLASTRADIUSCONTAINER']._serialized_end = 3330
+# @@protoc_insertion_point(module_scope)

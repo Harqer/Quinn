@@ -14,9 +14,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.musically.studio.ui.components.atoms.MaveButton
-import com.musically.studio.ui.components.atoms.MaveTextField
-import com.musically.studio.ui.components.organisms.MaveStepLayout
+import com.musically.studio.ui.components.core.MaveButton
+import com.musically.studio.ui.components.core.MaveTextField
+import com.musically.studio.ui.components.media.MaveStepLayout
 import com.musically.studio.ui.MainViewModel
 import com.musically.studio.ui.sendEmailLink
 

@@ -1,16 +1,18 @@
 {
   "rules": {
     "jam_sessions": {
-      ".read": "auth != null",
-      ".write": "auth != null",
       "$roomId": {
-        ".validate": "newData.hasChildren(['roomId', 'hostId', 'status'])",
+        ".read": "auth != null && (data.child('hostId').val() == auth.uid || data.child('participants').child(auth.uid).exists())",
+        ".write": "auth != null && (( !data.exists() && newData.child('hostId').val() == auth.uid) || (data.exists() && data.child('hostId').val() == auth.uid))",
+        ".validate": "newData.hasChildren(['roomId', 'hostId', 'status']) && newData.child('roomId').val() == $roomId && newData.child('hostId').isString()",
         "status": {
           ".validate": "newData.isString()"
         },
         "participants": {
           "$uid": {
-            ".write": "auth.uid == $uid"
+            ".read": "auth != null && (auth.uid == $uid || root.child('jam_sessions').child($roomId).child('hostId').val() == auth.uid)",
+            ".write": "auth != null && (auth.uid == $uid || root.child('jam_sessions').child($roomId).child('hostId').val() == auth.uid)",
+            ".validate": "newData.exists()"
           }
         }
       }

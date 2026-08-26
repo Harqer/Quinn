@@ -30,15 +30,11 @@ import androidx.core.content.edit
 import androidx.core.net.toUri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.GoogleAuthProvider
-import com.google.firebase.crashlytics.FirebaseCrashlytics
-import com.google.firebase.database.DataSnapshot
-import com.google.firebase.database.DatabaseError
-import com.google.firebase.database.FirebaseDatabase
-import com.google.firebase.database.ValueEventListener
-import com.google.firebase.Firebase
-import com.google.firebase.functions.functions
+import io.github.jan.supabase.functions.functions
+import io.ktor.client.request.setBody
+import io.ktor.client.statement.bodyAsText
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.musically.studio.WearableStreamingService
@@ -47,11 +43,8 @@ import com.musically.studio.billing.PlayBillingManager
 import com.musically.studio.billing.SubscriptionTierLimits
 import com.musically.studio.billing.TierLimits
 import java.time.YearMonth
-import com.musically.studio.dataconnect.DefaultConnector
-import com.musically.studio.dataconnect.GetPaymentHistoryQuery.Data.PaymentHistoriesItem
-import com.musically.studio.dataconnect.GetUserSettingsQuery.Data.UserSettings
-import com.musically.studio.dataconnect.execute
-import com.musically.studio.dataconnect.instance
+import com.musically.studio.network.UserSettings
+import com.musically.studio.network.PaymentHistoriesItem
 import com.musically.studio.logging.CrashlyticsTree
 import com.musically.studio.network.GeminiLiveManager
 import com.musically.studio.network.MaveTrack
@@ -61,6 +54,8 @@ import com.musically.studio.ui.models.DeviceType
 import com.musically.studio.ui.navigation.Route
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import io.ktor.client.request.setBody
+import io.ktor.client.statement.bodyAsText
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -74,36 +69,45 @@ import kotlinx.coroutines.tasks.await
 import org.json.JSONObject
 import timber.log.Timber
 import javax.inject.Inject
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.RequestBody.Companion.toRequestBody
+
+import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.auth.auth
+import io.github.jan.supabase.postgrest.postgrest
+import io.github.jan.supabase.postgrest.rpc
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.intOrNull
 
 @android.annotation.SuppressLint("MissingPermission")
 @HiltViewModel
 class MainViewModel @Inject constructor(
     @param:ApplicationContext internal val context: Context,
     val geminiLiveManager: GeminiLiveManager,
-    internal val auth: FirebaseAuth,
-    internal val rtdb: FirebaseDatabase,
+    internal val supabaseClient: SupabaseClient,
     internal val dataConnectRepository: com.musically.studio.data.repository.DataConnectRepository,
+    internal val chatRepository: com.musically.studio.data.repository.ChatRepository,
     internal val rtdbSessionManager: com.musically.studio.network.RtdbSessionManager
 ) : ViewModel() {
 
     internal val playBillingManager = PlayBillingManager(
         context = context,
         onPurchaseAcknowledged = { productId, purchaseToken ->
-            // Optimistic update: re-sync settings so isPremium reflects the new state.
-            fetchUserSettings()
-            
-            // Invoke the Cloud Function to verify the subscription securely
-            com.google.firebase.functions.FirebaseFunctions.getInstance()
-                .getHttpsCallable("verifyPlaySubscription")
-                .call(mapOf("productId" to productId, "purchaseToken" to purchaseToken))
-                .addOnCompleteListener { task ->
-                    if (task.isSuccessful) {
-                        timber.log.Timber.d("verifyPlaySubscription succeeded.")
-                        fetchUserSettings() // Fetch again in case claims have propagated
-                    } else {
-                        timber.log.Timber.e(task.exception, "verifyPlaySubscription failed.")
+            viewModelScope.launch {
+                try {
+                    supabaseClient.functions.invoke("verify-play-subscription") {
+                        setBody(buildJsonObject {
+                            put("productId", productId)
+                            put("purchaseToken", purchaseToken)
+                        })
                     }
+                    fetchUserSettings()
+                } catch (e: Exception) {
+                    Timber.e(e, "Failed to verify play subscription")
                 }
+            }
         }
     )
     val billingProductDetails = playBillingManager.productDetails
@@ -129,20 +133,19 @@ class MainViewModel @Inject constructor(
     ) {
         viewModelScope.launch {
             try {
-                val functions = com.google.firebase.functions.FirebaseFunctions.getInstance()
-                val data = mapOf(
-                    "planId" to planId,
-                    "amountCents" to 999,
-                    "currency" to "USD"
-                )
-                val result = functions.getHttpsCallable("executeAutomatedPaymentKitesurf").call(data).await()
-                val resMap = result.data as? Map<*, *>
-                val success = resMap?.get("success") as? Boolean ?: false
-                val transactionId = resMap?.get("transactionId") as? String
+                val response = supabaseClient.functions.invoke("cloudflare-payment") {
+                    setBody(buildJsonObject {
+                        put("planId", planId)
+                    })
+                }
+                val responseBody = org.json.JSONObject(response.bodyAsText())
+                val success = responseBody.optBoolean("success", false)
+                val transactionId: String? = responseBody.optString("transactionId", null).takeIf { it.isNotBlank() }
+                
                 if (success) {
                     onResult(true, transactionId)
                 } else {
-                    val error = resMap?.get("error") as? String ?: "Automated payment failed"
+                    val error = responseBody.optString("error", "Automated payment failed")
                     onResult(false, error)
                 }
             } catch (e: Exception) {
@@ -163,14 +166,12 @@ class MainViewModel @Inject constructor(
     fun acceptPrivacyPolicy() {
         prefs.edit { putBoolean("has_accepted_privacy_policy", true) }
         _hasAcceptedPrivacyPolicy.value = true
-        FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(true)
         Timber.plant(CrashlyticsTree())
     }
 
     fun declinePrivacyPolicy() {
         prefs.edit { putBoolean("has_declined_privacy_policy", true) }
         _hasDeclinedPrivacyPolicy.value = true
-        FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(false)
     }
 
     fun resetPrivacyPolicy() {
@@ -209,18 +210,10 @@ class MainViewModel @Inject constructor(
     val appsDevicesEnabled: StateFlow<Boolean> = _appsDevicesEnabled.asStateFlow()
 
     fun toggleOfflineMode(enabled: Boolean) {
-        val currentSettings = _userSettings.value
         viewModelScope.launch {
             try {
-                DefaultConnector.instance.upsertUserSettings.execute {
-                    this.theme = currentSettings?.theme ?: "system"
-                    this.parentalControlsEnabled = currentSettings?.parentalControlsEnabled ?: false
-                    this.notificationsEnabled = currentSettings?.notificationsEnabled ?: true
-                    this.appsDevicesEnabled = currentSettings?.appsDevicesEnabled ?: true
-                    this.offlineMode = enabled
-                }
+                updateUserSettings(offlineMode = enabled)
                 _isOfflineMode.value = enabled
-                fetchUserSettings() // Reload
             } catch (e: Exception) {
                 Timber.e(e, "Failed to update offline mode")
             }
@@ -228,18 +221,10 @@ class MainViewModel @Inject constructor(
     }
 
     fun toggleNotifications(context: Context, enabled: Boolean) {
-        val currentSettings = _userSettings.value
         viewModelScope.launch {
             try {
-                DefaultConnector.instance.upsertUserSettings.execute {
-                    this.theme = currentSettings?.theme ?: "system"
-                    this.parentalControlsEnabled = currentSettings?.parentalControlsEnabled ?: false
-                    this.notificationsEnabled = enabled
-                    this.appsDevicesEnabled = currentSettings?.appsDevicesEnabled ?: true
-                    this.offlineMode = currentSettings?.offlineMode ?: false
-                }
+                updateUserSettings(notificationsEnabled = enabled)
                 _notificationsEnabled.value = enabled
-                fetchUserSettings() // Reload
             } catch (e: Exception) {
                 Timber.e(e, "Failed to update notifications")
             }
@@ -259,18 +244,10 @@ class MainViewModel @Inject constructor(
     }
 
     fun toggleAppsDevices(enabled: Boolean) {
-        val currentSettings = _userSettings.value
         viewModelScope.launch {
             try {
-                DefaultConnector.instance.upsertUserSettings.execute {
-                    this.theme = currentSettings?.theme ?: "system"
-                    this.parentalControlsEnabled = currentSettings?.parentalControlsEnabled ?: false
-                    this.notificationsEnabled = currentSettings?.notificationsEnabled ?: true
-                    this.appsDevicesEnabled = enabled
-                    this.offlineMode = currentSettings?.offlineMode ?: false
-                }
+                updateUserSettings(appsDevicesEnabled = enabled)
                 _appsDevicesEnabled.value = enabled
-                fetchUserSettings() // Reload
             } catch (e: Exception) {
                 Timber.e(e, "Failed to update apps & devices settings")
             }
@@ -331,6 +308,9 @@ class MainViewModel @Inject constructor(
     
     internal val _isWearableConnected = MutableStateFlow(false)
     val isWearableConnected: StateFlow<Boolean> = _isWearableConnected.asStateFlow()
+
+    val wearableConnectionStatus: StateFlow<String> = WearableStreamingService.connectionStatus
+    val wearableBatteryLevel: StateFlow<Int> = WearableStreamingService.batteryLevel
 
     internal val _catalogErrorMessage = MutableStateFlow<String?>(null)
     val catalogErrorMessage: StateFlow<String?> = _catalogErrorMessage.asStateFlow()
@@ -460,7 +440,9 @@ class MainViewModel @Inject constructor(
 
     internal var rtdbSyncJob: Job? = null
     internal var currentRtdbUid: String? = null
-    internal var mfaResolver: com.google.firebase.auth.MultiFactorResolver? = null
+
+    var mfaResolver: Any? = null
+    // internal var mfaResolver: com.google.firebase.auth.MultiFactorResolver? = null
     
     internal var mediaController: MediaController? = null
     internal var controllerFuture: ListenableFuture<MediaController>? = null
@@ -583,36 +565,27 @@ class MainViewModel @Inject constructor(
     }
 
 
-
-
     fun fetchUserSettings() {
-        if (!isUserLoggedIn()) return
+        val user = supabaseClient.auth.currentSessionOrNull()?.user ?: return
         viewModelScope.launch {
             try {
-                // Fetch settings
-                val settingsResult = DefaultConnector.instance.getUserSettings.execute()
-                _userSettings.value = settingsResult.data.userSettings
-
-                settingsResult.data.userSettings?.let {
-                    _notificationsEnabled.value = it.notificationsEnabled
-                    _appsDevicesEnabled.value = it.appsDevicesEnabled
-                    _isOfflineMode.value = it.offlineMode
-                }
-
-                // Fetch payment history
-                val historyResult = DefaultConnector.instance.getPaymentHistory.execute()
-                _paymentHistory.value = historyResult.data.paymentHistories
-
-                // Determine premium status from Data Connect (server-verified source).
-                // currentProductId comes from Play Billing (client-verified source).
-                // Both are kept in sync; neither alone is sufficient.
-                _isPremium.value = settingsResult.data.userSettings?.isPremium == true
+                val response = supabaseClient.functions.invoke("get-user-settings")
+                val responseBody = org.json.JSONObject(response.bodyAsText())
+                _userSettings.value = UserSettings(
+                    id = user.id,
+                    theme = responseBody.optString("theme", "system"),
+                    parentalControlsEnabled = responseBody.optBoolean("parentalControlsEnabled", false),
+                    allowAiAnalysis = responseBody.optBoolean("allowAiAnalysis", true),
+                    notificationsEnabled = responseBody.optBoolean("notificationsEnabled", true),
+                    appsDevicesEnabled = responseBody.optBoolean("appsDevicesEnabled", true),
+                    offlineMode = responseBody.optBoolean("offlineMode", false)
+                )
+                _isPremium.value = responseBody.optBoolean("isPremium", false)
             } catch (e: Exception) {
-                Timber.e(e, "Failed to load user settings from Data Connect")
+                Timber.e(e, "[MAIN_VM] Failed to fetch user settings")
+                _userSettings.value = UserSettings(id = user.id)
             }
         }
-        // Load usage counters from RTDB for the current billing month
-        loadUsageCounters()
     }
 
     /**
@@ -624,92 +597,89 @@ class MainViewModel @Inject constructor(
      * without index or query complexity.
      */
     internal fun loadUsageCounters() {
-        val uid = auth.currentUser?.uid ?: return
-        val monthKey = YearMonth.now().toString() // e.g. "2026-07"
-        val usageRef = rtdb.getReference("users/$uid/usage/$monthKey")
-        usageRef.addValueEventListener(object : com.google.firebase.database.ValueEventListener {
-            override fun onDataChange(snapshot: com.google.firebase.database.DataSnapshot) {
-                _songsThisMonth.value = snapshot.child("songs_generated").getValue(Int::class.java) ?: 0
-                _podcastEpsThisMonth.value = snapshot.child("podcast_eps_generated").getValue(Int::class.java) ?: 0
-                _realtimeMinutesThisMonth.value = snapshot.child("realtime_minutes").getValue(Int::class.java) ?: 0
-            }
-            override fun onCancelled(error: com.google.firebase.database.DatabaseError) {
-                Timber.e("Usage counter load cancelled: ${error.message}")
-            }
-        })
-    }
-
-    /** Increments a generation counter in RTDB for the current month. */
-    internal fun incrementUsageCounter(counter: String, by: Int = 1) {
-        val uid = auth.currentUser?.uid ?: return
-        val monthKey = YearMonth.now().toString()
-        rtdb.getReference("users/$uid/usage/$monthKey/$counter")
-            .setValue(com.google.firebase.database.ServerValue.increment(by.toLong()))
-    }
-
-    fun updateTheme(theme: String) {
-        val currentSettings = _userSettings.value
-        val isPremium = currentSettings?.isPremium == true
-        
+        val uid = supabaseClient.auth.currentSessionOrNull()?.user?.id ?: return
         viewModelScope.launch {
             try {
-                DefaultConnector.instance.upsertUserSettings.execute {
-                    this.theme = theme
-                    this.parentalControlsEnabled = currentSettings?.parentalControlsEnabled ?: false
-                    this.notificationsEnabled = currentSettings?.notificationsEnabled ?: true
-                    this.appsDevicesEnabled = currentSettings?.appsDevicesEnabled ?: true
-                    this.offlineMode = currentSettings?.offlineMode ?: false
-                }
-                fetchUserSettings() // Reload
+                val response = supabaseClient.postgrest.rpc("get_usage_counters")
+                val responseString = response.data
+                val responseJson = Json.parseToJsonElement(responseString).jsonObject
+                _songsThisMonth.value = responseJson["songsThisMonth"]?.jsonPrimitive?.intOrNull ?: 0
+                _podcastEpsThisMonth.value = responseJson["podcastEpsThisMonth"]?.jsonPrimitive?.intOrNull ?: 0
+                _realtimeMinutesThisMonth.value = responseJson["realtimeMinutesThisMonth"]?.jsonPrimitive?.intOrNull ?: 0
             } catch (e: Exception) {
-                Timber.e(e, "Failed to update theme")
+                Timber.e(e, "Failed to load usage counters")
             }
         }
     }
 
+    /** Increments a generation counter in RTDB for the current month. */
+    internal fun incrementUsageCounter(counter: String, by: Int = 1) {
+        val uid = supabaseClient.auth.currentSessionOrNull()?.user?.id ?: return
+        viewModelScope.launch {
+            try {
+                supabaseClient.postgrest.rpc("increment_usage_counter", buildJsonObject {
+                    put("counter_name", counter)
+                    put("amount", by)
+                })
+            } catch (e: Exception) {
+                Timber.e(e, "Failed to increment usage counter")
+            }
+        }
+    }
+
+    fun updateTheme(theme: String) {
+        updateUserSettings(theme = theme)
+    }
+
     fun updateParentalControls(enabled: Boolean) {
+        updateUserSettings(parentalControlsEnabled = enabled)
+    }
+
+    fun updateUserSettings(
+        theme: String? = null,
+        parentalControlsEnabled: Boolean? = null,
+        allowAiAnalysis: Boolean? = null,
+        notificationsEnabled: Boolean? = null,
+        appsDevicesEnabled: Boolean? = null,
+        offlineMode: Boolean? = null
+    ) {
         val currentSettings = _userSettings.value
         viewModelScope.launch {
             try {
-                DefaultConnector.instance.upsertUserSettings.execute {
-                    this.theme = currentSettings?.theme ?: "system"
-                    this.parentalControlsEnabled = enabled
-                    this.notificationsEnabled = currentSettings?.notificationsEnabled ?: true
-                    this.appsDevicesEnabled = currentSettings?.appsDevicesEnabled ?: true
-                    this.offlineMode = currentSettings?.offlineMode ?: false
+                supabaseClient.functions.invoke("update-user-settings") {
+                    setBody(buildJsonObject {
+                        theme?.let { put("theme", it) }
+                        parentalControlsEnabled?.let { put("parentalControlsEnabled", it) }
+                        allowAiAnalysis?.let { put("allowAiAnalysis", it) }
+                        notificationsEnabled?.let { put("notificationsEnabled", it) }
+                        appsDevicesEnabled?.let { put("appsDevicesEnabled", it) }
+                        offlineMode?.let { put("offlineMode", it) }
+                    })
                 }
                 fetchUserSettings() // Reload
             } catch (e: Exception) {
-                Timber.e(e, "Failed to update parental controls")
+                Timber.e(e, "[MAIN_VM] Failed to update settings")
             }
         }
     }
 
     fun launchStripePortal(returnUrl: String = "lyria://settings") {
-        val user = auth.currentUser
+        val user = supabaseClient.auth.currentSessionOrNull()?.user
         if (user == null) {
             return
         }
         viewModelScope.launch {
             _isLoading.value = true
             try {
-                val functions = com.google.firebase.functions.FirebaseFunctions.getInstance()
-                val data = hashMapOf("returnUrl" to returnUrl)
-                functions
-                    .getHttpsCallable("ext-firestore-stripe-payments-createPortalLink")
-                    .call(data)
-                    .addOnCompleteListener { task ->
-                        if (task.isSuccessful) {
-                            val result = task.result?.data as? Map<*, *>
-                            val url = result?.get("url") as? String
-                            if (url != null) {
-                                viewModelScope.launch {
-                                    _stripeUrl.emit(url)
-                                }
-                            }
-                        }
-                        _isLoading.value = false
-                    }
+                val response = supabaseClient.functions.invoke("stripe-billing") {
+                    setBody(buildJsonObject {
+                        put("action", "create_portal_session")
+                        put("returnUrl", returnUrl)
+                    })
+                }
+                val url = org.json.JSONObject(response.bodyAsText()).getString("url")
+                _stripeUrl.emit(url)
+                _isLoading.value = false
             } catch (e: Exception) {
                 Timber.e(e, "Error launching Stripe portal")
                 _isLoading.value = false
@@ -718,40 +688,26 @@ class MainViewModel @Inject constructor(
     }
 
     fun launchStripeCheckout(returnUrl: String = "lyria://settings") {
-        val user = auth.currentUser
+        val user = supabaseClient.auth.currentSessionOrNull()?.user
         if (user == null) {
             return
         }
         viewModelScope.launch {
             _isLoading.value = true
             try {
-                val db = com.google.firebase.firestore.FirebaseFirestore.getInstance()
-                val sessionRef = db.collection("customers").document(user.uid).collection("checkout_sessions").document()
-                val data = hashMapOf(
-                    "price" to "default",
-                    "success_url" to returnUrl,
-                    "cancel_url" to returnUrl
-                )
-                sessionRef.set(data).await()
-                
-                sessionRef.addSnapshotListener { snapshot, e ->
-                    if (e != null) {
-                        Timber.e(e, "Listen failed.")
-                        _isLoading.value = false
-                        return@addSnapshotListener
-                    }
-                    if (snapshot != null && snapshot.exists()) {
-                        val url = snapshot.getString("url")
-                        if (url != null) {
-                            _isLoading.value = false
-                            viewModelScope.launch {
-                                _stripeUrl.emit(url)
-                            }
-                        }
-                    }
+                val response = supabaseClient.functions.invoke("stripe-billing") {
+                    setBody(buildJsonObject {
+                        put("action", "create_checkout_session")
+                        put("priceId", "price_1") // Default price ID
+                        put("successUrl", returnUrl)
+                        put("cancelUrl", returnUrl)
+                    })
                 }
+                val url = org.json.JSONObject(response.bodyAsText()).getString("url")
+                _stripeUrl.emit(url)
+                _isLoading.value = false
             } catch (e: Exception) {
-                Timber.e(e, "Failed to launch Stripe Checkout")
+                Timber.e(e, "Error launching Stripe checkout")
                 _isLoading.value = false
             }
         }
@@ -760,9 +716,12 @@ class MainViewModel @Inject constructor(
     fun connectSpotify() {
         viewModelScope.launch {
             try {
-                // Ideally this would fetch from a defined ApiClient method, 
-                // but for this implementation we simulate the response from the backend.
-                val url = com.musically.studio.shared.BuildConfig.API_BASE_URL + "/api/spotify/auth-url"
+                val response = supabaseClient.functions.invoke("spotify-auth") {
+                    setBody(buildJsonObject {
+                        put("action", "get_auth_url")
+                    })
+                }
+                val url = org.json.JSONObject(response.bodyAsText()).getString("url")
                 _oauthUrl.emit(url)
             } catch (e: Exception) {
                 Timber.e(e, "Failed to connect Spotify")
@@ -773,7 +732,12 @@ class MainViewModel @Inject constructor(
     fun connectYouTube() {
         viewModelScope.launch {
             try {
-                val url = com.musically.studio.shared.BuildConfig.API_BASE_URL + "/api/youtube/auth-url"
+                val response = supabaseClient.functions.invoke("youtube-auth") {
+                    setBody(buildJsonObject {
+                        put("action", "get_auth_url")
+                    })
+                }
+                val url = org.json.JSONObject(response.bodyAsText()).getString("url")
                 _oauthUrl.emit(url)
             } catch (e: Exception) {
                 Timber.e(e, "Failed to connect YouTube")
@@ -817,6 +781,7 @@ class MainViewModel @Inject constructor(
             geminiLiveManager.transcripts.collect { text ->
                 if (text.isNotBlank()) {
                     messages.add(0, ChatMessage(text, false))
+                    saveLiveSessionMessage(text, false)
                     WearableStreamingService.updateUi(
                         songTitle = _currentPlayingTrack.value?.name ?: "Mave Studio",
                         coverArtUrl = _currentCoverUrl.value,
@@ -856,12 +821,12 @@ class MainViewModel @Inject constructor(
                                     functionArgs["range"] = "50mi"
                                 }
                                 
-                                val functions = com.google.firebase.Firebase.functions
-                                val result = functions.getHttpsCallable("searchConcerts").call(functionArgs).await()
-                                
-                                @Suppress("UNCHECKED_CAST")
-                                val data = result.data as? Map<String, Any>
-                                val jsonResponse = JSONObject(data ?: emptyMap<String, Any>())
+                                // Invoke search-concerts on Supabase Edge Functions
+                                val jsonStr = JSONObject(functionArgs as Map<*, *>).toString()
+                                val response = supabaseClient.functions.invoke("search-concerts") {
+                                    setBody(jsonStr)
+                                }
+                                val jsonResponse = JSONObject(response.bodyAsText())
                                 
                                 geminiLiveManager.sendResponse(call.optString("id", "0"), name, jsonResponse)
                             } catch (e: Exception) {
@@ -874,23 +839,13 @@ class MainViewModel @Inject constructor(
                     } else {
                         viewModelScope.launch {
                             try {
-                                val functions = com.google.firebase.Firebase.functions
-                                val argsMap = mutableMapOf<String, Any>()
-                                args?.keys()?.forEach { key ->
-                                    argsMap[key] = args.get(key)
+                                val kebabName = name.replace("_", "-")
+                                val argsJsonStr = args?.toString() ?: "{}"
+                                val response = supabaseClient.functions.invoke(kebabName) {
+                                    setBody(argsJsonStr)
                                 }
-                                if (name == "tweak_instrumentation" || name == "jam_live") {
-                                    val currentUrl = _currentPlayingTrack.value?.audioUrl
-                                    if (currentUrl != null) {
-                                        argsMap["audioUrl"] = currentUrl
-                                    }
-                                }
-                                val result = functions.getHttpsCallable("executeTool").call(
-                                    mapOf("name" to name, "args" to argsMap)
-                                ).await()
-                                @Suppress("UNCHECKED_CAST")
-                                val data = result.data as? Map<String, Any>
-                                val jsonResponse = JSONObject(data ?: emptyMap<String, Any>())
+                                val responseBody = response.bodyAsText()
+                                val jsonResponse = JSONObject(responseBody)
                                 geminiLiveManager.sendResponse(call.optString("id", "0"), name, jsonResponse)
                             } catch (e: Exception) {
                                 Timber.e(e, "Failed to execute tool on backend")
@@ -908,8 +863,8 @@ class MainViewModel @Inject constructor(
     }
 
     fun startRtdbSync() {
-        val user = auth.currentUser ?: return
-        val uid = user.uid
+        val user = supabaseClient.auth.currentSessionOrNull()?.user ?: return
+        val uid = user.id
         currentRtdbUid = uid
         
         rtdbSyncJob?.cancel()
@@ -942,102 +897,24 @@ class MainViewModel @Inject constructor(
             try {
                 _catalogErrorMessage.value = null
                 _thinkingText.value = "Analyzing visual atmosphere & vibe from camera capture..."
-                val functions = com.google.firebase.Firebase.functions
-                val payload = mapOf(
-                    "name" to "generate_full_track",
-                    "args" to mapOf(
-                        "prompt" to "A cinematic song inspired by the visual vibe and atmosphere of the captured scene",
-                        "image" to imageBase64
-                    )
-                )
-                val result = functions.getHttpsCallable("executeTool").call(payload).await()
-                val rawData = result.data
-                val data: Map<String, Any>? = when (rawData) {
-                    is Map<*, *> -> @Suppress("UNCHECKED_CAST") (rawData as Map<String, Any>)
-                    is String -> {
-                        try {
-                            val json = org.json.JSONObject(rawData)
-                            val map = mutableMapOf<String, Any>()
-                            val keys = json.keys()
-                            while (keys.hasNext()) {
-                                val key = keys.next()
-                                map[key] = json.get(key)
-                            }
-                            map
-                        } catch (e: Exception) {
-                            Timber.e(e, "Failed to parse string response as JSON")
-                            null
-                        }
-                    }
-                    else -> null
+                val response = supabaseClient.functions.invoke("generate-music") {
+                    setBody(buildJsonObject {
+                        put("image_base64", imageBase64)
+                    })
                 }
-
-                @Suppress("UNCHECKED_CAST")
-                val resultData = data?.get("result") as? Map<String, Any> ?: data?.get("result")?.let { res ->
-                    if (res is String) {
-                        try {
-                            val json = org.json.JSONObject(res)
-                            val map = mutableMapOf<String, Any>()
-                            val keys = json.keys()
-                            while (keys.hasNext()) {
-                                val key = keys.next()
-                                map[key] = json.get(key)
-                            }
-                            map
-                        } catch (e: Exception) { null }
-                    } else null
-                }
-
-                val audioUrl = data?.get("audioUrl") as? String ?: resultData?.get("audioUrl") as? String
-                var backendCover = data?.get("coverUrl") as? String ?: resultData?.get("coverUrl") as? String
-                
-                val trackId = data?.get("trackId") as? String ?: "cam_${System.currentTimeMillis()}"
-
-                if (audioUrl != null) {
-                    if (backendCover.isNullOrEmpty()) {
-                        try {
-                            _thinkingText.value = "Generating missing cover art..."
-                            val coverResult = functions.getHttpsCallable("executeTool").call(
-                                mapOf("name" to "generate_cover_image", "args" to mapOf("prompt" to "A cinematic song inspired by the visual vibe and atmosphere of the captured scene", "trackId" to trackId))
-                            ).await()
-                            
-                            val rawCover = coverResult.data
-                            val coverData: Map<String, Any>? = if (rawCover is Map<*, *>) @Suppress("UNCHECKED_CAST") (rawCover as Map<String, Any>) else null
-                            val coverResData = coverData?.get("result") as? Map<String, Any>
-                            backendCover = coverData?.get("imageUrl") as? String ?: coverResData?.get("imageUrl") as? String
-                        } catch (e: Exception) {
-                            Timber.e(e, "Failed to generate fallback cover image")
-                        }
-                    }
-
-                    val cover = _currentCoverUrl.value?.ifEmpty { backendCover } ?: backendCover ?: ""
-                    val newTrack = MaveTrack(
-                        id = trackId,
-                        name = "Camera Capture Vibe Track",
-                        artists = listOf(com.musically.studio.network.MaveArtist(id = "lyria_ai", name = "Lyria AI")),
-                        album = com.musically.studio.network.MaveAlbum(
-                            id = "cam_album_${System.currentTimeMillis()}",
-                            name = "Camera Capture Vibe",
-                            images = listOf(com.musically.studio.network.MaveImage(url = cover))
-                        ),
-                        audioUrl = audioUrl,
-                        durationMs = 180000L
-                    )
-                    _tracks.value = _tracks.value + newTrack
-                    playTrack(newTrack)
+                val responseBody = org.json.JSONObject(response.bodyAsText())
+                if (responseBody.optBoolean("success", false)) {
+                    _thinkingText.value = "Generation complete!"
+                    // Trigger refresh to load the new generated music
+                    fetchCatalog()
                 } else {
-                    _catalogErrorMessage.value = "We couldn't generate audio from your image. Please try a different scene."
+                    _catalogErrorMessage.value = responseBody.optString("error", "Failed to generate music.")
+                    _thinkingText.value = ""
                 }
-                _thinkingText.value = ""
             } catch (e: Exception) {
                 Timber.e(e, "Failed to generate music from camera image")
                 _thinkingText.value = ""
-                val errorMessage = when {
-                    e.message?.contains("429") == true -> "You've hit the generation limit. Try again later."
-                    e.message?.contains("503") == true -> "The generation service is temporarily offline."
-                    else -> "We couldn't process your camera image. Please try again."
-                }
-                _catalogErrorMessage.value = errorMessage
+                _catalogErrorMessage.value = "We couldn't process your camera image. Please try again."
             }
         }
     }
@@ -1055,7 +932,7 @@ class MainViewModel @Inject constructor(
 
 
 
-    internal var currentAudioPlayer: com.musically.studio.audio.StreamAudioPlayer? = null
+
 
 
     
@@ -1249,19 +1126,19 @@ class MainViewModel @Inject constructor(
     }
 
     fun getUserDisplayName(): String {
-        return auth.currentUser?.displayName ?: "User"
+        return supabaseClient.auth.currentSessionOrNull()?.user?.userMetadata?.get("full_name")?.toString()?.replace("\"", "") ?: "User"
     }
 
     fun getUserPhotoUrl(): String? {
-        return auth.currentUser?.photoUrl?.toString()
+        return supabaseClient.auth.currentSessionOrNull()?.user?.userMetadata?.get("avatar_url")?.toString()?.replace("\"", "")
     }
 
 }
 
 sealed interface AuthSideEffect {
     data object LaunchVerifiedEmail : AuthSideEffect
-    data class LaunchMfaVerification(val resolver: com.google.firebase.auth.MultiFactorResolver) : AuthSideEffect
-
+    data class LaunchMfaVerification(val resolver: Any) : AuthSideEffect
+    data class RequireEmailSetup(val uid: String) : AuthSideEffect
     data object SignedOut : AuthSideEffect
     data object AccountDeleted : AuthSideEffect
 }

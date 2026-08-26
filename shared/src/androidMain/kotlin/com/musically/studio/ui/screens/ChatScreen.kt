@@ -20,12 +20,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.musically.studio.ui.components.organisms.ChatInputArea
-import com.musically.studio.ui.components.organisms.ChatMessageList
-import com.musically.studio.ui.theme.LocalMaveColorScheme
+import com.musically.studio.ui.components.feed.ChatInputArea
+import com.musically.studio.ui.components.feed.ChatMessageList
+import androidx.compose.material3.MaterialTheme.colorScheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import com.musically.studio.ui.components.auth.UserAvatarButton
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -38,6 +40,7 @@ fun ChatScreen(
     viewModel: ChatViewModel = viewModel()
 ) {
     val messages by viewModel.messages.collectAsState()
+    val isLoading by viewModel.isLoading.collectAsState()
     var inputValue by remember { mutableStateOf("") }
     val context = LocalContext.current
     val clipboardManager = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
@@ -84,7 +87,7 @@ fun ChatScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(LocalMaveColorScheme.current.background),
+            .background(androidx.compose.material3.MaterialTheme.colorScheme.background),
         contentAlignment = Alignment.Center
     ) {
         Scaffold(
@@ -95,7 +98,7 @@ fun ChatScreen(
                     title = { Text("Mave Studio", fontWeight = FontWeight.Bold) },
                     navigationIcon = {
                         Box(modifier = Modifier.padding(start = 16.dp)) {
-                            com.musically.studio.ui.components.atoms.UserAvatarButton(
+                            com.musically.studio.ui.components.auth.UserAvatarButton(
                                 photoUrl = userPhotoUrl,
                                 displayName = userDisplayName,
                                 onClick = onMenuClick
@@ -119,12 +122,16 @@ fun ChatScreen(
                     onVoiceRecord = onMicClick,
                     onGenerateCoverArt = {
                         coroutineScope.launch {
-                            inputValue = "Generate cover art for: "
+                            val targetPrompt = inputValue.takeIf { it.isNotBlank() } ?: "current track"
+                            viewModel.generateCoverArt(targetPrompt)
+                            inputValue = ""
                         }
                     },
                     onGenerateVideo = {
                         coroutineScope.launch {
-                            inputValue = "Generate a music video for: "
+                            val targetPrompt = inputValue.takeIf { it.isNotBlank() } ?: "current track"
+                            viewModel.generateVideo(targetPrompt)
+                            inputValue = ""
                         }
                     },
                     onGeneratePodcast = {
@@ -147,6 +154,14 @@ fun ChatScreen(
                     clipboardManager = clipboardManager,
                     onTrackClick = onTrackClick
                 )
+                
+                if (isLoading) {
+                    CircularProgressIndicator(
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .padding(bottom = paddingValues.calculateBottomPadding() + 16.dp)
+                    )
+                }
             }
         }
     }

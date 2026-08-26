@@ -38,6 +38,8 @@ import androidx.annotation.OptIn
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.example.jetcaster.wear.R
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -115,7 +117,7 @@ private fun PlayerScreen(
             PlayerScreen(
                 mediaDisplay = {
                     TextMediaDisplay(
-                        title = "Stub",
+                        title = stringResource(R.string.loading),
                         subtitle = "",
                         titleIcon = DrawableResPaintable(0),
                     )
@@ -181,7 +183,7 @@ private fun PlayerScreen(
                             )
                         } else {
                             TextMediaDisplay(
-                                title = "Stub",
+                                title = stringResource(R.string.loading),
                                 subtitle = "",
                                 titleIcon = DrawableResPaintable(0),
                             )

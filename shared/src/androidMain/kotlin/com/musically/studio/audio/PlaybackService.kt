@@ -32,6 +32,10 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.runBlocking
+import io.github.jan.supabase.postgrest.postgrest
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import timber.log.Timber
 import java.io.PipedInputStream
 import java.io.PipedOutputStream
@@ -43,6 +47,9 @@ class PlaybackService : MediaLibraryService() {
 
     @Inject
     lateinit var geminiLiveManager: GeminiLiveManager
+
+    @Inject
+    lateinit var supabaseClient: io.github.jan.supabase.SupabaseClient
 
     private var mediaSession: MediaLibrarySession? = null
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
@@ -123,10 +130,12 @@ class PlaybackService : MediaLibraryService() {
         player.playWhenReady = true
         player.addListener(object : androidx.media3.common.Player.Listener {
             override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
-                if (playWhenReady) {
-                    geminiLiveManager.sendText("User resumed audio playback")
-                } else {
-                    geminiLiveManager.sendText("User paused audio playback")
+                scope.launch {
+                    if (playWhenReady) {
+                        geminiLiveManager.sendText("User resumed audio playback")
+                    } else {
+                        geminiLiveManager.sendText("User paused audio playback")
+                    }
                 }
             }
         })
@@ -230,11 +239,21 @@ class PlaybackService : MediaLibraryService() {
     private fun fetchDynamicStreams(category: String): List<MediaItem> {
         val result = mutableListOf<MediaItem>()
         return try {
-            val task = com.google.firebase.functions.FirebaseFunctions.getInstance()
-                .getHttpsCallable("getDynamicStreams")
-                .call(mapOf("category" to category))
-            val response = kotlinx.coroutines.runBlocking { task.await() }
-            val dataList = response.data as? List<Map<String, String>> ?: emptyList()
+            val dataList = runBlocking {
+                try {
+                    val response = supabaseClient.postgrest["tracks"].select().decodeList<JsonObject>()
+                    response.map { json ->
+                        mapOf(
+                            "id" to (json["id"]?.jsonPrimitive?.content ?: ""),
+                            "title" to (json["title"]?.jsonPrimitive?.content ?: "Unknown"),
+                            "artist" to (json["artist"]?.jsonPrimitive?.content ?: "Unknown"),
+                            "url" to (json["url"]?.jsonPrimitive?.content ?: "")
+                        )
+                    }
+                } catch (e: Exception) {
+                    emptyList<Map<String, String>>()
+                }
+            }
             if (dataList.isEmpty()) {
                 result.add(createPlayableItem("error_$category", "No Streams Found", "Generate some tracks first!", "", MediaMetadata.MEDIA_TYPE_MUSIC))
             } else {

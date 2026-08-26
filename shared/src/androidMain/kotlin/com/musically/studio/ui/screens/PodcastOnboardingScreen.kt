@@ -55,12 +55,12 @@ fun PodcastOnboardingScreen(
     }
 
     Scaffold(
-        containerColor = com.musically.studio.ui.theme.MaveBackgroundVariant,
+        containerColor = androidx.compose.material3.MaterialTheme.colorScheme.surfaceVariant,
         bottomBar = {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(com.musically.studio.ui.theme.MaveBackgroundVariant.copy(alpha = 0.9f))
+                    .background(androidx.compose.material3.MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.9f))
                     .navigationBarsPadding()
                     .padding(16.dp)
             ) {

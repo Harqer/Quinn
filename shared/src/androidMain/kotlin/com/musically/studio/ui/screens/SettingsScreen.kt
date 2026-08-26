@@ -23,10 +23,11 @@ import androidx.compose.ui.platform.LocalView
 import android.view.HapticFeedbackConstants
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import io.github.jan.supabase.auth.auth
 import com.musically.studio.ui.MainViewModel
 import com.musically.studio.ui.signOut
-import com.musically.studio.ui.components.atoms.MfaSettingItem
-import com.musically.studio.ui.components.atoms.PremiumSettingItem
+import com.musically.studio.ui.components.auth.MfaSettingItem
+import com.musically.studio.ui.components.premium.PremiumSettingItem
 import kotlinx.coroutines.flow.collectLatest
 import timber.log.Timber
 
@@ -87,12 +88,15 @@ fun SettingsScreen(
             item {
                 Text("Account", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(modifier = Modifier.height(8.dp))
-                val email = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.email ?: "Not logged in"
+                val email = viewModel.supabaseClient.auth.currentSessionOrNull()?.user?.email
+                    ?: "No email configured"
                 Text(text = "Email: $email", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
             }
 
             item {
-                val hasMfa = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.multiFactor?.enrolledFactors?.isNotEmpty() ?: false
+                // Check if the user has any enrolled MFA factors (phone or TOTP)
+                val user = viewModel.supabaseClient.auth.currentSessionOrNull()?.user
+                val hasMfa = user?.factors?.isNotEmpty() == true
                 MfaSettingItem(hasMfa = hasMfa, onNavigateToMfa = onNavigateToMfa)
             }
 
@@ -227,14 +231,12 @@ fun SettingsScreen(
                     Text("Payment History", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 
-                items(paymentHistory, key = { it.createdAt.seconds }) { payment ->
+                items(paymentHistory, key = { it.createdAt.toString() }) { payment ->
                     ListItem(
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                         headlineContent = { Text(payment.status.replaceFirstChar { it.uppercase() }, color = MaterialTheme.colorScheme.onSurface) },
                         supportingContent = { 
-                            val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
-                            val dateFormat = java.text.SimpleDateFormat("MMM dd, yyyy", locale)
-                            Text(dateFormat.format(java.util.Date(payment.createdAt.seconds * 1000)), color = MaterialTheme.colorScheme.onSurfaceVariant) 
+                            Text(payment.createdAt.toString(), color = MaterialTheme.colorScheme.onSurfaceVariant) 
                         },
                         trailingContent = { Text("$${payment.amount}", color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold) }
                     )

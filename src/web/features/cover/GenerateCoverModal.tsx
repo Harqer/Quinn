@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Typography } from '../../components/atoms/Typography';
-import { Icon } from '../../components/atoms/Icon';
+import { Typography } from '../../components/core/Typography';
+import { Icon } from '../../components/core/Icon';
 import { logger } from "../../lib/logger";
+import { getFunctions, httpsCallable } from "firebase/functions";
 
 const TypewriterText: React.FC<{ text: string, speed?: number }> = ({ text, speed = 40 }) => {
   const [displayed, setDisplayed] = useState('');
@@ -42,6 +43,7 @@ export const GenerateCoverModal: React.FC<GenerateCoverModalProps> = ({
   const [selectedPreset, setSelectedPreset] = useState('Vibrant Synthwave');
   const [isGenerating, setIsGenerating] = useState(false);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const { t } = useTranslation();
 
   if (!isOpen) return null;
@@ -52,21 +54,17 @@ export const GenerateCoverModal: React.FC<GenerateCoverModalProps> = ({
   const presets = coverType === 'image' ? imagePresets : videoPresets;
 
   const handleGenerate = async () => {
+    setError(null);
     setIsGenerating(true);
     try {
       const finalPrompt = prompt.trim() || `${selectedPreset} aesthetic for track ${trackTitle}`;
-      const baseUrl = import.meta.env.VITE_API_URL || '';
-      const response = await fetch(`${baseUrl}/api/music/generate`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          image: finalPrompt,
-          type: coverType === 'image' ? 'cover_art' : 'video_motion'
-        })
+      const generateVisualMedia = httpsCallable(getFunctions(), 'generateVisualMedia');
+      const response = await generateVisualMedia({
+        preset: finalPrompt,
+        intent: coverType === 'image' ? 'cover_art' : 'video_motion',
       });
-
-      const data = await response.json();
-      const generatedUrl = data.audioUrl || data.url;
+      const data = response.data as { url?: string };
+      const generatedUrl = data.url;
       if (!generatedUrl) {
         throw new Error('No URL returned from server');
       }
@@ -77,6 +75,7 @@ export const GenerateCoverModal: React.FC<GenerateCoverModalProps> = ({
       }
     } catch (err) {
       logger.error('Failed to generate cover', err);
+      setError(err instanceof Error ? err.message : 'Unable to generate media. Please try again.');
     } finally {
       setIsGenerating(false);
     }
@@ -95,6 +94,8 @@ export const GenerateCoverModal: React.FC<GenerateCoverModalProps> = ({
             <Icon name="close" size="xl" />
           </button>
         </div>
+
+        {error && <div role="alert" className="rounded-lg bg-error/15 border border-error/40 px-3 py-2 text-sm text-error">{error}</div>}
 
         {/* Mode Switcher */}
         <div className="flex bg-[#1e2020] rounded-full p-1 border border-surface-container">

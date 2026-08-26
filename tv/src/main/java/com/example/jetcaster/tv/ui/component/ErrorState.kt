@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -41,7 +42,7 @@ fun ErrorState(backToHome: () -> Unit, modifier: Modifier = Modifier, focusReque
     Box(modifier = modifier, contentAlignment = Alignment.Center) {
         Column {
             Text(
-                text = "Stub",
+                text = stringResource(R.string.display_error_state),
                 style = MaterialTheme.typography.displayMedium,
             )
             Button(
@@ -50,7 +51,7 @@ fun ErrorState(backToHome: () -> Unit, modifier: Modifier = Modifier, focusReque
                     .padding(top = JetcasterAppDefaults.gap.podcastRow)
                     .focusRequester(focusRequester),
             ) {
-                Text(text = "Stub")
+                Text(text = stringResource(R.string.label_back_to_home))
             }
         }
     }

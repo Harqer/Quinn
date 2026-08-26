@@ -7,7 +7,7 @@ package com.musically.studio.ui.screens
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.google.firebase.auth.FirebaseAuth
+
 import com.musically.studio.network.GameMode
 import com.musically.studio.network.JamSession
 import com.musically.studio.network.JamSessionRepository
@@ -25,7 +25,7 @@ import android.content.pm.PackageManager
 import com.musically.studio.audio.TriviaAudioController
 import com.musically.studio.network.TriviaState
 import androidx.core.content.ContextCompat
-import com.musically.studio.audio.StreamAudioPlayer
+
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -35,6 +35,8 @@ import kotlinx.coroutines.withContext
 import timber.log.Timber
 import javax.inject.Inject
 import kotlinx.coroutines.flow.first
+import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.auth.auth
 
 data class JamUiState(
     val currentRoomCode: String? = null,
@@ -44,12 +46,13 @@ data class JamUiState(
     val error: String? = null
 )
 
+
 @HiltViewModel
 class JamViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val repository: JamSessionRepository,
     private val dataConnectRepository: com.musically.studio.data.repository.DataConnectRepository,
-    private val auth: FirebaseAuth,
+    private val supabaseClient: SupabaseClient,
     private val liveApiService: LiveApiService,
     private val geminiLiveManager: GeminiLiveManager
 ) : ViewModel() {
@@ -57,12 +60,12 @@ class JamViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(JamUiState())
     val uiState: StateFlow<JamUiState> = _uiState.asStateFlow()
 
-    private val _instruments = MutableStateFlow<List<com.musically.studio.dataconnect.ListInstrumentsQuery.Data.InstrumentsItem>>(emptyList())
-    val instruments: StateFlow<List<com.musically.studio.dataconnect.ListInstrumentsQuery.Data.InstrumentsItem>> = _instruments.asStateFlow()
+    private val _instruments = MutableStateFlow<List<String>>(emptyList())
+    val instruments: StateFlow<List<String>> = _instruments.asStateFlow()
 
-    private val currentUser get() = auth.currentUser
+    private val currentUser get() = supabaseClient.auth.currentSessionOrNull()?.user
     
-    private val streamAudioPlayer = StreamAudioPlayer()
+
     private val triviaAudioController = TriviaAudioController(context)
     private var isRecordingVoice = false
     private var recordingJob: kotlinx.coroutines.Job? = null
@@ -74,11 +77,7 @@ class JamViewModel @Inject constructor(
                 _instruments.update { data }
             }
         }
-        viewModelScope.launch {
-            geminiLiveManager.audioOutput.collect { pcmData ->
-                streamAudioPlayer.queueAudioChunk(pcmData)
-            }
-        }
+
         viewModelScope.launch {
             geminiLiveManager.functionCalls.collect { call ->
                 val name = call.optString("name")
@@ -103,9 +102,9 @@ class JamViewModel @Inject constructor(
             _uiState.update { it.copy(isLoading = true, error = null) }
             try {
                 val roomCode = repository.createRoom(
-                    hostId = user.uid,
-                    hostName = user.displayName ?: "Host",
-                    hostAvatar = user.photoUrl?.toString() ?: "",
+                    hostId = user.id,
+                    hostName = user.userMetadata?.get("full_name")?.toString()?.removeSurrounding("\"") ?: "Host",
+                    hostAvatar = user.userMetadata?.get("avatar_url")?.toString()?.removeSurrounding("\"") ?: "",
                     gameMode = gameMode,
                     triviaCategory = triviaCategory
                 )
@@ -125,9 +124,9 @@ class JamViewModel @Inject constructor(
             try {
                 val success = repository.joinRoom(
                     roomCode = roomCode,
-                    uid = user.uid,
-                    displayName = user.displayName ?: "Player",
-                    avatarUrl = user.photoUrl?.toString() ?: ""
+                    uid = user.id,
+                    displayName = user.userMetadata?.get("full_name")?.toString()?.removeSurrounding("\"") ?: "Player",
+                    avatarUrl = user.userMetadata?.get("avatar_url")?.toString()?.removeSurrounding("\"") ?: ""
                 )
                 if (success) {
                     _uiState.update { it.copy(currentRoomCode = roomCode, isHost = false, isLoading = false) }
@@ -172,7 +171,7 @@ class JamViewModel @Inject constructor(
 
     fun addLayer(prompt: String) {
         val roomCode = _uiState.value.currentRoomCode ?: return
-        val uid = currentUser?.uid ?: return
+        val uid = currentUser?.id ?: return
         viewModelScope.launch {
             repository.addTrackLayer(roomCode, uid, prompt)
             try {
@@ -199,7 +198,7 @@ class JamViewModel @Inject constructor(
 
     fun enqueueTrack(track: com.musically.studio.network.MaveTrack) {
         val roomCode = _uiState.value.currentRoomCode ?: return
-        val uid = currentUser?.uid ?: return
+        val uid = currentUser?.id ?: return
         viewModelScope.launch {
             repository.addTrackToQueue(roomCode, track.id, track.name, track.audioUrl ?: "", uid)
         }
@@ -270,7 +269,7 @@ class JamViewModel @Inject constructor(
                 
                 if (selectedTrack != null) {
                     // Set the actual song title as the trivia target
-                    repository.setTriviaTarget(roomCode, selectedTrack.title, 0)
+                    repository.setTriviaTarget(roomCode, selectedTrack.name, 0)
                 }
             } catch (e: Exception) {
                 Timber.e(e, "Failed to fetch tracks for trivia round")

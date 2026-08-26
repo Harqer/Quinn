@@ -4,7 +4,6 @@
  */
 
 package com.musically.studio.ui.screens
-import com.musically.studio.dataconnect.instance
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -20,17 +19,16 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.musically.studio.dataconnect.DefaultConnector
-import com.musically.studio.dataconnect.instance
-import com.musically.studio.dataconnect.execute
 import android.view.HapticFeedbackConstants
 import com.musically.studio.ui.MainViewModel
 import com.musically.studio.ui.*
-import com.musically.studio.ui.components.atoms.GenerateCoverButton
-import com.musically.studio.ui.components.molecules.CustomPromptInput
-import com.musically.studio.ui.components.molecules.ModeSwitcherToggle
-import com.musically.studio.ui.components.molecules.StylePresetPills
-import com.musically.studio.ui.components.organisms.PreviewCanvasCard
+import com.musically.studio.ui.components.core.GenerateCoverButton
+import com.musically.studio.ui.components.core.CustomPromptInput
+import com.musically.studio.ui.components.core.ModeSwitcherToggle
+import com.musically.studio.ui.components.core.StylePresetPills
+import com.musically.studio.ui.components.core.PreviewCanvasCard
+
+val COVER_PRESETS = listOf("Cinematic", "Anime", "Cyberpunk", "Photorealistic")
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -47,26 +45,13 @@ fun GenerateCoverScreen(
     var generatedCoverUrl by remember { mutableStateOf<String?>(null) }
     var generationError by remember { mutableStateOf<String?>(null) }
 
-    var dynamicPresets by remember { mutableStateOf<List<String>>(emptyList()) }
-    
-    LaunchedEffect(Unit) {
-        try {
-            val result = com.musically.studio.dataconnect.DefaultConnector.instance.listAiPresets.execute()
-            if (result.data.aIPresets.isNotEmpty()) {
-                dynamicPresets = result.data.aIPresets.map { it.name }
-            }
-        } catch (e: Exception) {
-            timber.log.Timber.e(e, "Failed to load AI presets from DataConnect")
-        }
-    }
-
-    var selectedPreset by remember(coverType, dynamicPresets) { mutableStateOf(dynamicPresets.firstOrNull() ?: "") }
+    var selectedPreset by remember(coverType) { mutableStateOf(COVER_PRESETS.firstOrNull() ?: "") }
     
     val view = LocalView.current
 
-    val primaryGreen = com.musically.studio.ui.theme.MaveBrand
-    val darkBackground = com.musically.studio.ui.theme.MaveBackgroundVariant
-    val containerColor = com.musically.studio.ui.theme.MaveDarkSurface
+    val primaryGreen = androidx.compose.material3.MaterialTheme.colorScheme.primary
+    val darkBackground = androidx.compose.material3.MaterialTheme.colorScheme.surfaceVariant
+    val containerColor = androidx.compose.material3.MaterialTheme.colorScheme.surface
 
     Scaffold(
         topBar = {
@@ -118,14 +103,14 @@ fun GenerateCoverScreen(
                 primaryGreen = primaryGreen
             )
 
-            if (dynamicPresets.isEmpty()) {
+            if (COVER_PRESETS.isEmpty()) {
                 CircularProgressIndicator(
                     color = primaryGreen,
                     modifier = Modifier.padding(16.dp)
                 )
             } else {
                 StylePresetPills(
-                    presets = dynamicPresets,
+                    presets = COVER_PRESETS,
                     selectedPreset = selectedPreset,
                     onPresetSelected = { selectedPreset = it },
                     primaryGreen = primaryGreen

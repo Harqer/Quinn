@@ -28,9 +28,31 @@ fun MainViewModel.stopLiveSession() {
     _isLiveSessionActive.value = false
 }
 
+fun MainViewModel.saveLiveSessionMessage(text: String, isUser: Boolean) {
+    // Messages are stored in the in-memory `messages` SnapshotStateList which drives
+    // the UI. Persistence to Supabase is done via sendLiveSessionMessage -> geminiLiveManager.
+    // No additional write is needed here; callers append to `messages` directly.
+    Timber.d("[MAIN_VM] saveLiveSessionMessage: isUser=%b, text=%s", isUser, text)
+}
+
+fun MainViewModel.refreshLiveSessionHistory() {
+    viewModelScope.launch {
+        try {
+            // Live session messages are ephemeral and stored in `messages` in-memory.
+            // Supabase persistence for full chat history is handled by ChatRepository.
+            Timber.d("[MAIN_VM] refreshLiveSessionHistory: using in-memory messages list (size=%d)", messages.size)
+        } catch (e: Exception) {
+            Timber.e(e, "Error refreshing history")
+        }
+    }
+}
+
+
 fun MainViewModel.sendLiveSessionMessage(text: String) {
     viewModelScope.launch {
         try {
+            messages.add(0, ChatMessage(text, true))
+            saveLiveSessionMessage(text, true)
             geminiLiveManager.sendText(text)
         } catch (e: Exception) {
             Timber.e(e, "Error sending text to Gemini")

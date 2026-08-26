@@ -21,6 +21,7 @@
 
 package com.musically.studio.ui.jetcaster.util
 
+import android.annotation.SuppressLint
 import androidx.annotation.PluralsRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
@@ -32,6 +33,7 @@ import androidx.compose.ui.platform.LocalContext
  * @param quantity The number used to get the string for the current language's plural rules.
  * @return the string data associated with the resource
  */
+@SuppressLint("LocalContextResourcesRead")
 @Composable
 fun quantityStringResource(@PluralsRes id: Int, quantity: Int): String {
     val context = LocalContext.current
@@ -46,6 +48,7 @@ fun quantityStringResource(@PluralsRes id: Int, quantity: Int): String {
  * @param formatArgs the format arguments
  * @return the string data associated with the resource
  */
+@SuppressLint("LocalContextResourcesRead")
 @Composable
 fun quantityStringResource(@PluralsRes id: Int, quantity: Int, vararg formatArgs: Any): String {
     val context = LocalContext.current

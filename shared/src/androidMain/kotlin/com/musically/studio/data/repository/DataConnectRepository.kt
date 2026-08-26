@@ -1,310 +1,289 @@
 package com.musically.studio.data.repository
 
-import com.musically.studio.dataconnect.*
-import javax.inject.Inject
-import javax.inject.Singleton
+import com.musically.studio.network.MaveAudiobook
+import com.musically.studio.network.MaveCategory
+import com.musically.studio.network.MavePlaylist
+import com.musically.studio.network.MavePodcast
+import com.musically.studio.network.MaveTrack
+import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.postgrest.postgrest
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.tasks.await
-import timber.log.Timber
+import javax.inject.Inject
+import javax.inject.Singleton
 
 @Singleton
 class DataConnectRepository @Inject constructor(
-    private val connector: DefaultConnector
+    private val supabaseClient: SupabaseClient
 ) {
-    fun getPlaylists(): Flow<List<GetPlaylistsQuery.Data.PlaylistsItem>> = flow {
+
+    fun getPlaylists(): Flow<List<MavePlaylist>> = flow {
         try {
-            val response = connector.getPlaylists.execute()
-            emit(response.data.playlists)
+            emit(supabaseClient.postgrest["playlists"].select().decodeList<MavePlaylist>())
         } catch (e: Exception) {
-            Timber.e(e, "Failed to fetch playlists from Data Connect")
             emit(emptyList())
         }
     }
 
-    fun listInstruments(): Flow<List<ListInstrumentsQuery.Data.InstrumentsItem>> = flow {
+    fun getUserTracks(): Flow<List<MaveTrack>> = flow {
         try {
-            val response = connector.listInstruments.execute()
-            emit(response.data.instruments)
+            emit(supabaseClient.postgrest["tracks"].select().decodeList<MaveTrack>())
         } catch (e: Exception) {
-            Timber.e(e, "Failed to list instruments from Data Connect")
             emit(emptyList())
         }
     }
 
-    fun getAlbums(): Flow<List<GetAlbumsQuery.Data.AlbumsItem>> = flow {
+    fun getLikedTracks(): Flow<List<MaveTrack>> = flow {
         try {
-            val response = connector.getAlbums.execute()
-            emit(response.data.albums)
+            emit(supabaseClient.postgrest["tracks"].select {
+                filter { eq("liked", true) }
+            }.decodeList<MaveTrack>())
         } catch (e: Exception) {
-            Timber.e(e, "Failed to fetch albums")
             emit(emptyList())
         }
     }
 
-    fun getCategories(): Flow<List<GetCategoriesQuery.Data.CategoriesItem>> = flow {
+    fun getBookmarkedTracks(): Flow<List<MaveTrack>> = flow {
         try {
-            val response = connector.getCategories.execute()
-            emit(response.data.categories)
+            emit(supabaseClient.postgrest["tracks"].select {
+                filter { eq("bookmarked", true) }
+            }.decodeList<MaveTrack>())
         } catch (e: Exception) {
-            Timber.e(e, "Failed to fetch categories")
             emit(emptyList())
         }
     }
 
-    fun getPodcasts(): Flow<List<GetPodcastsQuery.Data.ShowsItem>> = flow {
+    fun getCommunityTracks(): Flow<List<MaveTrack>> = flow {
         try {
-            val response = connector.getPodcasts.execute()
-            emit(response.data.shows)
+            emit(supabaseClient.postgrest["tracks"].select().decodeList<MaveTrack>())
         } catch (e: Exception) {
-            Timber.e(e, "Failed to fetch podcasts")
             emit(emptyList())
         }
     }
 
-    fun getAudiobooks(): Flow<List<GetAudiobooksQuery.Data.AudiobooksItem>> = flow {
+    fun getCategories(): Flow<List<MaveCategory>> = flow {
         try {
-            val response = connector.getAudiobooks.execute()
-            emit(response.data.audiobooks)
+            emit(supabaseClient.postgrest["categories"].select().decodeList<MaveCategory>())
         } catch (e: Exception) {
-            Timber.e(e, "Failed to fetch audiobooks")
             emit(emptyList())
         }
     }
 
-    fun getCommunityTracks(): Flow<List<GetCommunityTracksQuery.Data.TracksItem>> = flow {
+    fun getAudiobooks(): Flow<List<MaveAudiobook>> = flow {
         try {
-            val response = connector.getCommunityTracks.execute()
-            emit(response.data.tracks)
+            emit(supabaseClient.postgrest["audiobooks"].select().decodeList<MaveAudiobook>())
         } catch (e: Exception) {
-            Timber.e(e, "Failed to fetch community tracks")
             emit(emptyList())
         }
     }
 
-    fun getUserTracks(): Flow<List<GetUserTracksQuery.Data.TracksItem>> = flow {
+    fun getPodcasts(): Flow<List<MavePodcast>> = flow {
         try {
-            val response = connector.getUserTracks.execute()
-            emit(response.data.tracks)
+            emit(supabaseClient.postgrest["podcasts"].select().decodeList<MavePodcast>())
         } catch (e: Exception) {
-            Timber.e(e, "Failed to fetch user tracks from DC")
             emit(emptyList())
         }
     }
 
-    fun getLikedTracks(): Flow<List<GetLikedTracksQuery.Data.LikedTracksItem>> = flow {
+    fun listInstruments(): Flow<List<String>> = flow {
         try {
-            val response = connector.getLikedTracks.execute()
-            emit(response.data.likedTracks)
+            emit(supabaseClient.postgrest["instruments"].select().decodeList<String>())
         } catch (e: Exception) {
-            Timber.e(e, "Failed to fetch liked tracks from DC")
             emit(emptyList())
         }
     }
-
-    fun getBookmarkedTracks(): Flow<List<GetBookmarkedTracksQuery.Data.BookmarkedTracksItem>> = flow {
-        try {
-            val response = connector.getBookmarkedTracks.execute()
-            emit(response.data.bookmarkedTracks)
-        } catch (e: Exception) {
-            Timber.e(e, "Failed to fetch bookmarked tracks from DC")
-            emit(emptyList())
-        }
-    }
-
-    suspend fun createTrack(title: String, albumId: String, audioUrl: String, isCommunity: Boolean) {
-        try {
-            connector.createTrack.execute(
-                title = title,
-                audioUrl = audioUrl,
-                isCommunity = isCommunity
-            ) {
-                this.albumId = albumId
-            }
-        } catch (e: Exception) {
-            Timber.e(e, "Failed to create track")
-        }
-    }
-
-    suspend fun bookmarkTrack(trackId: String): Boolean {
+    
+    suspend fun getEpisode(episodeUri: String): com.musically.studio.network.MaveEpisode? {
         return try {
-            connector.bookmarkTrack.execute(trackId = trackId)
+            supabaseClient.postgrest["episodes"].select {
+                filter { eq("uri", episodeUri) }
+            }.decodeSingleOrNull<com.musically.studio.network.MaveEpisode>()
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    suspend fun getTrack(trackId: String): com.musically.studio.network.MaveTrack? {
+        return try {
+            supabaseClient.postgrest["tracks"].select {
+                filter { eq("id", trackId) }
+            }.decodeSingleOrNull<com.musically.studio.network.MaveTrack>()
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    suspend fun addTrackToPlaylist(trackId: String, playlistId: String): Boolean {
+        return try {
+            supabaseClient.postgrest["playlist_tracks"].insert(mapOf("track_id" to trackId, "playlist_id" to playlistId))
             true
         } catch (e: Exception) {
-            Timber.e(e, "Failed to bookmark track")
+            false
+        }
+    }
+    
+    suspend fun bookmarkTrack(trackId: String): Boolean {
+        return try {
+            supabaseClient.postgrest["bookmarks"].insert(mapOf("track_id" to trackId))
+            true
+        } catch (e: Exception) {
             false
         }
     }
     
     suspend fun likeTrack(trackId: String): Boolean {
         return try {
-            connector.likeTrack.execute(trackId = trackId)
+            supabaseClient.postgrest["likes"].insert(mapOf("track_id" to trackId))
             true
         } catch (e: Exception) {
-            Timber.e(e, "Failed to like track")
             false
         }
     }
 
     suspend fun unlikeTrack(trackId: String): Boolean {
         return try {
-            connector.removeLikedTrack.execute(trackId = trackId)
+            supabaseClient.postgrest["likes"].delete {
+                filter { eq("track_id", trackId) }
+            }
             true
         } catch (e: Exception) {
-            Timber.e(e, "Failed to unlike track")
             false
         }
     }
 
-    suspend fun addTrackToPlaylist(trackId: String, playlistId: String): Boolean {
+    suspend fun recordPlay(trackId: String) {
+        try {
+            supabaseClient.postgrest["play_history"].insert(mapOf("track_id" to trackId))
+        } catch (e: Exception) {
+            // Ignore
+        }
+    }
+
+    suspend fun createPlaylist(name: String): Boolean {
         return try {
-            connector.addTrackToPlaylist.execute(trackId = trackId, playlistId = playlistId)
+            supabaseClient.postgrest["playlists"].insert(mapOf("name" to name))
             true
         } catch (e: Exception) {
-            Timber.e(e, "Failed to add track to playlist")
             false
-        }
-    }
-
-    /**
-     * Records a play event for [trackId].
-     *
-     * This uses the DataConnect PlayHistory mutation to record when a user plays a track.
-     */
-    suspend fun recordPlay(trackId: String): Boolean {
-        return try {
-            connector.recordPlay.execute(trackId = trackId)
-            true
-        } catch (e: Exception) {
-            Timber.e(e, "Failed to record play for track $trackId")
-            false
-        }
-    }
-
-    fun searchTracks(query: String): Flow<List<SearchTracksQuery.Data.TracksItem>> = flow {
-        try {
-            val response = connector.searchTracks.execute(query = query)
-            emit(response.data.tracks)
-        } catch (e: Exception) {
-            Timber.e(e, "Failed to search tracks")
-            emit(emptyList())
-        }
-    }
-
-    fun searchPodcasts(query: String): Flow<List<SearchPodcastsQuery.Data.ShowsItem>> = flow {
-        try {
-            val response = connector.searchPodcasts.execute(query = query)
-            emit(response.data.shows)
-        } catch (e: Exception) {
-            Timber.e(e, "Failed to search podcasts")
-            emit(emptyList())
-        }
-    }
-
-    fun searchAudiobooks(query: String): Flow<List<SearchAudiobooksQuery.Data.AudiobooksItem>> = flow {
-        try {
-            val response = connector.searchAudiobooks.execute(query = query)
-            emit(response.data.audiobooks)
-        } catch (e: Exception) {
-            Timber.e(e, "Failed to search audiobooks")
-            emit(emptyList())
-        }
-    }
-
-    suspend fun getTrack(trackId: String): GetTrackQuery.Data.Track? {
-        return try {
-            val response = connector.getTrack.execute(id = trackId)
-            response.data.track
-        } catch (e: Exception) {
-            Timber.e(e, "Failed to fetch track")
-            null
-        }
-    }
-
-    fun getEpisodesForShow(showId: String): Flow<List<GetEpisodesForShowQuery.Data.EpisodesItem>> = flow {
-        try {
-            val response = connector.getEpisodesForShow.execute(showId = showId)
-            emit(response.data.episodes)
-        } catch (e: Exception) {
-            Timber.e(e, "Failed to fetch episodes for show")
-            emit(emptyList())
-        }
-    }
-
-    suspend fun getEpisode(episodeId: String): GetEpisodeQuery.Data.Episode? {
-        return try {
-            val response = connector.getEpisode.execute(id = episodeId)
-            response.data.episode
-        } catch (e: Exception) {
-            Timber.e(e, "Failed to fetch episode")
-            null
         }
     }
 
     suspend fun createJamSessionHistory(roomId: String, gameMode: String, participantCount: Int): Boolean {
         return try {
-            val uid = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.uid ?: "anonymous"
-            com.google.firebase.firestore.FirebaseFirestore.getInstance()
-                .collection("jam_session_history")
-                .add(
-                    mapOf(
-                        "roomId" to roomId,
-                        "gameMode" to gameMode,
-                        "hostId" to uid,
-                        "participantCount" to participantCount,
-                        "timestamp" to com.google.firebase.Timestamp.now()
-                    )
-                ).await()
+            supabaseClient.postgrest["jam_sessions"].insert(mapOf(
+                "room_id" to roomId,
+                "game_mode" to gameMode,
+                "participant_count" to participantCount
+            ))
             true
         } catch (e: Exception) {
-            Timber.e(e, "Failed to create Jam session history")
             false
         }
     }
 
     suspend fun saveEpisodeProgress(episodeId: String, progressMs: Int): Boolean {
         return try {
-            val uid = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.uid ?: return false
-            com.google.firebase.firestore.FirebaseFirestore.getInstance()
-                .collection("users")
-                .document(uid)
-                .collection("episode_progress")
-                .document(episodeId)
-                .set(
-                    mapOf(
-                        "episodeId" to episodeId,
-                        "progressMs" to progressMs,
-                        "lastPlayedAt" to com.google.firebase.Timestamp.now()
-                    )
-                ).await()
+            supabaseClient.postgrest["episode_progress"].upsert(mapOf(
+                "episode_id" to episodeId,
+                "progress_ms" to progressMs
+            ))
             true
         } catch (e: Exception) {
-            Timber.e(e, "Failed to save episode progress")
             false
         }
     }
+
     suspend fun savePodcastEpisode(
         showId: String,
         title: String,
         description: String,
         audioUrl: String,
         durationMs: Int,
-        publishDate: com.google.firebase.Timestamp
+        publishDate: Any
     ): Boolean {
         return try {
-            connector.seedEpisode.execute(
-                showId = showId,
-                title = title,
-                publishDate = publishDate
-            ) {
-                this.description = description
-                this.audioUrl = audioUrl
-                this.durationMs = durationMs.toLong().toInt()
-            }
+            supabaseClient.postgrest["episodes"].insert(mapOf(
+                "show_id" to showId,
+                "title" to title,
+                "description" to description,
+                "audio_url" to audioUrl,
+                "duration_ms" to durationMs
+            ))
             true
         } catch (e: Exception) {
-            Timber.e(e, "Failed to save podcast episode")
             false
+        }
+    }
+
+    suspend fun updateUserPreferences(favoriteArtists: List<String>): Boolean {
+        return try {
+            supabaseClient.postgrest["user_preferences"].upsert(mapOf(
+                "favorite_artists" to favoriteArtists
+            ))
+            true
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    suspend fun upsertUser(username: String, email: String, displayName: String): Boolean {
+        return try {
+            supabaseClient.postgrest["users"].upsert(mapOf(
+                "username" to username,
+                "email" to email,
+                "display_name" to displayName
+            ))
+            true
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    suspend fun searchTracks(query: String): List<MaveTrack> {
+        return try {
+            supabaseClient.postgrest["tracks"].select {
+                filter { ilike("title", "%$query%") }
+            }.decodeList<MaveTrack>()
+        } catch (e: Exception) {
+            emptyList()
+        }
+    }
+
+    fun getEpisodesForShow(showId: String): Flow<List<com.musically.studio.network.MaveEpisode>> = flow {
+        try {
+            emit(supabaseClient.postgrest["episodes"].select {
+                filter { eq("show_id", showId) }
+            }.decodeList<com.musically.studio.network.MaveEpisode>())
+        } catch (e: Exception) {
+            emit(emptyList())
+        }
+    }
+
+    fun getLatestEpisodes(): Flow<List<com.musically.studio.network.MaveEpisode>> = flow {
+        try {
+            emit(supabaseClient.postgrest["episodes"].select().decodeList<com.musically.studio.network.MaveEpisode>())
+        } catch (e: Exception) {
+            emit(emptyList())
+        }
+    }
+
+    suspend fun searchPodcasts(query: String): List<MavePodcast> {
+        return try {
+            supabaseClient.postgrest["podcasts"].select {
+                filter { ilike("name", "%$query%") }
+            }.decodeList<MavePodcast>()
+        } catch (e: Exception) {
+            emptyList()
+        }
+    }
+
+    suspend fun searchAudiobooks(query: String): List<MaveAudiobook> {
+        return try {
+            supabaseClient.postgrest["audiobooks"].select {
+                filter { ilike("title", "%$query%") }
+            }.decodeList<MaveAudiobook>()
+        } catch (e: Exception) {
+            emptyList()
         }
     }
 }

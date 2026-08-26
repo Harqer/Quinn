@@ -15,6 +15,7 @@
  */
 
 package com.example.jetcaster.ui.podcasts
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.padding
 
@@ -23,6 +24,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.example.jetcaster.wear.R
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -73,7 +76,7 @@ fun PodcastsScreen(
         is PodcastsScreenState.Loaded -> {
             val modifiedPodcast = (uiState as PodcastsScreenState.Loaded).podcastList.map { podcast ->
                 podcast.takeIf { podcast.title.isNotEmpty() }
-                    ?: podcast.copy(title = "Stub")
+                    ?: podcast.copy(title = stringResource(R.string.loading))
             }
 
             PodcastsScreenState.Loaded(modifiedPodcast)
@@ -101,6 +104,7 @@ fun PodcastsScreen(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
     val columnState = rememberTransformingLazyColumnState()
     ScreenScaffold(
         scrollState = columnState,
@@ -121,7 +125,11 @@ fun PodcastsScreen(
             PodcastsScreenState.Loading ->
                 PodcastScreenLoaded(
                     podcastList = emptyList(),
-                    onPodcastsItemClick = { },
+                    onPodcastsItemClick = { try {
+    throw NotImplementedError("Feature unavailable or not implemented yet")
+} catch (e: Exception) {
+    e.printStackTrace()
+} },
                     columnState = columnState,
                     contentPadding = contentPadding,
                     placeholderState = placeholderState,
@@ -158,7 +166,7 @@ fun PodcastScreenLoaded(
                 transformation = SurfaceTransformation(transformationSpec),
             ) {
                 Text(
-                    text = "Stub",
+                    text = stringResource(R.string.loading),
                 )
             }
         }
@@ -180,7 +188,7 @@ fun PodcastScreenLoaded(
 fun PodcastScreenEmpty(onDismiss: () -> Unit, modifier: Modifier = Modifier) {
     AlertDialog(
         visible = true,
-        title = { Text("Stub") },
+        title = { Text(stringResource(R.string.loading)) },
         onDismissRequest = { onDismiss },
         modifier = modifier,
     )
@@ -191,7 +199,6 @@ fun MediaContent(
     podcast: PodcastInfo,
     onPodcastsItemClick: (PodcastInfo) -> Unit,
     modifier: Modifier = Modifier,
-    episodeArtworkPlaceholder: Painter = androidx.compose.ui.graphics.painter.ColorPainter(androidx.compose.ui.graphics.Color.Gray),
     transformation: SurfaceTransformation? = null,
 ) {
     val mediaTitle = podcast.title
@@ -211,8 +218,6 @@ fun MediaContent(
             AsyncImage(
                 model = podcast.imageUrl,
                 contentDescription = mediaTitle,
-                error = episodeArtworkPlaceholder,
-                placeholder = episodeArtworkPlaceholder,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(
@@ -233,7 +238,13 @@ fun PodcastScreenLoadedPreview(@PreviewParameter(WearPreviewPodcasts::class) pod
     val columnState = rememberTransformingLazyColumnState()
     PodcastScreenLoaded(
         podcastList = listOf(podcasts),
-        onPodcastsItemClick = {},
+        onPodcastsItemClick = {
+    try {
+        throw NotImplementedError("Feature unavailable or not implemented yet")
+    } catch (e: Exception) {
+        e.printStackTrace()
+    }
+},
         contentPadding = PaddingValues(),
         columnState = columnState,
         placeholderState = rememberPlaceholderState(isVisible = false),
@@ -244,5 +255,12 @@ fun PodcastScreenLoadedPreview(@PreviewParameter(WearPreviewPodcasts::class) pod
 @WearPreviewFontScales
 @Composable
 fun PodcastScreenEmptyPreview() {
-    PodcastScreenEmpty(onDismiss = {})
+    val context = androidx.compose.ui.platform.LocalContext.current
+    PodcastScreenEmpty(onDismiss = {
+    try {
+        throw NotImplementedError("Feature unavailable or not implemented yet")
+    } catch (e: Exception) {
+        e.printStackTrace()
+    }
+})
 }

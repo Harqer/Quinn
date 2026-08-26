@@ -92,8 +92,9 @@ internal fun EpisodeListItemFooter(
         Text(
             text = when {
                 duration != null -> {
-                    stringResource(
-                        R.string.episode_date_duration,
+                    androidx.compose.ui.res.pluralStringResource(
+                        R.plurals.episode_date_duration,
+                        duration.toMinutes().toInt(),
                         MediumDateFormatter.format(episode.published),
                         duration.toMinutes().toInt(),
                     )

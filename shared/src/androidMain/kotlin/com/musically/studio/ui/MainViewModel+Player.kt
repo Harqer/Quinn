@@ -29,7 +29,7 @@ import android.util.Base64
         // Player state is strictly local, but we can notify Gemini of user action if live.
         if (_isLiveSessionActive.value) {
             val state = if (_isPlaying.value) "playing" else "paused"
-            geminiLiveManager.sendText("User $state the playback.")
+            viewModelScope.launch { geminiLiveManager.sendText("User $state the playback.") }
         }
     }
 
@@ -56,7 +56,7 @@ import android.util.Base64
         _isPlaying.value = false
         mediaController?.stop()
         if (_isLiveSessionActive.value) {
-            geminiLiveManager.sendText("User stopped the playback.")
+            viewModelScope.launch { geminiLiveManager.sendText("User stopped the playback.") }
         }
     }
 
@@ -184,26 +184,14 @@ import android.util.Base64
         mediaController?.playWhenReady = true
         
         _isPlaying.value = true
-        _currentCoverUrl.value = track.album.images.firstOrNull()?.url
+        _currentCoverUrl.value = track.album?.images?.firstOrNull()?.url
         if (_isLiveSessionActive.value) {
-            geminiLiveManager.sendText("User is now playing track: ${track.name}")
+            viewModelScope.launch { geminiLiveManager.sendText("User is now playing track: ${track.name}") }
         }
         viewModelScope.launch { _shouldExpandBottomSheet.emit(true) }
     }
 
     suspend fun MainViewModel.getTrack(trackId: String): MaveTrack? {
-        val dto = dataConnectRepository.getTrack(trackId) ?: return null
-        return MaveTrack(
-            id = dto.id,
-            name = dto.title,
-            artists = listOf(MaveArtist(id = dto.album?.primaryArtist?.id ?: "", name = dto.album?.primaryArtist?.name ?: "Unknown Artist")),
-            album = MaveAlbum(
-                id = dto.album?.id ?: "",
-                name = dto.album?.title ?: "",
-                images = listOf(MaveImage(url = dto.coverUrl ?: dto.album?.coverUrl ?: ""))
-            ),
-            audioUrl = dto.audioUrl,
-            prompt = dto.prompt
-        )
+        return dataConnectRepository.getTrack(trackId)
     }
 

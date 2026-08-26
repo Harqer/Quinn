@@ -101,59 +101,23 @@ export const generateNarrativeSeries = onCall(
     }
 
     const ai = genkit({
-      plugins: [googleAI({ apiKey: GEMINI_API_KEY.value() })]
+      plugins: [googleAI({ apiKey: GEMINI_API_KEY.value() })],
+      promptDir: path.join(__dirname, "../../prompts")
     });
     
     try {
-      const promptFile = type === "podcast" ? "podcastNarrator.prompt" : "audiobookNarrator.prompt";
-      const promptPath = path.join(__dirname, "../../prompts", promptFile);
-      const fileContent = fs.readFileSync(promptPath, "utf-8");
+      const promptName = type === "podcast" ? "podcastNarrator" : "audiobookNarrator";
+      const narratorPrompt = ai.prompt(promptName);
       
-      const parts = fileContent.split("---");
-      const contentPart = parts.length > 2 ? parts[2] : fileContent;
-      
-      const systemMatch = contentPart.match(/\{\{role "system"\}\}([\s\S]*?)\{\{role "user"\}\}/);
-      let systemInstruction = systemMatch ? systemMatch[1].trim() : "";
-      
-      systemInstruction = systemInstruction.replace(/\{\{systemInstruction\}\}/g, "");
-      systemInstruction = systemInstruction.replace(/\{\{targetEpisodes\}\}/g, targetEpisodes.toString());
-      
-      if (previousContext) {
-        systemInstruction = systemInstruction.replace(/\{\{#if previousContext\}\}([\s\S]*?)\{\{\/if\}\}/, "$1");
-        systemInstruction = systemInstruction.replace(/\{\{previousContext\}\}/g, previousContext);
-      } else {
-        systemInstruction = systemInstruction.replace(/\{\{#if previousContext\}\}[\s\S]*?\{\{\/if\}\}/, "");
-      }
-
-      const response = await ai.generate({
-        model: "googleai/gemini-3.5-flash",
-        prompt: `Generate a narrative series about: ${topic}`,
-        config: {
-          systemInstruction,
-          responseMimeType: "application/json",
-          responseSchema: {
-            type: "object",
-            properties: {
-              newContext: { type: "string" },
-              episodes: {
-                type: "array",
-                items: {
-                  type: "object",
-                  properties: {
-                    title: { type: "string" },
-                    script: { type: "string" }
-                  },
-                  required: ["title", "script"]
-                }
-              }
-            },
-            required: ["newContext", "episodes"]
-          } as any
-        },
+      const response = await narratorPrompt({
+        visionDescription: `Generate a narrative series about: ${topic}`,
+        targetEpisodes: targetEpisodes,
+        previousContext: previousContext,
+        systemInstruction: "" // Handled internally by prompt
       });
 
-      let jsonText = response.text || "{}";
-      const seriesData = JSON.parse(jsonText);
+      // Genkit automatically parses JSON output when schema is defined in .prompt
+      const seriesData = response.output;
       
       let parentId: string;
       if (type === "podcast") {
@@ -219,15 +183,16 @@ export const renderNarrativeAudio = onCall(
     
     try {
       const { PubSub } = await import("@google-cloud/pubsub");
-      const { default: Redis } = await import("ioredis");
+      const admin = await import("firebase-admin");
       const { v4: uuidv4 } = await import("uuid");
+
+      if (!admin.apps.length) {
+        admin.initializeApp();
+      }
 
       const pubsub = new PubSub();
       const topicName = "audio-generation-tasks";
       
-      const redisHost = process.env.REDIS_HOST || "localhost";
-      const redis = new Redis({ host: redisHost, port: 6379 });
-
       const taskId = uuidv4();
       const payload = {
         taskId,
@@ -237,13 +202,15 @@ export const renderNarrativeAudio = onCall(
         type: "narrative"
       };
 
-      // Set pending state in Redis
-      await redis.hset(`task:${taskId}`, {
+      // Set pending state in Firebase Realtime Database
+      const db = admin.database();
+      await db.ref(`tasks/${taskId}`).set({
         status: "PENDING",
+        uid: request.auth.uid,
         type: "narrative",
-        episodeId
+        episodeId,
+        createdAt: admin.database.ServerValue.TIMESTAMP
       });
-      await redis.expire(`task:${taskId}`, 3600); // 1 hour TTL
 
       // Publish to Pub/Sub
       const dataBuffer = Buffer.from(JSON.stringify(payload));
@@ -277,14 +244,15 @@ export const generatePodcastAudio = onCall(
 
     try {
       const { PubSub } = await import("@google-cloud/pubsub");
-      const { default: Redis } = await import("ioredis");
+      const admin = await import("firebase-admin");
       const { v4: uuidv4 } = await import("uuid");
+
+      if (!admin.apps.length) {
+        admin.initializeApp();
+      }
 
       const pubsub = new PubSub();
       const topicName = "audio-generation-tasks";
-      
-      const redisHost = process.env.REDIS_HOST || "localhost";
-      const redis = new Redis({ host: redisHost, port: 6379 });
 
       const taskId = uuidv4();
       const payload = {
@@ -294,12 +262,14 @@ export const generatePodcastAudio = onCall(
         type: "podcast"
       };
 
-      // Set pending state in Redis
-      await redis.hset(`task:${taskId}`, {
+      // Set pending state in Firebase Realtime Database
+      const db = admin.database();
+      await db.ref(`tasks/${taskId}`).set({
         status: "PENDING",
-        type: "podcast"
+        uid: request.auth.uid,
+        type: "podcast",
+        createdAt: admin.database.ServerValue.TIMESTAMP
       });
-      await redis.expire(`task:${taskId}`, 3600); // 1 hour TTL
 
       // Publish to Pub/Sub
       const dataBuffer = Buffer.from(JSON.stringify(payload));
@@ -328,13 +298,21 @@ export const checkTaskStatus = onCall(
     }
 
     try {
-      const { default: Redis } = await import("ioredis");
-      const redisHost = process.env.REDIS_HOST || "localhost";
-      const redis = new Redis({ host: redisHost, port: 6379 });
+      const admin = await import("firebase-admin");
+      if (!admin.apps.length) {
+        admin.initializeApp();
+      }
 
-      const taskData = await redis.hgetall(`task:${taskId}`);
-      if (!taskData || Object.keys(taskData).length === 0) {
+      const db = admin.database();
+      const snapshot = await db.ref(`tasks/${taskId}`).once("value");
+      const taskData = snapshot.val();
+
+      if (!taskData) {
         return { status: "UNKNOWN" };
+      }
+
+      if (taskData.uid !== request.auth.uid) {
+        throw new HttpsError("not-found", "Task not found.");
       }
 
       return taskData;

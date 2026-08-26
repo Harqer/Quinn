@@ -31,6 +31,12 @@ android {
             "-opt-in=com.google.android.horologist.annotations.ExperimentalHorologistApi"
         ]
     }
+
+    packagingOptions {
+        resources {
+            excludes += ['rome-utils-2.1.0.jar']
+        }
+    }
 }
 
 dependencies {
@@ -74,5 +80,6 @@ dependencies {
     implementation(libs.coil.kt.compose)
 
     coreLibraryDesugaring(libs.core.jdk.desugaring)
+    implementation libs.androidx.compose.material.icons.extended
 
 }

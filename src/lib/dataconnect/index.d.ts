@@ -22,11 +22,6 @@ export enum SubscriptionTier {
 
 
 
-export interface AIPreset_Key {
-  id: string;
-  __typename?: 'AIPreset_Key';
-}
-
 export interface AddChatMessageData {
   chatMessage_insert: ChatMessage_Key;
 }
@@ -44,6 +39,11 @@ export interface AddTrackToPlaylistData {
 export interface AddTrackToPlaylistVariables {
   playlistId: string;
   trackId: string;
+}
+
+export interface AiPreset_Key {
+  id: string;
+  __typename?: 'AiPreset_Key';
 }
 
 export interface Album_Key {
@@ -86,11 +86,6 @@ export interface BookmarkedTrack_Key {
   __typename?: 'BookmarkedTrack_Key';
 }
 
-export interface CameraCapture_Key {
-  id: string;
-  __typename?: 'CameraCapture_Key';
-}
-
 export interface Category_Key {
   id: string;
   __typename?: 'Category_Key';
@@ -121,17 +116,6 @@ export interface CreateAudiobookVariables {
   narrator?: string | null;
   coverUrl?: string | null;
   storyContext?: string | null;
-}
-
-export interface CreateCameraCaptureData {
-  cameraCapture_insert: CameraCapture_Key;
-}
-
-export interface CreateCameraCaptureVariables {
-  imageUrl?: string | null;
-  videoUrl?: string | null;
-  environmentData?: string | null;
-  generatedTrackId?: string | null;
 }
 
 export interface CreateCoverArtData {
@@ -199,17 +183,6 @@ export interface CreateTrackVariables {
   durationMs?: number | null;
   prompt?: string | null;
   isCommunity: boolean;
-}
-
-export interface CreateVideoDigestionData {
-  videoDigestion_insert: VideoDigestion_Key;
-}
-
-export interface CreateVideoDigestionVariables {
-  videoUrl: string;
-  extractedAudioUrl?: string | null;
-  atmosphereSummary?: string | null;
-  generatedTrackId?: string | null;
 }
 
 export interface Episode_Key {
@@ -421,6 +394,24 @@ export interface GetEpisodesForShowVariables {
   showId: string;
 }
 
+export interface GetLatestEpisodesData {
+  episodes: ({
+    id: string;
+    title: string;
+    description?: string | null;
+    publishDate?: TimestampString | null;
+    durationMs: number;
+    audioUrl: string;
+    coverUrl?: string | null;
+    show: {
+      id: string;
+      title: string;
+      publisher: string;
+      coverUrl?: string | null;
+    } & Show_Key;
+  } & Episode_Key)[];
+}
+
 export interface GetLikedTracksData {
   likedTracks: ({
     track: {
@@ -546,22 +537,6 @@ export interface GetTrackVariables {
   id: string;
 }
 
-export interface GetUserCameraCapturesData {
-  cameraCaptures: ({
-    id: string;
-    imageUrl?: string | null;
-    videoUrl?: string | null;
-    environmentData?: string | null;
-    createdAt: TimestampString;
-    generatedTrack?: {
-      id: string;
-      title: string;
-      coverUrl?: string | null;
-      audioUrl: string;
-    } & Track_Key;
-  } & CameraCapture_Key)[];
-}
-
 export interface GetUserSettingsData {
   userSettings?: {
     userId: string;
@@ -598,22 +573,6 @@ export interface GetUserTracksData {
     isCommunity: boolean;
     createdAt: TimestampString;
   } & Track_Key)[];
-}
-
-export interface GetUserVideoDigestionsData {
-  videoDigestions: ({
-    id: string;
-    videoUrl: string;
-    extractedAudioUrl?: string | null;
-    atmosphereSummary?: string | null;
-    createdAt: TimestampString;
-    generatedTrack?: {
-      id: string;
-      title: string;
-      coverUrl?: string | null;
-      audioUrl: string;
-    } & Track_Key;
-  } & VideoDigestion_Key)[];
 }
 
 export interface GetUsersData {
@@ -653,12 +612,12 @@ export interface LikedTrack_Key {
 }
 
 export interface ListAiPresetsData {
-  aIPresets: ({
+  aiPresets: ({
     id: string;
     name: string;
     promptFragment: string;
     imageUrl?: string | null;
-  } & AIPreset_Key)[];
+  } & AiPreset_Key)[];
 }
 
 export interface ListChatMessagesData {
@@ -740,7 +699,7 @@ export interface PaymentHistory_Key {
 export interface PlayHistory_Key {
   userUid: string;
   trackId: string;
-  playedAt: TimestampString;
+  createdAt: TimestampString;
   __typename?: 'PlayHistory_Key';
 }
 
@@ -864,7 +823,7 @@ export interface SearchTracksVariables {
 }
 
 export interface SeedAiPresetData {
-  aIPreset_insert: AIPreset_Key;
+  aiPreset_insert: AiPreset_Key;
 }
 
 export interface SeedAiPresetVariables {
@@ -1052,11 +1011,6 @@ export interface User_Key {
   __typename?: 'User_Key';
 }
 
-export interface VideoDigestion_Key {
-  id: string;
-  __typename?: 'VideoDigestion_Key';
-}
-
 interface CreateTrackRef {
   /* Allow users to create refs without passing in DataConnect */
   (vars: CreateTrackVariables): MutationRef<CreateTrackData, CreateTrackVariables>;
@@ -1189,18 +1143,6 @@ export const bookmarkTrackRef: BookmarkTrackRef;
 export function bookmarkTrack(vars: BookmarkTrackVariables): MutationPromise<BookmarkTrackData, BookmarkTrackVariables>;
 export function bookmarkTrack(dc: DataConnect, vars: BookmarkTrackVariables): MutationPromise<BookmarkTrackData, BookmarkTrackVariables>;
 
-interface RecordPlayRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: RecordPlayVariables): MutationRef<RecordPlayData, RecordPlayVariables>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars: RecordPlayVariables): MutationRef<RecordPlayData, RecordPlayVariables>;
-  operationName: string;
-}
-export const recordPlayRef: RecordPlayRef;
-
-export function recordPlay(vars: RecordPlayVariables): MutationPromise<RecordPlayData, RecordPlayVariables>;
-export function recordPlay(dc: DataConnect, vars: RecordPlayVariables): MutationPromise<RecordPlayData, RecordPlayVariables>;
-
 interface RemoveBookmarkedTrackRef {
   /* Allow users to create refs without passing in DataConnect */
   (vars: RemoveBookmarkedTrackVariables): MutationRef<RemoveBookmarkedTrackData, RemoveBookmarkedTrackVariables>;
@@ -1212,42 +1154,6 @@ export const removeBookmarkedTrackRef: RemoveBookmarkedTrackRef;
 
 export function removeBookmarkedTrack(vars: RemoveBookmarkedTrackVariables): MutationPromise<RemoveBookmarkedTrackData, RemoveBookmarkedTrackVariables>;
 export function removeBookmarkedTrack(dc: DataConnect, vars: RemoveBookmarkedTrackVariables): MutationPromise<RemoveBookmarkedTrackData, RemoveBookmarkedTrackVariables>;
-
-interface CreateCameraCaptureRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (vars?: CreateCameraCaptureVariables): MutationRef<CreateCameraCaptureData, CreateCameraCaptureVariables>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars?: CreateCameraCaptureVariables): MutationRef<CreateCameraCaptureData, CreateCameraCaptureVariables>;
-  operationName: string;
-}
-export const createCameraCaptureRef: CreateCameraCaptureRef;
-
-export function createCameraCapture(vars?: CreateCameraCaptureVariables): MutationPromise<CreateCameraCaptureData, CreateCameraCaptureVariables>;
-export function createCameraCapture(dc: DataConnect, vars?: CreateCameraCaptureVariables): MutationPromise<CreateCameraCaptureData, CreateCameraCaptureVariables>;
-
-interface CreateVideoDigestionRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: CreateVideoDigestionVariables): MutationRef<CreateVideoDigestionData, CreateVideoDigestionVariables>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars: CreateVideoDigestionVariables): MutationRef<CreateVideoDigestionData, CreateVideoDigestionVariables>;
-  operationName: string;
-}
-export const createVideoDigestionRef: CreateVideoDigestionRef;
-
-export function createVideoDigestion(vars: CreateVideoDigestionVariables): MutationPromise<CreateVideoDigestionData, CreateVideoDigestionVariables>;
-export function createVideoDigestion(dc: DataConnect, vars: CreateVideoDigestionVariables): MutationPromise<CreateVideoDigestionData, CreateVideoDigestionVariables>;
-
-interface AddChatMessageRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: AddChatMessageVariables): MutationRef<AddChatMessageData, AddChatMessageVariables>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars: AddChatMessageVariables): MutationRef<AddChatMessageData, AddChatMessageVariables>;
-  operationName: string;
-}
-export const addChatMessageRef: AddChatMessageRef;
-
-export function addChatMessage(vars: AddChatMessageVariables): MutationPromise<AddChatMessageData, AddChatMessageVariables>;
-export function addChatMessage(dc: DataConnect, vars: AddChatMessageVariables): MutationPromise<AddChatMessageData, AddChatMessageVariables>;
 
 interface SeedTrackRef {
   /* Allow users to create refs without passing in DataConnect */
@@ -1441,6 +1347,30 @@ export const saveUserEpisodeProgressRef: SaveUserEpisodeProgressRef;
 export function saveUserEpisodeProgress(vars: SaveUserEpisodeProgressVariables): MutationPromise<SaveUserEpisodeProgressData, SaveUserEpisodeProgressVariables>;
 export function saveUserEpisodeProgress(dc: DataConnect, vars: SaveUserEpisodeProgressVariables): MutationPromise<SaveUserEpisodeProgressData, SaveUserEpisodeProgressVariables>;
 
+interface AddChatMessageRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: AddChatMessageVariables): MutationRef<AddChatMessageData, AddChatMessageVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: AddChatMessageVariables): MutationRef<AddChatMessageData, AddChatMessageVariables>;
+  operationName: string;
+}
+export const addChatMessageRef: AddChatMessageRef;
+
+export function addChatMessage(vars: AddChatMessageVariables): MutationPromise<AddChatMessageData, AddChatMessageVariables>;
+export function addChatMessage(dc: DataConnect, vars: AddChatMessageVariables): MutationPromise<AddChatMessageData, AddChatMessageVariables>;
+
+interface RecordPlayRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: RecordPlayVariables): MutationRef<RecordPlayData, RecordPlayVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: RecordPlayVariables): MutationRef<RecordPlayData, RecordPlayVariables>;
+  operationName: string;
+}
+export const recordPlayRef: RecordPlayRef;
+
+export function recordPlay(vars: RecordPlayVariables): MutationPromise<RecordPlayData, RecordPlayVariables>;
+export function recordPlay(dc: DataConnect, vars: RecordPlayVariables): MutationPromise<RecordPlayData, RecordPlayVariables>;
+
 interface GetUserTracksRef {
   /* Allow users to create refs without passing in DataConnect */
   (): QueryRef<GetUserTracksData, undefined>;
@@ -1573,30 +1503,6 @@ export const getBookmarkedTracksRef: GetBookmarkedTracksRef;
 export function getBookmarkedTracks(options?: ExecuteQueryOptions): QueryPromise<GetBookmarkedTracksData, undefined>;
 export function getBookmarkedTracks(dc: DataConnect, options?: ExecuteQueryOptions): QueryPromise<GetBookmarkedTracksData, undefined>;
 
-interface GetUserCameraCapturesRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (): QueryRef<GetUserCameraCapturesData, undefined>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect): QueryRef<GetUserCameraCapturesData, undefined>;
-  operationName: string;
-}
-export const getUserCameraCapturesRef: GetUserCameraCapturesRef;
-
-export function getUserCameraCaptures(options?: ExecuteQueryOptions): QueryPromise<GetUserCameraCapturesData, undefined>;
-export function getUserCameraCaptures(dc: DataConnect, options?: ExecuteQueryOptions): QueryPromise<GetUserCameraCapturesData, undefined>;
-
-interface GetUserVideoDigestionsRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (): QueryRef<GetUserVideoDigestionsData, undefined>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect): QueryRef<GetUserVideoDigestionsData, undefined>;
-  operationName: string;
-}
-export const getUserVideoDigestionsRef: GetUserVideoDigestionsRef;
-
-export function getUserVideoDigestions(options?: ExecuteQueryOptions): QueryPromise<GetUserVideoDigestionsData, undefined>;
-export function getUserVideoDigestions(dc: DataConnect, options?: ExecuteQueryOptions): QueryPromise<GetUserVideoDigestionsData, undefined>;
-
 interface GetPlaylistTracksRef {
   /* Allow users to create refs without passing in DataConnect */
   (vars: GetPlaylistTracksVariables): QueryRef<GetPlaylistTracksData, GetPlaylistTracksVariables>;
@@ -1668,18 +1574,6 @@ export const searchAudiobooksRef: SearchAudiobooksRef;
 
 export function searchAudiobooks(vars: SearchAudiobooksVariables, options?: ExecuteQueryOptions): QueryPromise<SearchAudiobooksData, SearchAudiobooksVariables>;
 export function searchAudiobooks(dc: DataConnect, vars: SearchAudiobooksVariables, options?: ExecuteQueryOptions): QueryPromise<SearchAudiobooksData, SearchAudiobooksVariables>;
-
-interface ListChatMessagesRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: ListChatMessagesVariables): QueryRef<ListChatMessagesData, ListChatMessagesVariables>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars: ListChatMessagesVariables): QueryRef<ListChatMessagesData, ListChatMessagesVariables>;
-  operationName: string;
-}
-export const listChatMessagesRef: ListChatMessagesRef;
-
-export function listChatMessages(vars: ListChatMessagesVariables, options?: ExecuteQueryOptions): QueryPromise<ListChatMessagesData, ListChatMessagesVariables>;
-export function listChatMessages(dc: DataConnect, vars: ListChatMessagesVariables, options?: ExecuteQueryOptions): QueryPromise<ListChatMessagesData, ListChatMessagesVariables>;
 
 interface ListSubscriptionPlansRef {
   /* Allow users to create refs without passing in DataConnect */
@@ -1824,4 +1718,28 @@ export const getMusicVideoForTrackRef: GetMusicVideoForTrackRef;
 
 export function getMusicVideoForTrack(vars: GetMusicVideoForTrackVariables, options?: ExecuteQueryOptions): QueryPromise<GetMusicVideoForTrackData, GetMusicVideoForTrackVariables>;
 export function getMusicVideoForTrack(dc: DataConnect, vars: GetMusicVideoForTrackVariables, options?: ExecuteQueryOptions): QueryPromise<GetMusicVideoForTrackData, GetMusicVideoForTrackVariables>;
+
+interface GetLatestEpisodesRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<GetLatestEpisodesData, undefined>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect): QueryRef<GetLatestEpisodesData, undefined>;
+  operationName: string;
+}
+export const getLatestEpisodesRef: GetLatestEpisodesRef;
+
+export function getLatestEpisodes(options?: ExecuteQueryOptions): QueryPromise<GetLatestEpisodesData, undefined>;
+export function getLatestEpisodes(dc: DataConnect, options?: ExecuteQueryOptions): QueryPromise<GetLatestEpisodesData, undefined>;
+
+interface ListChatMessagesRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: ListChatMessagesVariables): QueryRef<ListChatMessagesData, ListChatMessagesVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: ListChatMessagesVariables): QueryRef<ListChatMessagesData, ListChatMessagesVariables>;
+  operationName: string;
+}
+export const listChatMessagesRef: ListChatMessagesRef;
+
+export function listChatMessages(vars: ListChatMessagesVariables, options?: ExecuteQueryOptions): QueryPromise<ListChatMessagesData, ListChatMessagesVariables>;
+export function listChatMessages(dc: DataConnect, vars: ListChatMessagesVariables, options?: ExecuteQueryOptions): QueryPromise<ListChatMessagesData, ListChatMessagesVariables>;
 

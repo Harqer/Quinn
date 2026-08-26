@@ -175,20 +175,6 @@ exports.bookmarkTrack = function bookmarkTrack(dcOrVars, vars) {
 }
 ;
 
-const recordPlayRef = (dcOrVars, vars) => {
-  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
-  dcInstance._useGeneratedSdk();
-  return mutationRef(dcInstance, 'RecordPlay', inputVars);
-}
-recordPlayRef.operationName = 'RecordPlay';
-exports.recordPlayRef = recordPlayRef;
-
-exports.recordPlay = function recordPlay(dcOrVars, vars) {
-  const { dc: dcInstance, vars: inputVars } = validateArgs(connectorConfig, dcOrVars, vars, true);
-  return executeMutation(recordPlayRef(dcInstance, inputVars));
-}
-;
-
 const removeBookmarkedTrackRef = (dcOrVars, vars) => {
   const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
   dcInstance._useGeneratedSdk();
@@ -200,48 +186,6 @@ exports.removeBookmarkedTrackRef = removeBookmarkedTrackRef;
 exports.removeBookmarkedTrack = function removeBookmarkedTrack(dcOrVars, vars) {
   const { dc: dcInstance, vars: inputVars } = validateArgs(connectorConfig, dcOrVars, vars, true);
   return executeMutation(removeBookmarkedTrackRef(dcInstance, inputVars));
-}
-;
-
-const createCameraCaptureRef = (dcOrVars, vars) => {
-  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars);
-  dcInstance._useGeneratedSdk();
-  return mutationRef(dcInstance, 'CreateCameraCapture', inputVars);
-}
-createCameraCaptureRef.operationName = 'CreateCameraCapture';
-exports.createCameraCaptureRef = createCameraCaptureRef;
-
-exports.createCameraCapture = function createCameraCapture(dcOrVars, vars) {
-  const { dc: dcInstance, vars: inputVars } = validateArgs(connectorConfig, dcOrVars, vars);
-  return executeMutation(createCameraCaptureRef(dcInstance, inputVars));
-}
-;
-
-const createVideoDigestionRef = (dcOrVars, vars) => {
-  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
-  dcInstance._useGeneratedSdk();
-  return mutationRef(dcInstance, 'CreateVideoDigestion', inputVars);
-}
-createVideoDigestionRef.operationName = 'CreateVideoDigestion';
-exports.createVideoDigestionRef = createVideoDigestionRef;
-
-exports.createVideoDigestion = function createVideoDigestion(dcOrVars, vars) {
-  const { dc: dcInstance, vars: inputVars } = validateArgs(connectorConfig, dcOrVars, vars, true);
-  return executeMutation(createVideoDigestionRef(dcInstance, inputVars));
-}
-;
-
-const addChatMessageRef = (dcOrVars, vars) => {
-  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
-  dcInstance._useGeneratedSdk();
-  return mutationRef(dcInstance, 'AddChatMessage', inputVars);
-}
-addChatMessageRef.operationName = 'AddChatMessage';
-exports.addChatMessageRef = addChatMessageRef;
-
-exports.addChatMessage = function addChatMessage(dcOrVars, vars) {
-  const { dc: dcInstance, vars: inputVars } = validateArgs(connectorConfig, dcOrVars, vars, true);
-  return executeMutation(addChatMessageRef(dcInstance, inputVars));
 }
 ;
 
@@ -469,6 +413,34 @@ exports.saveUserEpisodeProgress = function saveUserEpisodeProgress(dcOrVars, var
 }
 ;
 
+const addChatMessageRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'AddChatMessage', inputVars);
+}
+addChatMessageRef.operationName = 'AddChatMessage';
+exports.addChatMessageRef = addChatMessageRef;
+
+exports.addChatMessage = function addChatMessage(dcOrVars, vars) {
+  const { dc: dcInstance, vars: inputVars } = validateArgs(connectorConfig, dcOrVars, vars, true);
+  return executeMutation(addChatMessageRef(dcInstance, inputVars));
+}
+;
+
+const recordPlayRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'RecordPlay', inputVars);
+}
+recordPlayRef.operationName = 'RecordPlay';
+exports.recordPlayRef = recordPlayRef;
+
+exports.recordPlay = function recordPlay(dcOrVars, vars) {
+  const { dc: dcInstance, vars: inputVars } = validateArgs(connectorConfig, dcOrVars, vars, true);
+  return executeMutation(recordPlayRef(dcInstance, inputVars));
+}
+;
+
 const getUserTracksRef = (dc) => {
   const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
   dcInstance._useGeneratedSdk();
@@ -634,36 +606,6 @@ exports.getBookmarkedTracks = function getBookmarkedTracks(dcOrOptions, options)
 }
 ;
 
-const getUserCameraCapturesRef = (dc) => {
-  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
-  dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'GetUserCameraCaptures');
-}
-getUserCameraCapturesRef.operationName = 'GetUserCameraCaptures';
-exports.getUserCameraCapturesRef = getUserCameraCapturesRef;
-
-exports.getUserCameraCaptures = function getUserCameraCaptures(dcOrOptions, options) {
-  
-  const { dc: dcInstance, vars: inputVars, options: inputOpts } = validateArgsWithOptions(connectorConfig, dcOrOptions, options, undefined,false, false);
-  return executeQuery(getUserCameraCapturesRef(dcInstance, inputVars), inputOpts && { fetchPolicy: inputOpts.fetchPolicy });
-}
-;
-
-const getUserVideoDigestionsRef = (dc) => {
-  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
-  dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'GetUserVideoDigestions');
-}
-getUserVideoDigestionsRef.operationName = 'GetUserVideoDigestions';
-exports.getUserVideoDigestionsRef = getUserVideoDigestionsRef;
-
-exports.getUserVideoDigestions = function getUserVideoDigestions(dcOrOptions, options) {
-  
-  const { dc: dcInstance, vars: inputVars, options: inputOpts } = validateArgsWithOptions(connectorConfig, dcOrOptions, options, undefined,false, false);
-  return executeQuery(getUserVideoDigestionsRef(dcInstance, inputVars), inputOpts && { fetchPolicy: inputOpts.fetchPolicy });
-}
-;
-
 const getPlaylistTracksRef = (dcOrVars, vars) => {
   const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
   dcInstance._useGeneratedSdk();
@@ -751,21 +693,6 @@ exports.searchAudiobooks = function searchAudiobooks(dcOrVars, varsOrOptions, op
   
   const { dc: dcInstance, vars: inputVars, options: inputOpts } = validateArgsWithOptions(connectorConfig, dcOrVars, varsOrOptions, options, true, true);
   return executeQuery(searchAudiobooksRef(dcInstance, inputVars), inputOpts && { fetchPolicy: inputOpts.fetchPolicy });
-}
-;
-
-const listChatMessagesRef = (dcOrVars, vars) => {
-  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
-  dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'ListChatMessages', inputVars);
-}
-listChatMessagesRef.operationName = 'ListChatMessages';
-exports.listChatMessagesRef = listChatMessagesRef;
-
-exports.listChatMessages = function listChatMessages(dcOrVars, varsOrOptions, options) {
-  
-  const { dc: dcInstance, vars: inputVars, options: inputOpts } = validateArgsWithOptions(connectorConfig, dcOrVars, varsOrOptions, options, true, true);
-  return executeQuery(listChatMessagesRef(dcInstance, inputVars), inputOpts && { fetchPolicy: inputOpts.fetchPolicy });
 }
 ;
 
@@ -946,5 +873,35 @@ exports.getMusicVideoForTrack = function getMusicVideoForTrack(dcOrVars, varsOrO
   
   const { dc: dcInstance, vars: inputVars, options: inputOpts } = validateArgsWithOptions(connectorConfig, dcOrVars, varsOrOptions, options, true, true);
   return executeQuery(getMusicVideoForTrackRef(dcInstance, inputVars), inputOpts && { fetchPolicy: inputOpts.fetchPolicy });
+}
+;
+
+const getLatestEpisodesRef = (dc) => {
+  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetLatestEpisodes');
+}
+getLatestEpisodesRef.operationName = 'GetLatestEpisodes';
+exports.getLatestEpisodesRef = getLatestEpisodesRef;
+
+exports.getLatestEpisodes = function getLatestEpisodes(dcOrOptions, options) {
+  
+  const { dc: dcInstance, vars: inputVars, options: inputOpts } = validateArgsWithOptions(connectorConfig, dcOrOptions, options, undefined,false, false);
+  return executeQuery(getLatestEpisodesRef(dcInstance, inputVars), inputOpts && { fetchPolicy: inputOpts.fetchPolicy });
+}
+;
+
+const listChatMessagesRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'ListChatMessages', inputVars);
+}
+listChatMessagesRef.operationName = 'ListChatMessages';
+exports.listChatMessagesRef = listChatMessagesRef;
+
+exports.listChatMessages = function listChatMessages(dcOrVars, varsOrOptions, options) {
+  
+  const { dc: dcInstance, vars: inputVars, options: inputOpts } = validateArgsWithOptions(connectorConfig, dcOrVars, varsOrOptions, options, true, true);
+  return executeQuery(listChatMessagesRef(dcInstance, inputVars), inputOpts && { fetchPolicy: inputOpts.fetchPolicy });
 }
 ;

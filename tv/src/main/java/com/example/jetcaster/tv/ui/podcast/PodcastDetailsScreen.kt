@@ -30,6 +30,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -227,9 +228,9 @@ private fun ToggleSubscriptionButton(
         0
     }
     val label = if (isSubscribed) {
-        "Stub"
+        stringResource(R.string.message_loading)
     } else {
-        "Stub"
+        stringResource(R.string.message_loading)
     }
     val action = if (isSubscribed) {
         unsubscribe

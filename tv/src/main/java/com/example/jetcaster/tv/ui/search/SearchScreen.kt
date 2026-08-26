@@ -16,6 +16,8 @@
 
 package com.example.jetcaster.tv.ui.search
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -33,6 +35,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -207,8 +210,8 @@ private fun KeywordInput(keyword: String, onKeywordInput: (String) -> Unit, modi
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(
-                        androidx.compose.ui.graphics.painter.ColorPainter(androidx.compose.ui.graphics.Color.Gray),
-                        contentDescription = "Stub",
+                        imageVector = Icons.Default.Search,
+                        contentDescription = stringResource(R.string.label_search),
                         modifier = Modifier.padding(end = 12.dp),
                     )
                     innerTextField()

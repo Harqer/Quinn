@@ -1,0 +1,1112 @@
+{
+    "codebase_map": {
+        "all_files": [
+            [
+                "build.gradle.kts",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/build.gradle.kts",
+                "/home/shaolin/lyria/.scratch/policy-audit-app"
+            ],
+            [
+                "gradle.properties",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/gradle.properties",
+                "/home/shaolin/lyria/.scratch/policy-audit-app"
+            ],
+            [
+                "settings.gradle.kts",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/settings.gradle.kts",
+                "/home/shaolin/lyria/.scratch/policy-audit-app"
+            ],
+            [
+                "build.gradle.kts",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/build.gradle.kts",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app"
+            ],
+            [
+                "google-services.json",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/google-services.json",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app"
+            ],
+            [
+                "proguard-rules.pro",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/proguard-rules.pro",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app"
+            ],
+            [
+                "release.jks",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/release.jks",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app"
+            ],
+            [
+                "AndroidManifest.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/AndroidManifest.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main"
+            ],
+            [
+                "MainActivity.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/MainActivity.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio"
+            ],
+            [
+                "MyApplication.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/MyApplication.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio"
+            ],
+            [
+                "MaveAppFunctionService.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/appfunctions/MaveAppFunctionService.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/appfunctions"
+            ],
+            [
+                "LyriaCarAppService.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/auto/LyriaCarAppService.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/auto"
+            ],
+            [
+                "LyriaCarScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/auto/LyriaCarScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/auto"
+            ],
+            [
+                "ic_launcher.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/mipmap-hdpi"
+            ],
+            [
+                "ic_launcher.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/mipmap-mdpi"
+            ],
+            [
+                "ic_launcher.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/mipmap-xhdpi"
+            ],
+            [
+                "ic_launcher.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/mipmap-xxhdpi"
+            ],
+            [
+                "ic_launcher.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/mipmap-xxxhdpi"
+            ],
+            [
+                "strings.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/values/strings.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/values"
+            ],
+            [
+                "themes.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/values/themes.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/values"
+            ],
+            [
+                "app_metadata.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/xml/app_metadata.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/xml"
+            ],
+            [
+                "automotive_app_desc.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/xml/automotive_app_desc.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/xml"
+            ],
+            [
+                "libs.versions.toml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/gradle/libs.versions.toml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/gradle"
+            ],
+            [
+                ".gitignore",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/.gitignore",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv"
+            ],
+            [
+                "build.gradle.kts",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/build.gradle.kts",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv"
+            ],
+            [
+                "proguard-rules.pro",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/proguard-rules.pro",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv"
+            ],
+            [
+                "AndroidManifest.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/AndroidManifest.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main"
+            ],
+            [
+                "JetCasterTvApp.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/JetCasterTvApp.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv"
+            ],
+            [
+                "MainActivity.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/MainActivity.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv"
+            ],
+            [
+                "MaveTvApp.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/MaveTvApp.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv"
+            ],
+            [
+                "CategoryInfoList.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/model/CategoryInfoList.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/model"
+            ],
+            [
+                "CategorySelection.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/model/CategorySelection.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/model"
+            ],
+            [
+                "EpisodeList.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/model/EpisodeList.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/model"
+            ],
+            [
+                "PodcastList.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/model/PodcastList.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/model"
+            ],
+            [
+                "JetcasterApp.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/JetcasterApp.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui"
+            ],
+            [
+                "JetcasterAppState.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/JetcasterAppState.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui"
+            ],
+            [
+                "NavigationState.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/NavigationState.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui"
+            ],
+            [
+                "Navigator.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/Navigator.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui"
+            ],
+            [
+                "Background.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/Background.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component"
+            ],
+            [
+                "Button.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/Button.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component"
+            ],
+            [
+                "ButtonWithIcon.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/ButtonWithIcon.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component"
+            ],
+            [
+                "Catalog.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/Catalog.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component"
+            ],
+            [
+                "EpisodeCard.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/EpisodeCard.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component"
+            ],
+            [
+                "EpisodeDateAndDuration.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/EpisodeDateAndDuration.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component"
+            ],
+            [
+                "EpisodeDetails.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/EpisodeDetails.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component"
+            ],
+            [
+                "EpisodeRow.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/EpisodeRow.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component"
+            ],
+            [
+                "ErrorState.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/ErrorState.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component"
+            ],
+            [
+                "Loading.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/Loading.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component"
+            ],
+            [
+                "NotAvailableFeature.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/NotAvailableFeature.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component"
+            ],
+            [
+                "PodcastCard.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/PodcastCard.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component"
+            ],
+            [
+                "Seekbar.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/Seekbar.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component"
+            ],
+            [
+                "Thumbnail.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/Thumbnail.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component"
+            ],
+            [
+                "TwoColumn.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/TwoColumn.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component"
+            ],
+            [
+                "DiscoverScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/discover/DiscoverScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/discover"
+            ],
+            [
+                "DiscoverScreenViewModel.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/discover/DiscoverScreenViewModel.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/discover"
+            ],
+            [
+                "EpisodeScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/episode/EpisodeScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/episode"
+            ],
+            [
+                "EpisodeScreenViewModel.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/episode/EpisodeScreenViewModel.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/episode"
+            ],
+            [
+                "LibraryScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/library/LibraryScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/library"
+            ],
+            [
+                "LibraryScreenViewModel.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/library/LibraryScreenViewModel.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/library"
+            ],
+            [
+                "PlayerScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/player/PlayerScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/player"
+            ],
+            [
+                "PlayerScreenViewModel.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/player/PlayerScreenViewModel.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/player"
+            ],
+            [
+                "PodcastDetailsScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/podcast/PodcastDetailsScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/podcast"
+            ],
+            [
+                "PodcastDetailsScreenViewModel.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/podcast/PodcastDetailsScreenViewModel.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/podcast"
+            ],
+            [
+                "ProfileScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/profile/ProfileScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/profile"
+            ],
+            [
+                "SearchScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/search/SearchScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/search"
+            ],
+            [
+                "SearchScreenViewModel.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/search/SearchScreenViewModel.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/search"
+            ],
+            [
+                "SettingsScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/settings/SettingsScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/settings"
+            ],
+            [
+                "Color.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/theme/Color.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/theme"
+            ],
+            [
+                "Space.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/theme/Space.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/theme"
+            ],
+            [
+                "Theme.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/theme/Theme.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/theme"
+            ],
+            [
+                "Type.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/theme/Type.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/theme"
+            ],
+            [
+                "ic_add.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable/ic_add.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable"
+            ],
+            [
+                "ic_forward_10.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable/ic_forward_10.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable"
+            ],
+            [
+                "ic_home.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable/ic_home.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable"
+            ],
+            [
+                "ic_info.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable/ic_info.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable"
+            ],
+            [
+                "ic_launcher_background.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable/ic_launcher_background.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable"
+            ],
+            [
+                "ic_launcher_foreground.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable/ic_launcher_foreground.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable"
+            ],
+            [
+                "ic_launcher_monochrome.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable/ic_launcher_monochrome.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable"
+            ],
+            [
+                "ic_library_music.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable/ic_library_music.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable"
+            ],
+            [
+                "ic_logo.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable/ic_logo.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable"
+            ],
+            [
+                "ic_pause.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable/ic_pause.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable"
+            ],
+            [
+                "ic_person.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable/ic_person.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable"
+            ],
+            [
+                "ic_play_arrow.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable/ic_play_arrow.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable"
+            ],
+            [
+                "ic_playlist_add.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable/ic_playlist_add.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable"
+            ],
+            [
+                "ic_remove.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable/ic_remove.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable"
+            ],
+            [
+                "ic_replay_10.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable/ic_replay_10.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable"
+            ],
+            [
+                "ic_search.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable/ic_search.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable"
+            ],
+            [
+                "ic_settings.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable/ic_settings.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable"
+            ],
+            [
+                "ic_skip_next.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable/ic_skip_next.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable"
+            ],
+            [
+                "ic_skip_previous.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable/ic_skip_previous.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable"
+            ],
+            [
+                "ic_video_library.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable/ic_video_library.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable"
+            ],
+            [
+                "ic_text_logo.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable-nodpi/ic_text_logo.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable-nodpi"
+            ],
+            [
+                "ic_launcher_foreground.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable-v26/ic_launcher_foreground.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/drawable-v26"
+            ],
+            [
+                "ic_launcher.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/mipmap-anydpi-v26"
+            ],
+            [
+                "ic_launcher_round.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/mipmap-anydpi-v26"
+            ],
+            [
+                "ic_launcher.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/mipmap-hdpi/ic_launcher.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/mipmap-hdpi"
+            ],
+            [
+                "ic_launcher_round.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/mipmap-hdpi/ic_launcher_round.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/mipmap-hdpi"
+            ],
+            [
+                "ic_launcher.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/mipmap-mdpi/ic_launcher.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/mipmap-mdpi"
+            ],
+            [
+                "ic_launcher_round.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/mipmap-mdpi/ic_launcher_round.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/mipmap-mdpi"
+            ],
+            [
+                "ic_launcher.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/mipmap-xhdpi/ic_launcher.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/mipmap-xhdpi"
+            ],
+            [
+                "ic_launcher_round.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/mipmap-xhdpi"
+            ],
+            [
+                "ic_launcher.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/mipmap-xxhdpi"
+            ],
+            [
+                "ic_launcher_round.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/mipmap-xxhdpi"
+            ],
+            [
+                "ic_launcher.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/mipmap-xxxhdpi"
+            ],
+            [
+                "ic_launcher_round.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/mipmap-xxxhdpi"
+            ],
+            [
+                "colors.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/values/colors.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/values"
+            ],
+            [
+                "strings.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/values/strings.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/values"
+            ],
+            [
+                "themes.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/values/themes.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/values"
+            ],
+            [
+                ".gitignore",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/.gitignore",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear"
+            ],
+            [
+                "build.gradle",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/build.gradle",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear"
+            ],
+            [
+                "proguard-rules.pro",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/proguard-rules.pro",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear"
+            ],
+            [
+                "AndroidManifest.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/AndroidManifest.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main"
+            ],
+            [
+                "JetcasterWearApplication.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/JetcasterWearApplication.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster"
+            ],
+            [
+                "MainActivity.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/MainActivity.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster"
+            ],
+            [
+                "MaveWearApp.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/MaveWearApp.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster"
+            ],
+            [
+                "WearApp.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/WearApp.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster"
+            ],
+            [
+                "ColorScheme.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/theme/ColorScheme.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/theme"
+            ],
+            [
+                "Shape.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/theme/Shape.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/theme"
+            ],
+            [
+                "Type.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/theme/Type.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/theme"
+            ],
+            [
+                "WearAppTheme.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/theme/WearAppTheme.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/theme"
+            ],
+            [
+                "JetcasterNavController.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/JetcasterNavController.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui"
+            ],
+            [
+                "MediaContent.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/components/MediaContent.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/components"
+            ],
+            [
+                "SettingsButtons.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/components/SettingsButtons.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/components"
+            ],
+            [
+                "EpisodeScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/episode/EpisodeScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/episode"
+            ],
+            [
+                "EpisodeViewModel.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/episode/EpisodeViewModel.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/episode"
+            ],
+            [
+                "LatestEpisodeViewModel.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/latest_episodes/LatestEpisodeViewModel.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/latest_episodes"
+            ],
+            [
+                "LatestEpisodesScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/latest_episodes/LatestEpisodesScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/latest_episodes"
+            ],
+            [
+                "LibraryScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/library/LibraryScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/library"
+            ],
+            [
+                "LibraryViewModel.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/library/LibraryViewModel.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/library"
+            ],
+            [
+                "PlayerScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/player/PlayerScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/player"
+            ],
+            [
+                "PlayerViewModel.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/player/PlayerViewModel.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/player"
+            ],
+            [
+                "PodcastDetailsScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/podcast/PodcastDetailsScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/podcast"
+            ],
+            [
+                "PodcastDetailsViewModel.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/podcast/PodcastDetailsViewModel.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/podcast"
+            ],
+            [
+                "PodcastsScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/podcasts/PodcastsScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/podcasts"
+            ],
+            [
+                "PodcastsViewModel.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/podcasts/PodcastsViewModel.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/podcasts"
+            ],
+            [
+                "WearPreviewEpisodes.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/preview/WearPreviewEpisodes.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/preview"
+            ],
+            [
+                "WearPreviewPodcasts.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/preview/WearPreviewPodcasts.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/preview"
+            ],
+            [
+                "QueueScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/queue/QueueScreen.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/queue"
+            ],
+            [
+                "QueueViewModel.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/queue/QueueViewModel.kt",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/queue"
+            ],
+            [
+                "delete.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable/delete.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable"
+            ],
+            [
+                "ic_launcher_foreground.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable/ic_launcher_foreground.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable"
+            ],
+            [
+                "ic_logo.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable/ic_logo.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable"
+            ],
+            [
+                "ic_playlist_add.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable/ic_playlist_add.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable"
+            ],
+            [
+                "music.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable/music.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable"
+            ],
+            [
+                "new_releases.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable/new_releases.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable"
+            ],
+            [
+                "play.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable/play.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable"
+            ],
+            [
+                "podcast.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable/podcast.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable"
+            ],
+            [
+                "refresh.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable/refresh.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable"
+            ],
+            [
+                "speed_15x.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable/speed_15x.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable"
+            ],
+            [
+                "speed_1x.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable/speed_1x.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable"
+            ],
+            [
+                "speed_2x.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable/speed_2x.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable"
+            ],
+            [
+                "splashscreen.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable/splashscreen.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable"
+            ],
+            [
+                "up_next.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable/up_next.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/drawable"
+            ],
+            [
+                "ic_launcher.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/mipmap-anydpi-v26"
+            ],
+            [
+                "colors.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/values/colors.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/values"
+            ],
+            [
+                "dimens.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/values/dimens.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/values"
+            ],
+            [
+                "strings.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/values/strings.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/values"
+            ],
+            [
+                "themes.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/values/themes.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/values"
+            ],
+            [
+                "dimens.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/values-round/dimens.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/values-round"
+            ],
+            [
+                "strings.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/values-round/strings.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/values-round"
+            ],
+            [
+                "themes.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/values-round/themes.xml",
+                "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/values-round"
+            ]
+        ],
+        "gradles": [
+            "/home/shaolin/lyria/.scratch/policy-audit-app/build.gradle.kts",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/settings.gradle.kts",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/app/build.gradle.kts",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/build.gradle.kts",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/build.gradle"
+        ],
+        "manifests": [
+            "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/AndroidManifest.xml",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/AndroidManifest.xml",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/AndroidManifest.xml"
+        ],
+        "source_code": [
+            "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/MainActivity.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/MyApplication.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/appfunctions/MaveAppFunctionService.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/auto/LyriaCarAppService.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/auto/LyriaCarScreen.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/values/strings.xml",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/values/themes.xml",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/xml/app_metadata.xml",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/xml/automotive_app_desc.xml",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/JetCasterTvApp.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/MainActivity.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/MaveTvApp.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/model/CategoryInfoList.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/model/CategorySelection.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/model/EpisodeList.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/model/PodcastList.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/JetcasterApp.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/JetcasterAppState.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/NavigationState.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/Navigator.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/Background.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/Button.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/ButtonWithIcon.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/Catalog.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/EpisodeCard.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/EpisodeDateAndDuration.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/EpisodeDetails.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/EpisodeRow.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/ErrorState.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/Loading.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/NotAvailableFeature.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/PodcastCard.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/Seekbar.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/Thumbnail.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/component/TwoColumn.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/discover/DiscoverScreen.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/discover/DiscoverScreenViewModel.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/episode/EpisodeScreen.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/episode/EpisodeScreenViewModel.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/library/LibraryScreen.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/library/LibraryScreenViewModel.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/player/PlayerScreen.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/player/PlayerScreenViewModel.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/podcast/PodcastDetailsScreen.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/podcast/PodcastDetailsScreenViewModel.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/profile/ProfileScreen.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/search/SearchScreen.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/search/SearchScreenViewModel.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/settings/SettingsScreen.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/theme/Color.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/theme/Space.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/theme/Theme.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/java/com/example/jetcaster/tv/ui/theme/Type.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/values/colors.xml",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/values/strings.xml",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/tv/src/main/res/values/themes.xml",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/JetcasterWearApplication.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/MainActivity.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/MaveWearApp.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/WearApp.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/theme/ColorScheme.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/theme/Shape.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/theme/Type.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/theme/WearAppTheme.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/JetcasterNavController.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/components/MediaContent.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/components/SettingsButtons.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/episode/EpisodeScreen.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/episode/EpisodeViewModel.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/latest_episodes/LatestEpisodeViewModel.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/latest_episodes/LatestEpisodesScreen.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/library/LibraryScreen.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/library/LibraryViewModel.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/player/PlayerScreen.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/player/PlayerViewModel.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/podcast/PodcastDetailsScreen.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/podcast/PodcastDetailsViewModel.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/podcasts/PodcastsScreen.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/podcasts/PodcastsViewModel.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/preview/WearPreviewEpisodes.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/preview/WearPreviewPodcasts.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/queue/QueueScreen.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/queue/QueueViewModel.kt",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/values/colors.xml",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/values/dimens.xml",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/values/strings.xml",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/values/themes.xml",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/values-round/dimens.xml",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/values-round/strings.xml",
+            "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/res/values-round/themes.xml"
+        ]
+    },
+    "data_safety_scan": {
+        "data_sources": {
+            "APP_INTERACTIONS": [
+                "wear/src/main/java/com/example/jetcaster/ui/components/MediaContent.kt (Pattern: onItemClick)",
+                "wear/src/main/java/com/example/jetcaster/ui/latest_episodes/LatestEpisodesScreen.kt (Pattern: onItemClick)",
+                "wear/src/main/java/com/example/jetcaster/ui/podcast/PodcastDetailsScreen.kt (Pattern: onItemClick)",
+                "wear/src/main/java/com/example/jetcaster/ui/queue/QueueScreen.kt (Pattern: onItemClick)"
+            ],
+            "AUDIO": [
+                "app/src/main/java/com/musically/studio/MainActivity.kt (Pattern: RECORD_AUDIO)"
+            ],
+            "CRASH_LOGS": [
+                "app/src/main/java/com/musically/studio/MyApplication.kt (Pattern: Crashlytics)"
+            ],
+            "MUSIC": [
+                "app/src/main/java/com/musically/studio/MainActivity.kt (Pattern: MediaController)",
+                "app/src/main/java/com/musically/studio/MyApplication.kt (Pattern: music)",
+                "app/src/main/java/com/musically/studio/appfunctions/MaveAppFunctionService.kt (Pattern: MediaSession)",
+                "app/src/main/java/com/musically/studio/auto/LyriaCarAppService.kt (Pattern: music)",
+                "app/src/main/java/com/musically/studio/auto/LyriaCarScreen.kt (Pattern: music)",
+                "app/src/main/res/values/strings.xml (Pattern: music)",
+                "app/src/main/res/xml/app_metadata.xml (Pattern: music)",
+                "tv/src/main/java/com/example/jetcaster/tv/MaveTvApp.kt (Pattern: music)",
+                "tv/src/main/java/com/example/jetcaster/tv/model/CategoryInfoList.kt (Pattern: music)",
+                "tv/src/main/java/com/example/jetcaster/tv/model/CategorySelection.kt (Pattern: music)",
+                "tv/src/main/java/com/example/jetcaster/tv/model/EpisodeList.kt (Pattern: music)",
+                "tv/src/main/java/com/example/jetcaster/tv/model/PodcastList.kt (Pattern: music)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/JetcasterAppState.kt (Pattern: music)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/component/Background.kt (Pattern: music)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/component/Catalog.kt (Pattern: music)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/component/EpisodeCard.kt (Pattern: music)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/component/EpisodeDetails.kt (Pattern: music)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/component/EpisodeRow.kt (Pattern: music)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/component/Loading.kt (Pattern: track)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/component/PodcastCard.kt (Pattern: music)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/component/Thumbnail.kt (Pattern: music)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/discover/DiscoverScreen.kt (Pattern: music)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/discover/DiscoverScreenViewModel.kt (Pattern: music)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/episode/EpisodeScreen.kt (Pattern: music)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/episode/EpisodeScreenViewModel.kt (Pattern: music)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/library/LibraryScreen.kt (Pattern: music)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/library/LibraryScreenViewModel.kt (Pattern: music)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/player/PlayerScreen.kt (Pattern: ExoPlayer)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/player/PlayerScreenViewModel.kt (Pattern: music)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/podcast/PodcastDetailsScreen.kt (Pattern: music)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/podcast/PodcastDetailsScreenViewModel.kt (Pattern: music)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/search/SearchScreen.kt (Pattern: music)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/search/SearchScreenViewModel.kt (Pattern: music)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/theme/Color.kt (Pattern: music)",
+                "tv/src/main/res/values/strings.xml (Pattern: playlist)",
+                "wear/src/main/java/com/example/jetcaster/MaveWearApp.kt (Pattern: music)",
+                "wear/src/main/java/com/example/jetcaster/theme/ColorScheme.kt (Pattern: music)",
+                "wear/src/main/java/com/example/jetcaster/theme/Type.kt (Pattern: music)",
+                "wear/src/main/java/com/example/jetcaster/ui/components/MediaContent.kt (Pattern: music)",
+                "wear/src/main/java/com/example/jetcaster/ui/episode/EpisodeScreen.kt (Pattern: music)",
+                "wear/src/main/java/com/example/jetcaster/ui/episode/EpisodeViewModel.kt (Pattern: music)",
+                "wear/src/main/java/com/example/jetcaster/ui/latest_episodes/LatestEpisodeViewModel.kt (Pattern: music)",
+                "wear/src/main/java/com/example/jetcaster/ui/latest_episodes/LatestEpisodesScreen.kt (Pattern: music)",
+                "wear/src/main/java/com/example/jetcaster/ui/library/LibraryScreen.kt (Pattern: music)",
+                "wear/src/main/java/com/example/jetcaster/ui/library/LibraryViewModel.kt (Pattern: music)",
+                "wear/src/main/java/com/example/jetcaster/ui/player/PlayerScreen.kt (Pattern: ExoPlayer)",
+                "wear/src/main/java/com/example/jetcaster/ui/player/PlayerViewModel.kt (Pattern: music)",
+                "wear/src/main/java/com/example/jetcaster/ui/podcast/PodcastDetailsScreen.kt (Pattern: music)",
+                "wear/src/main/java/com/example/jetcaster/ui/podcast/PodcastDetailsViewModel.kt (Pattern: music)",
+                "wear/src/main/java/com/example/jetcaster/ui/podcasts/PodcastsScreen.kt (Pattern: music)",
+                "wear/src/main/java/com/example/jetcaster/ui/podcasts/PodcastsViewModel.kt (Pattern: music)",
+                "wear/src/main/java/com/example/jetcaster/ui/preview/WearPreviewEpisodes.kt (Pattern: music)",
+                "wear/src/main/java/com/example/jetcaster/ui/preview/WearPreviewPodcasts.kt (Pattern: music)",
+                "wear/src/main/java/com/example/jetcaster/ui/queue/QueueScreen.kt (Pattern: music)",
+                "wear/src/main/java/com/example/jetcaster/ui/queue/QueueViewModel.kt (Pattern: music)"
+            ],
+            "OTHER_AUDIO": [
+                "app/src/main/java/com/musically/studio/appfunctions/MaveAppFunctionService.kt (Pattern: podcast)",
+                "app/src/main/res/xml/app_metadata.xml (Pattern: podcast)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/JetcasterApp.kt (Pattern: podcast)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/JetcasterAppState.kt (Pattern: podcast)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/component/Background.kt (Pattern: podcast)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/component/Catalog.kt (Pattern: podcast)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/component/EpisodeCard.kt (Pattern: podcast)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/component/EpisodeDetails.kt (Pattern: podcast)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/component/ErrorState.kt (Pattern: podcast)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/component/PodcastCard.kt (Pattern: podcast)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/component/Thumbnail.kt (Pattern: podcast)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/discover/DiscoverScreen.kt (Pattern: podcast)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/discover/DiscoverScreenViewModel.kt (Pattern: podcast)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/episode/EpisodeScreen.kt (Pattern: podcast)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/episode/EpisodeScreenViewModel.kt (Pattern: podcast)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/library/LibraryScreen.kt (Pattern: podcast)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/library/LibraryScreenViewModel.kt (Pattern: podcast)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/podcast/PodcastDetailsScreen.kt (Pattern: podcast)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/podcast/PodcastDetailsScreenViewModel.kt (Pattern: podcast)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/search/SearchScreen.kt (Pattern: podcast)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/search/SearchScreenViewModel.kt (Pattern: podcast)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/theme/Space.kt (Pattern: podcast)",
+                "tv/src/main/res/values/strings.xml (Pattern: podcast)",
+                "wear/src/main/java/com/example/jetcaster/WearApp.kt (Pattern: podcast)",
+                "wear/src/main/java/com/example/jetcaster/ui/JetcasterNavController.kt (Pattern: podcast)",
+                "wear/src/main/java/com/example/jetcaster/ui/components/MediaContent.kt (Pattern: podcast)",
+                "wear/src/main/java/com/example/jetcaster/ui/episode/EpisodeScreen.kt (Pattern: podcast)",
+                "wear/src/main/java/com/example/jetcaster/ui/episode/EpisodeViewModel.kt (Pattern: podcast)",
+                "wear/src/main/java/com/example/jetcaster/ui/latest_episodes/LatestEpisodeViewModel.kt (Pattern: podcast)",
+                "wear/src/main/java/com/example/jetcaster/ui/library/LibraryScreen.kt (Pattern: podcast)",
+                "wear/src/main/java/com/example/jetcaster/ui/library/LibraryViewModel.kt (Pattern: podcast)",
+                "wear/src/main/java/com/example/jetcaster/ui/player/PlayerScreen.kt (Pattern: podcast)",
+                "wear/src/main/java/com/example/jetcaster/ui/podcast/PodcastDetailsScreen.kt (Pattern: podcast)",
+                "wear/src/main/java/com/example/jetcaster/ui/podcast/PodcastDetailsViewModel.kt (Pattern: podcast)",
+                "wear/src/main/java/com/example/jetcaster/ui/podcasts/PodcastsScreen.kt (Pattern: podcast)",
+                "wear/src/main/java/com/example/jetcaster/ui/podcasts/PodcastsViewModel.kt (Pattern: podcast)",
+                "wear/src/main/java/com/example/jetcaster/ui/preview/WearPreviewEpisodes.kt (Pattern: podcast)",
+                "wear/src/main/java/com/example/jetcaster/ui/preview/WearPreviewPodcasts.kt (Pattern: podcast)",
+                "wear/src/main/res/values/strings.xml (Pattern: podcast)"
+            ],
+            "PERFORMANCE_DIAGNOSTICS": [
+                "app/src/main/java/com/musically/studio/MyApplication.kt (Pattern: Debug)",
+                "tv/src/main/res/values/strings.xml (Pattern: elapsed_time)",
+                "wear/src/main/java/com/example/jetcaster/JetcasterWearApplication.kt (Pattern: StrictMode)"
+            ],
+            "PHOTOS": [
+                "app/src/main/java/com/musically/studio/MainActivity.kt (Pattern: CAMERA)"
+            ],
+            "RACE_ETHNICITY": [
+                "app/src/main/java/com/musically/studio/appfunctions/MaveAppFunctionService.kt (Pattern: race)",
+                "wear/src/main/java/com/example/jetcaster/ui/podcasts/PodcastsScreen.kt (Pattern: race)"
+            ],
+            "USER_ACCOUNT": [
+                "app/src/main/java/com/musically/studio/MainActivity.kt (Pattern: CredentialManager)",
+                "app/src/main/res/values/themes.xml (Pattern: FirebaseAuth)"
+            ],
+            "VIDEOS": [
+                "app/src/main/java/com/musically/studio/MainActivity.kt (Pattern: MediaController)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/player/PlayerScreen.kt (Pattern: ExoPlayer)",
+                "wear/src/main/java/com/example/jetcaster/ui/player/PlayerScreen.kt (Pattern: ExoPlayer)"
+            ]
+        },
+        "disclosure": {
+            "-": [
+                "app/src/main/java/com/musically/studio/MainActivity.kt (Pattern: collect)",
+                "app/src/main/java/com/musically/studio/MyApplication.kt (Pattern: Accept)",
+                "tv/src/main/java/com/example/jetcaster/tv/MaveTvApp.kt (Pattern: collect)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/component/Seekbar.kt (Pattern: collect)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/discover/DiscoverScreen.kt (Pattern: collect)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/episode/EpisodeScreen.kt (Pattern: collect)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/library/LibraryScreen.kt (Pattern: collect)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/player/PlayerScreen.kt (Pattern: collect)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/podcast/PodcastDetailsScreen.kt (Pattern: collect)",
+                "tv/src/main/java/com/example/jetcaster/tv/ui/search/SearchScreen.kt (Pattern: collect)",
+                "wear/src/main/java/com/example/jetcaster/MaveWearApp.kt (Pattern: collect)",
+                "wear/src/main/java/com/example/jetcaster/WearApp.kt (Pattern: collect)",
+                "wear/src/main/java/com/example/jetcaster/ui/episode/EpisodeScreen.kt (Pattern: AlertDialog)",
+                "wear/src/main/java/com/example/jetcaster/ui/latest_episodes/LatestEpisodesScreen.kt (Pattern: AlertDialog)",
+                "wear/src/main/java/com/example/jetcaster/ui/library/LibraryScreen.kt (Pattern: collect)",
+                "wear/src/main/java/com/example/jetcaster/ui/player/PlayerScreen.kt (Pattern: collect)",
+                "wear/src/main/java/com/example/jetcaster/ui/podcast/PodcastDetailsScreen.kt (Pattern: AlertDialog)",
+                "wear/src/main/java/com/example/jetcaster/ui/podcasts/PodcastsScreen.kt (Pattern: AlertDialog)",
+                "wear/src/main/java/com/example/jetcaster/ui/queue/QueueScreen.kt (Pattern: AlertDialog)"
+            ]
+        },
+        "foreground_service": {
+            "-": [
+                "app/src/main/java/com/musically/studio/appfunctions/MaveAppFunctionService.kt (Pattern: startForeground)"
+            ]
+        },
+        "network_transmission": {
+            "-": [
+                "app/src/main/java/com/musically/studio/MyApplication.kt (Pattern: fetch)",
+                "wear/src/main/res/values/strings.xml (Pattern: fetch)"
+            ]
+        }
+    },
+    "found_urls": [],
+    "semantic_files": {
+        "MUSIC": [
+            "PlayerScreen.kt",
+            "PlayerScreenViewModel.kt",
+            "ic_library_music.xml",
+            "ic_playlist_add.xml",
+            "PlayerScreen.kt",
+            "PlayerViewModel.kt",
+            "ic_playlist_add.xml",
+            "music.xml"
+        ],
+        "OTHER_AUDIO": [
+            "PodcastList.kt",
+            "PodcastCard.kt",
+            "PodcastDetailsScreen.kt",
+            "PodcastDetailsScreenViewModel.kt",
+            "PodcastDetailsScreen.kt",
+            "PodcastDetailsViewModel.kt",
+            "PodcastsScreen.kt",
+            "PodcastsViewModel.kt",
+            "WearPreviewPodcasts.kt",
+            "podcast.xml"
+        ],
+        "VIDEOS": [
+            "ic_video_library.xml"
+        ]
+    }
+}

@@ -18,12 +18,15 @@ package com.example.jetcaster.tv.ui.component
 
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Modifier
 
 
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ButtonScale
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
 import androidx.tv.material3.Icon
 import androidx.tv.material3.IconButton
 import com.example.jetcaster.tv.R
@@ -31,7 +34,7 @@ import com.example.jetcaster.tv.R
 @Composable
 internal fun PlayButton(onClick: () -> Unit, modifier: Modifier = Modifier, scale: ButtonScale = ButtonDefaults.scale()) = ButtonWithIcon(
     iconId = 0,
-    label = "Stub",
+    label = stringResource(R.string.message_loading),
     onClick = onClick,
     modifier = modifier,
     scale = scale,
@@ -41,8 +44,8 @@ internal fun PlayButton(onClick: () -> Unit, modifier: Modifier = Modifier, scal
 internal fun EnqueueButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     IconButton(onClick = onClick, modifier = modifier) {
         Icon(
-            androidx.compose.ui.graphics.painter.ColorPainter(androidx.compose.ui.graphics.Color.Gray),
-            contentDescription = "Stub",
+            imageVector = Icons.Default.Add,
+            contentDescription = stringResource(R.string.message_loading),
         )
     }
 }
@@ -51,8 +54,8 @@ internal fun EnqueueButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
 internal fun InfoButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     IconButton(onClick = onClick, modifier = modifier) {
         Icon(
-            androidx.compose.ui.graphics.painter.ColorPainter(androidx.compose.ui.graphics.Color.Gray),
-            contentDescription = "Stub",
+            imageVector = Icons.Default.Info,
+            contentDescription = stringResource(R.string.message_loading),
         )
     }
 }
@@ -61,8 +64,8 @@ internal fun InfoButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
 internal fun PreviousButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     IconButton(onClick = onClick, modifier = modifier) {
         Icon(
-            androidx.compose.ui.graphics.painter.ColorPainter(androidx.compose.ui.graphics.Color.Gray),
-            contentDescription = "Stub",
+            imageVector = Icons.Default.ArrowBack,
+            contentDescription = stringResource(R.string.message_loading),
         )
     }
 }
@@ -71,8 +74,8 @@ internal fun PreviousButton(onClick: () -> Unit, modifier: Modifier = Modifier) 
 internal fun NextButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     IconButton(onClick = onClick, modifier = modifier) {
         Icon(
-            androidx.compose.ui.graphics.painter.ColorPainter(androidx.compose.ui.graphics.Color.Gray),
-            contentDescription = "Stub",
+            imageVector = Icons.Default.ArrowForward,
+            contentDescription = stringResource(R.string.message_loading),
         )
     }
 }
@@ -80,12 +83,12 @@ internal fun NextButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
 @Composable
 internal fun PlayPauseButton(isPlaying: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val (icon, description) = if (isPlaying) {
-        androidx.compose.ui.graphics.painter.ColorPainter(androidx.compose.ui.graphics.Color.Gray) to "Stub"
+        Icons.Default.PlayArrow to stringResource(R.string.message_loading)
     } else {
-        androidx.compose.ui.graphics.painter.ColorPainter(androidx.compose.ui.graphics.Color.Gray) to "Stub"
+        Icons.Default.PlayArrow to stringResource(R.string.message_loading)
     }
     IconButton(onClick = onClick, modifier = modifier) {
-        Icon(icon, description, modifier = Modifier.size(48.dp))
+        Icon(imageVector = icon, description, modifier = Modifier.size(48.dp))
     }
 }
 
@@ -93,8 +96,8 @@ internal fun PlayPauseButton(isPlaying: Boolean, onClick: () -> Unit, modifier: 
 internal fun RewindButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     IconButton(onClick = onClick, modifier = modifier) {
         Icon(
-            androidx.compose.ui.graphics.painter.ColorPainter(androidx.compose.ui.graphics.Color.Gray),
-            contentDescription = "Stub",
+            imageVector = Icons.Default.ArrowBack,
+            contentDescription = stringResource(R.string.message_loading),
         )
     }
 }
@@ -103,8 +106,8 @@ internal fun RewindButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
 internal fun SkipButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     IconButton(onClick = onClick, modifier = modifier) {
         Icon(
-            androidx.compose.ui.graphics.painter.ColorPainter(androidx.compose.ui.graphics.Color.Gray),
-            contentDescription = "Stub",
+            imageVector = Icons.Default.ArrowForward,
+            contentDescription = stringResource(R.string.message_loading),
         )
     }
 }

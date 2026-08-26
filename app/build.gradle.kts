@@ -7,8 +7,6 @@ plugins {
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.hilt)
     alias(libs.plugins.ksp)
-    alias(libs.plugins.google.services)
-    id("com.google.firebase.crashlytics")
 }
 
 val localProperties = Properties().apply {
@@ -42,7 +40,7 @@ android {
     defaultConfig {
         applicationId = "com.musically.studio"
         minSdk = 34
-        targetSdk = 35
+        targetSdk = 37
         versionCode = 1
         versionName = "1.0"
 
@@ -74,6 +72,15 @@ android {
         release {
             signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+        debug {
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -90,6 +97,9 @@ android {
     }
 
     packaging {
+        resources {
+            excludes += "rome-utils-2.1.0.jar"
+        }
         jniLibs {
             keepDebugSymbols.add("**/*.so")
         }
@@ -114,7 +124,7 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.ext.junit)
-    testImplementation(libs.mwdat.mockdevice)
+    androidTestImplementation(libs.mwdat.mockdevice)
 
     implementation(libs.mwdat.core)
     implementation(libs.mwdat.camera)
@@ -123,22 +133,17 @@ dependencies {
     // Required for Coroutines and Flows used by the DAT SDK
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
-    implementation("androidx.car.app:app:1.4.0")
+    implementation("androidx.car.app:app:1.7.0")
     implementation(project(":shared"))
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
     testImplementation(libs.hilt.testing)
     kspTest(libs.hilt.compiler)
-    implementation(platform(libs.firebase.bom))
-    implementation(libs.firebase.auth)
-    implementation(libs.firebase.functions)
-    implementation(libs.firebase.database)
-    implementation(libs.firebase.ai)
-    implementation(libs.firebase.crashlytics)
-    implementation(libs.firebase.analytics)
-    implementation(libs.firebase.appcheck.playintegrity)
-    implementation(libs.firebase.appcheck.debug)
+    implementation(libs.apollo.runtime)
+    implementation(platform(libs.supabase.bom))
+    implementation(libs.supabase.auth)
+    implementation(libs.ktor.client.okhttp)
     implementation(libs.recaptcha)
     
     implementation(libs.timber)

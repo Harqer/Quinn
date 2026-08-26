@@ -296,6 +296,8 @@ private fun EpisodePlayer(
     coroutineScope: CoroutineScope = rememberCoroutineScope(),
     focusRequester: FocusRequester = remember { FocusRequester() },
 ) {
+    val context = LocalContext.current
+
     Column(
         verticalArrangement = Arrangement.spacedBy(JetcasterAppDefaults.gap.section),
         modifier = Modifier

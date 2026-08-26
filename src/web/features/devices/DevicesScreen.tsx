@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Icon } from '../../components/atoms/Icon';
+import { Icon } from '../../components/core/Icon';
 import { DeviceStatusCard } from './components/DeviceStatusCard';
 import { DeviceListItem } from './components/DeviceListItem';
 

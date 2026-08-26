@@ -1,0 +1,77 @@
+{
+  "domain": "Data Safety and Privacy",
+  "findings": [
+    {
+      "psl_constant": "RACE_ETHNICITY",
+      "policy_id": "data_safety_section",
+      "issue_summary": "Data Safety Compliant (Local-Only): No race or ethnicity data is collected or transmitted. Both evidence points are pattern-matching false positives.",
+      "severity": "SUGGESTION",
+      "files_involved": [
+        "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/appfunctions/MaveAppFunctionService.kt",
+        "/home/shaolin/lyria/.scratch/policy-audit-app/wear/src/main/java/com/example/jetcaster/ui/podcasts/PodcastsScreen.kt"
+      ],
+      "evidence": "Full review of MaveAppFunctionService.kt shows only content search/playback/generation AppFunctions (searchContent, playPodcast, playEpisode, playAiSong, generatePodcast); no variable or logic refers to race or ethnicity. In PodcastsScreen.kt the 'race' pattern matches only e.printStackTrace() call sites at lines 131, 245, and 263 ('race' is a substring of 'printStackTrace'), which handle local exception logging and contain no demographic data.",
+      "recommendation": "No action required. Confirm the Play Store Data Safety form does NOT declare Race & Ethnicity as collected, since no such data is processed anywhere in the audited code.",
+      "is_transferred": false,
+      "user_initiated": false,
+      "is_third_party": false,
+      "prominent_disclosure_status": "EXEMPT",
+      "purpose": "Not collected - no race or ethnicity data is processed by the app",
+      "linked_to_user": false
+    },
+    {
+      "psl_constant": "USER_ACCOUNT",
+      "policy_id": "data_safety_section",
+      "issue_summary": "User-Initiated Collection: Account credentials/identifiers are transmitted off-device to the developer's authentication backend during explicit sign-in actions. Prominent disclosure is exempt (user-initiated), but this collection MUST be declared in the Play Store Data Safety form.",
+      "severity": "IMPORTANT",
+      "files_involved": [
+        "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/MainActivity.kt",
+        "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/res/values/themes.xml"
+      ],
+      "evidence": "MainActivity.kt:13-17 and 32-33 import androidx.credentials.CredentialManager, GetCredentialRequest, DigitalCredential, GetDigitalCredentialOption plus com.google.android.libraries.identity.googleid.GetGoogleIdOption/GoogleIdTokenCredential, indicating a Sign-in-with-Google credential retrieval flow that exchanges account tokens off-device. MainActivity.kt:212-219 (handleIntent/handleEmailLink) explicitly forwards a Supabase auth email link (containing the sign-in token) to the authentication service via viewModel.handleEmailLink(link) - the comment states 'Supabase auth links will be handled by Supabase SDK or mainViewModel directly'. MainActivity.kt:118 routes to Route.MfaVerification confirming a live account/MFA flow. themes.xml:9 defines Theme.Mave.FirebaseAuth used by the auth UI. All transfers occur only when the user actively signs in or taps the emailed auth link.",
+      "recommendation": "Declare User IDs / Email address (USER_ACCOUNT) as collected in the Play Store Data Safety form with purpose 'App functionality (Account management/Authentication)' and mark it as linked to the user. No prominent in-app disclosure is required because every transfer is triggered by an explicit user sign-in action.",
+      "is_transferred": true,
+      "user_initiated": true,
+      "is_third_party": false,
+      "prominent_disclosure_status": "EXEMPT",
+      "purpose": "App functionality - Account management and authentication",
+      "linked_to_user": true
+    },
+    {
+      "psl_constant": "CRASH_LOGS",
+      "policy_id": "prominent_disclosure_policy",
+      "issue_summary": "Background Transfer (Disclosure Claimed): Crash logs are uploaded automatically to Firebase Crashlytics (developer's Firebase project 'musically-studio'). Collection initialization is gated on prior user acceptance of the privacy policy, so disclosure evidence was found; requires Critic verification of the actual dialog text and flag persistence.",
+      "severity": "IMPORTANT",
+      "files_involved": [
+        "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/MyApplication.kt",
+        "/home/shaolin/lyria/.scratch/policy-audit-app/build.gradle.kts",
+        "/home/shaolin/lyria/.scratch/policy-audit-app/app/google-services.json"
+      ],
+      "evidence": "MyApplication.kt:27-28 reads SharedPreferences flag 'has_accepted_privacy_policy'; MyApplication.kt:34-37 plants CrashlyticsTree ONLY if hasAcceptedPrivacy is true ('Plant CrashlyticsTree only after the user has accepted the privacy policy') - this acts as an affirmative gatekeeper over the initialization of the crash-collection pipeline (Timber tree installation). Root build.gradle.kts:12 declares the com.google.firebase.crashlytics Gradle plugin v3.0.2, and app/google-services.json contains project_id 'musically-studio', confirming Firebase Crashlytics uploads crash reports off-device to the developer's Firebase backend (service provider, first party). Caveat: the com.musically.studio.logging.CrashlyticsTree implementation file and the UI dialog that sets the acceptance flag are not present in the audited source tree, so the disclosure wording and flag-setting order could not be directly inspected.",
+      "recommendation": "Verify that the privacy-policy acceptance dialog shown before consent explicitly states that crash logs and diagnostic data are collected and uploaded, that acceptance is persisted to 'has_accepted_privacy_policy' BEFORE any logging tree is installed, and that declining keeps Crashlytics disabled. Declare Crash Logs in the Play Store Data Safety form (collected, linked to device/install, purpose Analytics/Stability monitoring).",
+      "is_transferred": true,
+      "user_initiated": false,
+      "is_third_party": false,
+      "prominent_disclosure_status": "DISCLOSED",
+      "purpose": "Analytics - Stability monitoring and crash reporting",
+      "linked_to_user": false
+    },
+    {
+      "psl_constant": "PERFORMANCE_DIAGNOSTICS",
+      "policy_id": "data_safety_section",
+      "issue_summary": "Data Safety Compliant (Local-Only): Technical diagnostic logging observed at the evidence location is confined to on-device Logcat and only in debuggable builds; no independent off-device sink found.",
+      "severity": "SUGGESTION",
+      "files_involved": [
+        "/home/shaolin/lyria/.scratch/policy-audit-app/app/src/main/java/com/musically/studio/MyApplication.kt"
+      ],
+      "evidence": "MyApplication.kt:25 computes isDebug from ApplicationInfo.FLAG_DEBUGGABLE; MyApplication.kt:30-32 plants Timber.DebugTree() only when isDebug is true. Timber.DebugTree writes exclusively to the local Android Logcat buffer - there is no network or telemetry sink attached to it. Local state fields in MainActivity.kt (battery level, gesture strings, lines 65-68, 242-252) remain in-memory only. One caveat: in release builds with privacy accepted, Timber.e diagnostics such as 'Failed to initialize DAT' (MyApplication.kt:39-41) would be routed through the consented CrashlyticsTree whose forwarding scope is not visible in the audited tree.",
+      "recommendation": "No violation flagged under presumption of compliance. Double-check what com.musically.studio.logging.CrashlyticsTree forwards (logs vs. recorded exceptions) and, if performance/error diagnostics are included in Crashlytics payloads, reflect that in the Data Safety form declaration alongside the CRASH_LOGS entry.",
+      "is_transferred": false,
+      "user_initiated": false,
+      "is_third_party": false,
+      "prominent_disclosure_status": "EXEMPT",
+      "purpose": "Local functionality only - on-device debug logging",
+      "linked_to_user": false
+    }
+  ]
+}

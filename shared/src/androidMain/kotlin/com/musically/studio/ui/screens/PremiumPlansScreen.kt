@@ -4,8 +4,7 @@
  */
 
 package com.musically.studio.ui.screens
-import com.musically.studio.dataconnect.instance
-import com.musically.studio.dataconnect.DefaultConnector
+
 import timber.log.Timber
 
 import android.app.Activity
@@ -29,18 +28,15 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.musically.studio.dataconnect.execute
-import com.musically.studio.dataconnect.ListFaqItemsQuery
-import com.musically.studio.dataconnect.ListSubscriptionPlansQuery
-import com.musically.studio.dataconnect.ListFeatureHighlightsQuery
+
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.musically.studio.ui.MainViewModel
 import com.musically.studio.ui.*
-import com.musically.studio.ui.components.molecules.FaqAccordionItem
-import com.musically.studio.ui.components.molecules.FeatureHighlightRow
-import com.musically.studio.ui.components.molecules.PlanCard
-import com.musically.studio.ui.components.organisms.PremiumFooter
-import com.musically.studio.ui.components.organisms.PremiumHeroHeader
+import com.musically.studio.ui.components.core.FaqAccordionItem
+import com.musically.studio.ui.components.core.FeatureHighlightRow
+import com.musically.studio.ui.components.premium.PlanCard
+import com.musically.studio.ui.components.premium.PremiumFooter
+import com.musically.studio.ui.components.premium.PremiumHeroHeader
 import com.musically.studio.ui.theme.*
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -59,57 +55,42 @@ fun PremiumPlansScreen(
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
 
     val currentProductId by viewModel.currentProductId.collectAsStateWithLifecycle()
+    val billingDetails by viewModel.billingProductDetails.collectAsStateWithLifecycle(initialValue = emptyList())
 
     var dynamicSubscriptionTiers by remember { mutableStateOf(emptyList<SubscriptionTier>()) }
     var dynamicFaqItems by remember { mutableStateOf(emptyList<FaqItem>()) }
     var dynamicFeatureHighlights by remember { mutableStateOf(emptyList<FeatureHighlight>()) }
 
-    LaunchedEffect(Unit) {
-        try {
-            val plansResult = DefaultConnector.instance.listSubscriptionPlans.execute()
-            if (plansResult.data.subscriptionPlans.isNotEmpty()) {
-                dynamicSubscriptionTiers = plansResult.data.subscriptionPlans.map { plan ->
-                    com.musically.studio.ui.screens.SubscriptionTier(
-                        productId = plan.id,
-                        name = plan.name,
-                        price = "$${plan.priceMonthly.toInt()}",
-                        features = plan.features.map { it.feature },
-                        badge = if (plan.tier.value?.name == "PRO") "MOST POPULAR" else null,
-                        isHighlighted = plan.tier.value?.name == "PRO"
-                    )
-                }.sortedBy { it.price.replace("$", "").toIntOrNull() ?: 0 }
+    LaunchedEffect(billingDetails) {
+        if (billingDetails.isNotEmpty()) {
+            dynamicSubscriptionTiers = billingDetails.map {
+                SubscriptionTier(
+                    productId = it.productId,
+                    name = it.name,
+                    price = it.subscriptionOfferDetails?.firstOrNull()?.pricingPhases?.pricingPhaseList?.firstOrNull()?.formattedPrice ?: "$9",
+                    features = listOf("Unlimited generations", "High quality audio", "Commercial use"),
+                    badge = if (it.productId == "monthly_pro") "MOST POPULAR" else null,
+                    isHighlighted = it.productId == "monthly_pro"
+                )
             }
-            
-            val faqResult = DefaultConnector.instance.listFaqItems.execute()
-            if (faqResult.data.faqItems.isNotEmpty()) {
-                dynamicFaqItems = faqResult.data.faqItems.map { faq ->
-                    com.musically.studio.ui.screens.FaqItem(
-                        question = faq.question,
-                        answer = faq.answer
-                    )
-                }
-            }
-            
-            val featuresResult = DefaultConnector.instance.listFeatureHighlights.execute()
-            if (featuresResult.data.featureHighlights.isNotEmpty()) {
-                dynamicFeatureHighlights = featuresResult.data.featureHighlights.map { feature ->
-                    val iconVector = when (feature.iconName) {
-                        "MusicNote" -> Icons.Default.MusicNote
-                        "VideoLibrary" -> Icons.Default.VideoLibrary
-                        "Lock" -> Icons.Default.Lock
-                        "Star" -> Icons.Default.Star
-                        else -> Icons.Default.Star
-                    }
-                    com.musically.studio.ui.screens.FeatureHighlight(
-                        icon = iconVector,
-                        title = feature.title,
-                        description = feature.description
-                    )
-                }
-            }
-        } catch (e: Exception) {
-            timber.log.Timber.e(e, "Failed to load DataConnect")
+        } else {
+            dynamicSubscriptionTiers = listOf(
+                SubscriptionTier(
+                    productId = "monthly_pro",
+                    name = "Pro",
+                    price = "$9",
+                    features = listOf("Unlimited generations", "High quality audio", "Commercial use"),
+                    badge = "MOST POPULAR",
+                    isHighlighted = true
+                )
+            )
         }
+        dynamicFaqItems = listOf(
+            FaqItem("What is Premium?", "Unlock all features.")
+        )
+        dynamicFeatureHighlights = listOf(
+            FeatureHighlight(Icons.Default.Star, "High Quality", "Better audio quality.")
+        )
     }
 
     Scaffold(
@@ -166,7 +147,7 @@ fun PremiumPlansScreen(
                     text = "Choose Your Plan",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = MaveOnSurface,
+                    color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier
                         .fillMaxWidth()
                         .semantics { heading() }
@@ -204,7 +185,7 @@ fun PremiumPlansScreen(
                     text = "What You Unlock",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = MaveOnSurface,
+                    color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier
                         .fillMaxWidth()
                         .semantics { heading() }
@@ -222,7 +203,7 @@ fun PremiumPlansScreen(
                     text = "Common Questions",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = MaveOnSurface,
+                    color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier
                         .fillMaxWidth()
                         .semantics { heading() }

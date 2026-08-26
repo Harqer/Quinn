@@ -5,12 +5,7 @@
 
 package com.musically.studio.ui.screens
 
-import com.musically.studio.dataconnect.instance
-import com.musically.studio.dataconnect.execute
 
-import com.google.firebase.Firebase
-import com.google.firebase.functions.functions
-import kotlinx.coroutines.tasks.await
 import android.media.MediaPlayer
 import timber.log.Timber
 import androidx.lifecycle.ViewModel
@@ -60,6 +55,9 @@ class ChatViewModel @Inject constructor(
     private val _messages = MutableStateFlow<List<MaveChatMessage>>(emptyList())
     val messages: StateFlow<List<MaveChatMessage>> = _messages.asStateFlow()
 
+    private val _isLoading = MutableStateFlow(false)
+    val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
+
     private var isRecordingVoice = false
     private var recordingJob: kotlinx.coroutines.Job? = null
     private var audioRecord: AudioRecord? = null
@@ -70,6 +68,11 @@ class ChatViewModel @Inject constructor(
         }
         viewModelScope.launch {
             loadChatHistory()
+        }
+        viewModelScope.launch(Dispatchers.IO) {
+            com.musically.studio.WearableStreamingService.cameraFrames.collect { frameBytes ->
+                geminiLiveManager.sendVideoFrame(frameBytes)
+            }
         }
     }
 
@@ -90,13 +93,13 @@ class ChatViewModel @Inject constructor(
                 val name = call.optString("name")
                 val callId = call.optString("id")
                 try {
-                    val argsMap = mutableMapOf<String, Any?>()
+                    val argsMap = mutableMapOf<String, Any>()
                     val argsObj = call.optJSONObject("args")
                     if (argsObj != null) {
                         val keys = argsObj.keys()
                         while (keys.hasNext()) {
                             val key = keys.next()
-                            argsMap[key] = argsObj.get(key)
+                            argsObj.get(key)?.let { if (it != JSONObject.NULL) argsMap[key] = it }
                         }
                     }
                     val result = chatRepository.executeTool(name, argsMap)
@@ -110,50 +113,27 @@ class ChatViewModel @Inject constructor(
     }
 
     private suspend fun loadChatHistory() {
-        try {
-            val userId = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.uid ?: "anonymous"
-            val result = com.musically.studio.dataconnect.DefaultConnector.instance.listChatMessages.execute(userId = userId)
-            val msgs = result.data.chatMessages
-            
-            if (msgs.isNotEmpty()) {
-                val loadedMsgs = msgs.map {
-                    MaveChatMessage(
-                        id = it.id,
-                        sender = it.sender,
-                        text = it.text
-                    )
+        // Delegate to repository — returns emptyFlow() until Supabase migration is complete.
+        // When the repository is wired, this will automatically populate the message list.
+        chatRepository.getChatHistory(sessionId = "default").collect { history ->
+            if (history.isNotEmpty()) {
+                _messages.value = history.map { msg ->
+                    MaveChatMessage(id = System.currentTimeMillis().toString(), sender = if (msg.isUser) "user" else "assistant", text = msg.text)
                 }
-                _messages.value = loadedMsgs
-                return
             }
-        } catch (e: Exception) {
-            Timber.e(e, "Failed to load chat history")
         }
-        
-        _messages.value = emptyList()
     }
 
     private fun saveChatHistory() {
         // DataConnect handles messages individually as they are added, so this is unused.
         // We will call saveMessage(msg) below.
+        // Intentionally empty
     }
 
     private fun saveMessage(msg: MaveChatMessage) {
-        viewModelScope.launch {
-            collectGeminiEvents()
-        }
-        viewModelScope.launch {
-            try {
-                val userId = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.uid ?: "anonymous"
-                com.musically.studio.dataconnect.DefaultConnector.instance.addChatMessage.execute(
-                    userId = userId,
-                    sender = msg.sender,
-                    text = msg.text
-                )
-            } catch (e: Exception) {
-                Timber.e(e, "Failed to save message to Data Connect")
-            }
-        }
+        // NOTE: Supabase persistence migration pending — messages are not yet stored server-side.
+        // Route through chatRepository when the Edge Function is deployed.
+        Timber.w("[CHAT] Message not persisted (Supabase migration pending): sender=%s, id=%s", msg.sender, msg.id)
     }
 
     fun sendMessage(text: String) {
@@ -162,44 +142,26 @@ class ChatViewModel @Inject constructor(
         _messages.value = _messages.value + userMsg
         saveMessage(userMsg)
 
-        val responseId = (System.currentTimeMillis() + 1).toString()
-        var fullText = ""
-        var addedEmptyMessage = false
-
-        viewModelScope.launch {
-            collectGeminiEvents()
-        }
+        // Route through GeminiLiveManager — the AI reply arrives via the transcripts flow
+        // collected in collectGeminiEvents() which is already running from init{}.
         viewModelScope.launch {
             try {
-                generativeService.generateContentStream(text.trim()).collect { chunk ->
-                    val calls = chunk.candidates.firstOrNull()?.content?.parts?.filterIsInstance<com.google.firebase.ai.type.FunctionCallPart>() ?: emptyList()
-                    calls.forEach { call ->
-                        addedEmptyMessage = true
-                        handleToolCall(call.name, call.args)
-                    }
-                    val chunkText = chunk.text ?: ""
-                    if (chunkText.isNotEmpty()) {
-                        fullText += chunkText
-                        if (!addedEmptyMessage) {
-                            _messages.value = _messages.value + MaveChatMessage(id = responseId, sender = "ai", text = fullText)
-                            addedEmptyMessage = true
-                        } else {
-                            _messages.value = _messages.value.map { if (it.id == responseId) it.copy(text = fullText) else it }
-                        }
-                    }
-                }
-                
-                // Save AI message when stream completes
-                val finalMsg = _messages.value.find { it.id == responseId }
-                finalMsg?.let { saveMessage(it) }
+                geminiLiveManager.sendTextMessage(text.trim())
             } catch (e: Exception) {
-                Timber.e(e, "Error generating response")
-                handleError(e, responseId, addedEmptyMessage)
+                Timber.e(e, "[CHAT] Failed to send message to Gemini Live")
+                val errId = System.currentTimeMillis().toString()
+                _messages.value = _messages.value + MaveChatMessage(
+                    id = errId,
+                    sender = "ai",
+                    text = "[Error] Could not reach AI. Please check your connection and try again."
+                )
             }
         }
     }
 
     fun generateNarrativeSeries(topic: String, type: String = "podcast", targetEpisodes: Int = 3) {
+        val promptText = "Generate a $targetEpisodes-episode $type series about: $topic. " +
+            "For each episode provide a title, description, and full script."
         val userMsg = MaveChatMessage(
             id = System.currentTimeMillis().toString(),
             sender = "user",
@@ -208,115 +170,17 @@ class ChatViewModel @Inject constructor(
         _messages.value = _messages.value + userMsg
         saveMessage(userMsg)
 
-        val responseId = (System.currentTimeMillis() + 1).toString()
-        _messages.value = _messages.value + MaveChatMessage(
-            id = responseId,
-            sender = "ai",
-            text = "Writing $type script..."
-        )
-
-        viewModelScope.launch {
-            collectGeminiEvents()
-        }
+        // Route through GeminiLiveManager — the AI reply streams back via the transcripts flow.
         viewModelScope.launch {
             try {
-                val functions = Firebase.functions
-                val result = functions
-                    .getHttpsCallable("generateNarrativeSeries")
-                    .withTimeout(300, java.util.concurrent.TimeUnit.SECONDS)
-                    .call(
-                        mapOf(
-                            "topic" to topic,
-                            "type" to type,
-                            "targetEpisodes" to targetEpisodes
-                        )
-                    )
-                    .await()
-                
-                val resultData = result.data as? Map<*, *>
-                val newContext = resultData?.get("newContext") as? String
-                @Suppress("UNCHECKED_CAST")
-                val episodesList = resultData?.get("episodes") as? List<Map<String, String>> ?: emptyList()
-                
-                var generatedSeriesId: String? = null
-                val renderJobs = mutableListOf<Map<String, String>>()
-                
-                if (type == "podcast") {
-                    val createShowRes = com.musically.studio.dataconnect.DefaultConnector.instance.createPodcast.execute(
-                        title = "$topic Podcast",
-                        publisher = "Mave AI"
-                    ) {
-                        coverUrl = null
-                        description = "A generated podcast about $topic"
-                        storyContext = newContext
-                    }
-                    generatedSeriesId = createShowRes.data.show_insert?.id
-                    
-                    if (generatedSeriesId != null) {
-                        episodesList.forEach { ep ->
-                            val res = com.musically.studio.dataconnect.DefaultConnector.instance.seedEpisode.execute(
-                                showId = generatedSeriesId!!,
-                                title = ep["title"] ?: "Untitled Episode",
-                                publishDate = com.google.firebase.Timestamp.now()
-                            ) {
-                                description = ep["script"]
-                                audioUrl = null
-                                durationMs = 0
-                            }
-                            res.data.episode_insert?.id?.let {
-                                renderJobs.add(mapOf("episodeId" to it, "script" to (ep["script"] ?: "")))
-                            }
-                        }
-                    }
-                } else {
-                    val createBookRes = com.musically.studio.dataconnect.DefaultConnector.instance.createAudiobook.execute(
-                        title = "$topic Audiobook",
-                        authorId = "mave_ai"
-                    ) {
-                        narrator = "Mave AI"
-                        coverUrl = null
-                        storyContext = newContext
-                    }
-                    generatedSeriesId = createBookRes.data.audiobook_insert?.id
-                    
-                    if (generatedSeriesId != null) {
-                        episodesList.forEachIndexed { index, chapter ->
-                            val res = com.musically.studio.dataconnect.DefaultConnector.instance.seedChapter.execute(
-                                audiobookId = generatedSeriesId!!,
-                                title = chapter["title"] ?: "Chapter ${index + 1}",
-                                chapterNumber = index + 1
-                            ) {
-                                audioUrl = null
-                                durationMs = 0
-                            }
-                            res.data.chapter_insert?.id?.let {
-                                renderJobs.add(mapOf("episodeId" to it, "script" to (chapter["script"] ?: "")))
-                            }
-                        }
-                    }
-                }
-
-                _messages.value = _messages.value.map {
-                    if (it.id == responseId) it.copy(text = "Successfully generated and saved $type script with ${episodesList.size} episodes/chapters! Rendering audio now...") else it
-                }
-                
-                // Trigger background audio rendering here
-                launch(Dispatchers.IO) {
-                    renderJobs.forEach { job ->
-                        try {
-                            Firebase.functions
-                                .getHttpsCallable("renderNarrativeAudio")
-                                .call(job)
-                        } catch (e: Exception) {
-                            Timber.e(e, "Error triggering background audio render")
-                        }
-                    }
-                }
+                geminiLiveManager.sendTextMessage(promptText)
             } catch (e: Exception) {
-                Timber.e(e, "Error generating narrative")
-                _messages.value = _messages.value.map {
-                    if (it.id == responseId) it.copy(text = "[Error] Failed to generate script: ${e.message}") else it
-                }
+                Timber.e(e, "[CHAT] generateNarrativeSeries failed for type=%s", type)
+                _messages.value = _messages.value + MaveChatMessage(
+                    id = System.currentTimeMillis().toString(),
+                    sender = "ai",
+                    text = "[Error] $type generation failed. Please try again."
+                )
             }
         }
     }
@@ -346,17 +210,16 @@ class ChatViewModel @Inject constructor(
     }
 
     private fun handleToolCall(name: String, args: Map<String, Any?>) {
-        viewModelScope.launch {
-            collectGeminiEvents()
-        }
+        // Note: collectGeminiEvents() is already launched from init{} — do NOT re-launch it here.
         viewModelScope.launch {
             try {
+                val nonNullArgs = args.filterValues { it != null } as Map<String, Any>
                 when (name) {
-                    "generate_full_track" -> handleGenerateTrack(name, args)
-                    "tweak_instrumentation" -> handleTweakInstrumentation(name, args)
-                    "generate_cover_image" -> handleGenerateCoverArt(args)
-                    "generate_music_video" -> handleGenerateVideo(args)
-                    else -> handleGenericToolCall(name, args)
+                    "generate_full_track" -> handleGenerateTrack(name, nonNullArgs)
+                    "tweak_instrumentation" -> handleTweakInstrumentation(name, nonNullArgs)
+                    "generate_cover_image" -> handleGenerateCoverArt(nonNullArgs)
+                    "generate_music_video" -> handleGenerateVideo(nonNullArgs)
+                    else -> handleGenericToolCall(name, nonNullArgs)
                 }
             } catch (e: Exception) {
                 Timber.e(e, "Tool call '$name' failed")
@@ -370,13 +233,13 @@ class ChatViewModel @Inject constructor(
         }
     }
     
-    private suspend fun handleGenerateTrack(name: String, args: Map<String, Any?>) {
+    private suspend fun handleGenerateTrack(name: String, args: Map<String, Any>) {
         val result = chatRepository.executeTool(name, args)
         val resObj = result.optJSONObject("result")
         val audioUrl = resObj?.optString("audioUrl")
         val trackName = resObj?.optString("trackName")
         val artistName = resObj?.optString("artistName")
-        val responseText = resObj?.optString("response")?.takeIf { it.isNotBlank() } ?: "Here is your track!"
+        val responseText = resObj?.optString("response").let { if (it.isNullOrBlank()) "Here is your track!" else it }
         
         val chatTracks = if (!trackName.isNullOrBlank() && !artistName.isNullOrBlank()) {
             listOf(MaveChatTrack(title = trackName, artist = artistName))
@@ -410,7 +273,7 @@ class ChatViewModel @Inject constructor(
         }
     }
 
-    private suspend fun handleTweakInstrumentation(name: String, args: Map<String, Any?>) {
+    private suspend fun handleTweakInstrumentation(name: String, args: Map<String, Any>) {
         val result = chatRepository.executeTool(name, args)
         val audioUrl = result.optString("audioUrl").takeIf { it.isNotBlank() }
         _messages.value = _messages.value + MaveChatMessage(
@@ -454,7 +317,8 @@ class ChatViewModel @Inject constructor(
             text = "Generating your music video..."
         )
         val prompt = args["prompt"] as? String ?: ""
-        val result = chatRepository.generateVideo(prompt)
+        val trackId = args["trackId"] as? String ?: ""
+        val result = chatRepository.generateVideo(prompt, trackId)
         val url = result.optString("videoUrl").ifBlank { result.optString("url") }
         if (url.isNotBlank()) {
             _messages.value = _messages.value.map {
@@ -470,7 +334,7 @@ class ChatViewModel @Inject constructor(
         _messages.value.lastOrNull()?.let { saveMessage(it) }
     }
 
-    private suspend fun handleGenericToolCall(name: String, args: Map<String, Any?>) {
+    private suspend fun handleGenericToolCall(name: String, args: Map<String, Any>) {
         val result = chatRepository.executeTool(name, args)
         _messages.value = _messages.value + MaveChatMessage(
             id = System.currentTimeMillis().toString(),
@@ -551,6 +415,8 @@ class ChatViewModel @Inject constructor(
     }
 
     fun sendVisionFrame(base64: String, mimeType: String) {
-        geminiLiveManager.sendVideoFrame(base64, mimeType)
+        viewModelScope.launch {
+            geminiLiveManager.sendVideoFrame(base64, mimeType)
+        }
     }
 }

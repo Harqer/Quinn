@@ -51,7 +51,6 @@ fun MediaContent(
     episode: PlayerEpisode,
     onItemClick: (PlayerEpisode) -> Unit,
     modifier: Modifier = Modifier,
-    episodeArtworkPlaceholder: Painter = androidx.compose.ui.graphics.painter.ColorPainter(androidx.compose.ui.graphics.Color.Gray),
     transformation: SurfaceTransformation? = null,
 ) {
     val mediaTitle = episode.episodeInfo.title
@@ -88,8 +87,6 @@ fun MediaContent(
             AsyncImage(
                 model = episode.podcastImageUrl,
                 contentDescription = mediaTitle,
-                error = episodeArtworkPlaceholder,
-                placeholder = episodeArtworkPlaceholder,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(

@@ -40,9 +40,9 @@ class EpisodeScreenViewModel @Inject constructor(
                     val playerEpisode = PlayerEpisode(
                         podcastInfo = PodcastInfo(
                             uri = ep.show.id,
-                            title = ep.show.title,
+                            title = ep.show.name,
                             author = ep.show.publisher,
-                            imageUrl = ep.show.coverUrl ?: "",
+                            imageUrl = ep.show.imageUrl ?: "",
                             description = ""
                         ),
                         episodeInfo = EpisodeInfo(
@@ -51,9 +51,9 @@ class EpisodeScreenViewModel @Inject constructor(
                             title = ep.title,
                             summary = ep.description ?: "",
                             published = OffsetDateTime.now(), // Fallback if timestamp not mapped easily
-                            duration = java.time.Duration.ofMillis(ep.durationMs.toLong()),
+                            duration = java.time.Duration.ofMillis(ep.durationMs),
                             author = ep.show.publisher,
-                            mediaUrls = listOf(ep.audioUrl)
+                            mediaUrls = listOfNotNull(ep.audioUrl)
                         )
                     )
                     emit(playerEpisode)

@@ -8,7 +8,8 @@ import com.musically.studio.ui.jetcaster.core.player.model.PlayerEpisode
 import com.example.jetcaster.tv.model.EpisodeList
 import com.example.jetcaster.tv.model.PodcastList
 import com.musically.studio.data.repository.DataConnectRepository
-import com.musically.studio.dataconnect.GetPodcastsQuery
+import com.musically.studio.network.MavePodcast
+import com.musically.studio.network.MaveEpisode
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
@@ -28,7 +29,9 @@ class LibraryScreenViewModel @Inject constructor(
             list.map { it.toPodcastInfo() }
         }
 
-    private val latestEpisodeListFlow = flowOf(emptyList<PlayerEpisode>())
+    private val latestEpisodeListFlow = dataConnectRepository.getLatestEpisodes().map { list ->
+        list.map { it.toPlayerEpisode() }
+    }
 
     val uiState =
         combine(followingPodcastListFlow, latestEpisodeListFlow) { podcastList: List<PodcastInfo>, episodeList: List<PlayerEpisode> ->
@@ -47,12 +50,32 @@ class LibraryScreenViewModel @Inject constructor(
         episodePlayer.play(playerEpisode)
     }
 
-    private fun GetPodcastsQuery.Data.ShowsItem.toPodcastInfo() = PodcastInfo(
+    private fun MavePodcast.toPodcastInfo() = PodcastInfo(
         uri = id,
-        title = title,
+        title = name,
         author = publisher,
-        imageUrl = coverUrl ?: "",
+        imageUrl = imageUrl ?: "",
         description = description ?: "",
+    )
+
+    private fun MaveEpisode.toPlayerEpisode() = PlayerEpisode(
+        podcastInfo = com.musically.studio.ui.jetcaster.core.model.PodcastInfo(
+            uri = show.id,
+            title = show.name,
+            author = show.publisher,
+            imageUrl = show.imageUrl ?: "",
+            description = show.description ?: ""
+        ),
+        episodeInfo = com.musically.studio.ui.jetcaster.core.model.EpisodeInfo(
+            uri = id,
+            podcastUri = show.id,
+            title = title,
+            summary = description ?: "",
+            published = java.time.OffsetDateTime.now(),
+            duration = java.time.Duration.ofMillis(durationMs),
+            author = show.publisher,
+            mediaUrls = listOfNotNull(audioUrl)
+        )
     )
 }
 
