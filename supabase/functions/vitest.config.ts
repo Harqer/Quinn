@@ -6,6 +6,6 @@ export default defineConfig({
   test: {
     environment: 'node',
     globals: true,
-    include: ['_shared/**/*.test.ts'],
+    include: ['_shared/**/*.test.ts', 'generate-narrative/**/*.test.ts', 'generate-music/**/*.test.ts', 'generate-video/**/*.test.ts'],
   },
 });
