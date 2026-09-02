@@ -47,12 +47,14 @@ export const MobilePlayerScreen: React.FC<MobilePlayerScreenProps> = ({
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
-    setStartY(e.touches[0].clientY);
+    const touch = e.touches.item(0);
+    if (touch) setStartY(touch.clientY);
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
     if (startY !== null) {
-      setCurrentY(e.touches[0].clientY);
+      const touch = e.touches.item(0);
+      if (touch) setCurrentY(touch.clientY);
     }
   };
 

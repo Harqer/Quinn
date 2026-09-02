@@ -9,7 +9,10 @@
     "preview": "vite preview",
     "prepare": "husky",
     "test:web": "vitest run",
-    "test:functions": "vitest run --config supabase/functions/vitest.config.ts"
+    "test:functions": "vitest run --config supabase/functions/vitest.config.ts",
+    "typecheck:web": "tsc -p tsconfig.web.json --noEmit --pretty false",
+    "typecheck:functions": "tsc -p functions/tsconfig.json --noEmit --pretty false",
+    "typecheck": "npm run typecheck:web && npm run typecheck:functions"
   },
   "dependencies": {
     "@distube/ytdl-core": "^4.16.12",

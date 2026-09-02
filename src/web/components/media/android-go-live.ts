@@ -5,7 +5,7 @@
 
 import { LitElement, html, nothing } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { AndroidGoLiveStyles } from './android-go-live.styles.styles';
+import { AndroidGoLiveStyles } from './android-go-live.styles';
 
 @customElement('android-go-live')
 export class AndroidGoLive extends LitElement {

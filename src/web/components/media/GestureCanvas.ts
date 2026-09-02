@@ -53,9 +53,11 @@ export class GestureCanvas extends LitElement {
     this.ctx.strokeStyle = '#00ff88';
     this.ctx.lineWidth = 4;
     this.ctx.lineCap = 'round';
-    this.ctx.moveTo(this.points[0].x, this.points[0].y);
-    for (let i = 1; i < this.points.length; i++) {
-      this.ctx.lineTo(this.points[i].x, this.points[i].y);
+    const firstPoint = this.points[0];
+    if (!firstPoint) return;
+    this.ctx.moveTo(firstPoint.x, firstPoint.y);
+    for (const point of this.points.slice(1)) {
+      this.ctx.lineTo(point.x, point.y);
     }
     this.ctx.stroke();
   }

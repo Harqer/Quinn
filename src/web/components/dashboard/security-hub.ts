@@ -7,6 +7,26 @@ import { LitElement, html, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { renderSecurityStyles } from './renderSecurity.styles';
 
+interface UpgradePlan {
+  readonly vulnerableLines?: string;
+  readonly riskLevel?: string;
+  readonly explanation?: string;
+  readonly remediation?: string;
+  readonly command?: string;
+}
+
+interface SecurityAlert {
+  readonly alertId: string;
+  readonly severity?: string;
+  readonly packageName: string;
+  readonly ecosystem: string;
+  readonly summary: string;
+  readonly timestamp: string | number;
+  readonly description: string;
+  readonly firstPatchedVersion?: string;
+  readonly upgradePlan?: UpgradePlan;
+}
+
 @customElement('security-hub')
 export class SecurityHub extends LitElement {
   static styles = renderSecurityStyles;
@@ -16,7 +36,7 @@ export class SecurityHub extends LitElement {
   @property({ type: Boolean }) spotifyConnected = false;
   @property({ type: Boolean }) spotifyTokenCopied = false;
   @property({ type: String }) spotifyAccessToken = "";
-  @property({ type: Array }) securityAlerts = [];
+  @property({ type: Array }) securityAlerts: SecurityAlert[] = [];
   @property({ type: Boolean }) securityAlertsLoading = false;
   @property({ type: String }) expandedAlertId = "";
 
@@ -203,7 +223,7 @@ export class SecurityHub extends LitElement {
                 <div class="alerts-list">
                   ${this.securityAlerts.map(alert => {
                     const isExpanded = this.expandedAlertId === alert.alertId;
-                    const plan = alert.upgradePlan || {};
+                    const plan: UpgradePlan = alert.upgradePlan ?? {};
                     const severityClass = `severity-${alert.severity || 'medium'}`;
 
                     return html`
@@ -280,7 +300,9 @@ export class SecurityHub extends LitElement {
                                             title="Copy shell command"
                                             @click=${(e: Event) => {
                                               e.stopPropagation();
-                                              navigator.clipboard.writeText(plan.command);
+                                              if (plan.command) {
+                                                navigator.clipboard.writeText(plan.command);
+                                              }
                                               this.dispatchEvent(new CustomEvent('command-copied', { bubbles: true, composed: true }));
                                             }}
                                           >

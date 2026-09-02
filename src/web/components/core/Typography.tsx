@@ -32,6 +32,7 @@ export const Typography: React.FC<TypographyProps> = ({
     'body-lg': 'text-body-lg',
     'body-md': 'text-body-md',
     'body-sm': 'text-body-sm',
+    'label-lg': 'text-label-lg',
     'label-md': 'text-label-md',
     'label-sm': 'text-label-sm',
   };

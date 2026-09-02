@@ -2,7 +2,7 @@ import React, { RefObject } from 'react';
 import { Icon } from '../core/Icon';
 
 interface LiveCameraViewProps {
-  videoRef: RefObject<HTMLVideoElement>;
+  videoRef: RefObject<HTMLVideoElement | null>;
   showCamera: boolean;
   isGenerating: boolean;
   onCapture: () => void;

@@ -5,7 +5,7 @@
 
 import { LitElement, html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { chatInterfaceStyles } from './chat-interface.styles.styles';
+import { chatInterfaceStyles } from './chat-interface.styles';
 
 @customElement('chat-interface')
 export class ChatInterface extends LitElement {
@@ -40,7 +40,7 @@ export class ChatInterface extends LitElement {
               <button 
                 class="mic-button ${this.isRecordingVoice ? "recording" : ""} ${this.voiceStatus === "processing" ? "disabled" : ""}"
                 ?disabled=${this.voiceStatus === "processing"}
-                @click=${(e) => this.dispatchEvent(new CustomEvent("toggle-voice-recording", {bubbles: true, composed: true}))}
+                @click=${(_event: MouseEvent) => this.dispatchEvent(new CustomEvent("toggle-voice-recording", {bubbles: true, composed: true}))}
                 title="${this.isRecordingVoice ? "Stop Recording" : "Start Recording Voice Command"}"
               >
                 <span class="material-icons-round mic-icon">

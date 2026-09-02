@@ -1,10 +1,11 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { MaveLogo } from '../core/MaveLogo';
+import type { MaveMode } from '../../hooks/mave/types';
 
 interface MaveHeaderHubProps {
-  mode: string;
-  switchMode: (mode: string) => void;
+  mode: MaveMode;
+  switchMode: (mode: MaveMode) => void;
   videoActive: boolean;
   setVideoActive: (active: boolean) => void;
 }

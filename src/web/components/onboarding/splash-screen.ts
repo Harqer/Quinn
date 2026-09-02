@@ -46,19 +46,19 @@ export class SplashScreen extends LitElement {
                 <div class="auth-email">${this.currentUser.email || t("Firebase Session Active")}</div>
               </div>
             </div>
-            <button class="auth-btn-signout" @click=${(e) => this.dispatchEvent(new CustomEvent("logout", {bubbles: true, composed: true}))}>
+            <button class="auth-btn-signout" @click=${(_event: MouseEvent) => this.dispatchEvent(new CustomEvent("logout", {bubbles: true, composed: true}))}>
               ${t('Sign Out')}
             </button>
           ` : html`
             <div class="auth-email" style="margin-bottom: 0.25rem;">${t('Enterprise Role Authentication Required')}</div>
-            <button class="auth-btn-google" @click=${(e) => this.dispatchEvent(new CustomEvent("login-google", {bubbles: true, composed: true}))}>
+            <button class="auth-btn-google" @click=${(_event: MouseEvent) => this.dispatchEvent(new CustomEvent("login-google", {bubbles: true, composed: true}))}>
               <span class="material-icons-round">login</span>
               ${t('Sign In with Google')}
             </button>
           `}
         </div>
 
-        <button class="splash-btn" @click=${(e) => this.dispatchEvent(new CustomEvent("launch-experience", {bubbles: true, composed: true}))}>
+        <button class="splash-btn" @click=${(_event: MouseEvent) => this.dispatchEvent(new CustomEvent("launch-experience", {bubbles: true, composed: true}))}>
           ${t('Launch Experience')}
         </button>
       </div>

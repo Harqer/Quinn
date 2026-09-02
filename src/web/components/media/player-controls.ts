@@ -5,10 +5,14 @@
 
 import { LitElement, html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { playerControlsStyles } from './player-controls.styles.styles';
+import { playerControlsStyles } from './player-controls.styles';
 
 import '../chat/chat-interface.ts';
 import './orchestrator-deck.ts';
+
+interface PromptTag {
+  readonly text: string;
+}
 
 @customElement('player-controls')
 export class PlayerControls extends LitElement {
@@ -33,7 +37,7 @@ export class PlayerControls extends LitElement {
   @property() gestureY: any;
   @property() currentPlayingPitch: any;
   @property() harmonicVoicing: any;
-  @property() prompts: any;
+  @property({ type: Array }) prompts: PromptTag[] = [];
 
   render() {
     
@@ -128,7 +132,7 @@ export class PlayerControls extends LitElement {
                       <div class="feedback-title">${this.videoLoadErrorTitle || "Camera Stream Failed"}</div>
                       <div class="feedback-desc">${this.videoLoadError}</div>
                       <div class="btn-group">
-                        <button class="feedback-btn" @click=${(e) => this.dispatchEvent(new CustomEvent("setup-camera", {bubbles: true, composed: true}))}>
+                        <button class="feedback-btn" @click=${(_event: MouseEvent) => this.dispatchEvent(new CustomEvent("setup-camera", {bubbles: true, composed: true}))}>
                           <span class="material-icons-round feedback-btn-icon">refresh</span>
                           Retry Setup
                         </button>
@@ -164,7 +168,7 @@ export class PlayerControls extends LitElement {
         ></orchestrator-deck>
         <div id="prompts-container">
           ${this.prompts.map(
-            (p) => html`
+            (p: PromptTag) => html`
               <div class="prompt-tag">
                 ${p.text}
               </div>
@@ -174,7 +178,7 @@ export class PlayerControls extends LitElement {
         <div id="controls">
           <button
             class="action-btn ${isPlaying ? "stop" : "play"}"
-            @click=${(e) => this.dispatchEvent(new CustomEvent("toggle-playback", {bubbles: true, composed: true}))}
+            @click=${(_event: MouseEvent) => this.dispatchEvent(new CustomEvent("toggle-playback", {bubbles: true, composed: true}))}
           >
             <span class="material-icons-round">
               ${isPlaying ? "stop" : "play_arrow"}

@@ -5,7 +5,29 @@
 
 import { LitElement, html, nothing } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { AndroidLibraryStyles } from './android-library.styles.styles';
+import { AndroidLibraryStyles } from './android-library.styles';
+
+interface SpotifyImage {
+  readonly url?: string;
+}
+
+interface SpotifyOwner {
+  readonly display_name?: string;
+}
+
+interface SpotifyPlaylist {
+  readonly id: string;
+  readonly name: string;
+  readonly images?: SpotifyImage[];
+  readonly owner?: SpotifyOwner;
+  readonly tracks?: { readonly total?: number };
+}
+
+interface SpotifyTrack {
+  readonly name: string;
+  readonly album?: { readonly images?: SpotifyImage[] };
+  readonly artists?: readonly { readonly name: string }[];
+}
 
 @customElement('android-library')
 export class AndroidLibrary extends LitElement {
@@ -14,13 +36,13 @@ export class AndroidLibrary extends LitElement {
   @property() generateFromSpotify: any;
   @property() connectSpotify: any;
   @property() disconnectSpotify: any;
-  @property() spotifyTopTracks: any;
+  @property({ type: Array }) spotifyTopTracks: SpotifyTrack[] = [];
   @property() isHapticsEnabled: any;
   @property() selectedPresetId: any;
   @property() spotifyLoading: any;
   @property() spotifySource: any;
   @property() saveManualSpotifyToken: any;
-  @property() spotifyPlaylists: any;
+  @property({ type: Array }) spotifyPlaylists: SpotifyPlaylist[] = [];
   @property() spotifyConnected: any;
   @property() selectPreset: any;
   @property() manualSpotifyToken: any;

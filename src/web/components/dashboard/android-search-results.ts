@@ -5,7 +5,7 @@
 
 import { LitElement, html, nothing } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { AndroidSearchResultsStyles } from './android-search-results.styles.styles';
+import { AndroidSearchResultsStyles } from './android-search-results.styles';
 
 @customElement('android-search-results')
 export class AndroidSearchResults extends LitElement {

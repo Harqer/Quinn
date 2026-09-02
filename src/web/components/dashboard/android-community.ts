@@ -5,15 +5,28 @@
 
 import { LitElement, html, nothing } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { AndroidCommunityStyles } from './android-community.styles.styles';
+import { AndroidCommunityStyles } from './android-community.styles';
+
+interface CommunityComment {
+  readonly user: string;
+  readonly time: string;
+  readonly text: string;
+  readonly coverUrl?: string;
+  readonly vibe?: string;
+}
+
+interface LiveStreamStats {
+  readonly listeners: number;
+  readonly likes: number;
+}
 
 @customElement('android-community')
 export class AndroidCommunity extends LitElement {
   static styles = AndroidCommunityStyles;
 
   @property() isHapticsEnabled: any;
-  @property() liveStreamStats: any;
-  @property() communityComments: any;
+  @property({ type: Object }) liveStreamStats: LiveStreamStats = { listeners: 0, likes: 0 };
+  @property({ type: Array }) communityComments: CommunityComment[] = [];
 
   render() {
       

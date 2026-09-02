@@ -39,9 +39,12 @@ import { initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, onIdTokenChanged } from "firebase/auth";
 import { getFirestore, doc, onSnapshot, setDoc, collection } from "firebase/firestore";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider, getToken } from "firebase/app-check";
-import firebaseConfig from "@/firebase-applet-config.json";
+import firebaseConfig from "./firebase-applet-config.json";
+import { readClientConfig } from "./src/web/config/clientConfig";
 
 console.log("[STARTUP] index.ts loader triggered.");
+
+const clientConfig = readClientConfig(import.meta.env, import.meta.env.DEV);
 
 // Initialize Firebase Client SDK
 let appAuth: any = null;
@@ -65,29 +68,39 @@ try {
   (window as any).firestoreCollection = collection;
 
   // Initialize App Check for client-side security
-  try {
-    const isDevelopment = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
-    if (isDevelopment) {
-      (window as any).FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+  if (clientConfig.appCheckSiteKey) {
+    try {
+      const isDevelopment = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+      if (isDevelopment) {
+        (window as any).FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+      }
+      const appCheck = initializeAppCheck(firebaseApp, {
+        provider: new ReCaptchaEnterpriseProvider(clientConfig.appCheckSiteKey),
+        isTokenAutoRefreshEnabled: true,
+      });
+      (window as any).firebaseAppCheck = appCheck;
+      (window as any).firebaseAppCheckGetToken = getToken;
+      console.log("[FIREBASE] App Check successfully configured.");
+    } catch (appCheckErr) {
+      console.error("[FIREBASE] App Check initialization failed:", appCheckErr);
+      if (!import.meta.env.DEV) {
+        throw appCheckErr;
+      }
     }
-    const appCheck = initializeAppCheck(firebaseApp, {
-      provider: new ReCaptchaEnterpriseProvider("6Ld_placeholder_recaptcha_enterprise_key"),
-      isTokenAutoRefreshEnabled: true,
-    });
-    (window as any).firebaseAppCheck = appCheck;
-    (window as any).firebaseAppCheckGetToken = getToken;
-    console.log("[FIREBASE] App Check successfully configured.");
-  } catch (appCheckErr) {
-    console.warn("[FIREBASE] App Check skipped or inactive in this environment:", appCheckErr);
+  } else {
+    console.info("[FIREBASE] App Check is intentionally inactive for local development.");
   }
 
   console.log("[FIREBASE] Firebase Client and Firestore SDK successfully configured.");
 } catch (err) {
   console.error("[FIREBASE] Error initializing client-side Firebase Auth/Firestore:", err);
+  if (!import.meta.env.DEV) {
+    throw err;
+  }
 }
 
-import { LyriaCamera } from "@/src/web/components/media/lyria_camera";
-import { ToastMessage } from "@/src/web/components/core/toast_message";
+import { LyriaCamera } from "./src/web/components/media/lyria_camera";
+import { ToastMessage } from "./src/web/components/core/toast_message";
 
 if (!customElements.get("toast-message")) {
   console.log("[LIFECYCLE] Defining 'toast-message' custom element manually...");
@@ -178,6 +191,4 @@ const init = async () => {
 };
 
 init();
-
-
 

@@ -14,6 +14,7 @@ export const ToastMessage: React.FC = () => {
       const timer = setTimeout(() => setVisible(false), 3000);
       return () => clearTimeout(timer);
     }
+    return undefined;
   }, [visible]);
 
   useEffect(() => {
