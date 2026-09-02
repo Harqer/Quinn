@@ -53,12 +53,12 @@ export const ConversationalSidebar: React.FC<ConversationalSidebarProps> = ({
               </div>
               <CopyButton text={m.text} showToast={showToast} variant="dashboard" />
             </div>
-            {m.sender === 'mave' && m.trackId && (
+            {m.sender === 'mave' && m.trackId && handleAction && (
               <div className="flex gap-4 mt-2 ml-2">
-                <button onClick={() => handleAction?.('like', m.trackId)} className="text-gray-500 hover:text-[#1DB954] transition-colors">
+                <button onClick={() => handleAction('like', m.trackId)} className="text-gray-500 hover:text-[#1DB954] transition-colors">
                   <span className="material-icons-round text-lg">favorite_border</span>
                 </button>
-                <button onClick={() => handleAction?.('bookmark', m.trackId)} className="text-gray-500 hover:text-white transition-colors">
+                <button onClick={() => handleAction('bookmark', m.trackId)} className="text-gray-500 hover:text-white transition-colors">
                   <span className="material-icons-round text-lg">bookmark_border</span>
                 </button>
               </div>

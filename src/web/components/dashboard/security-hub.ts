@@ -48,6 +48,16 @@ export class SecurityHub extends LitElement {
   private toggleAlertDetails(id: string) { this.dispatchEvent(new CustomEvent("toggle-alert", { detail: id, bubbles: true, composed: true })); }
   private dispatchError(msg: string) { this.dispatchEvent(new CustomEvent("error", { detail: msg, bubbles: true, composed: true })); }
 
+  private async copyCommand(command: string, event: Event) {
+    event.stopPropagation();
+    try {
+      await navigator.clipboard.writeText(command);
+      this.dispatchEvent(new CustomEvent('command-copied', { bubbles: true, composed: true }));
+    } catch {
+      this.dispatchError("Unable to copy shell command.");
+    }
+  }
+
   render() {
     
   
@@ -225,6 +235,7 @@ export class SecurityHub extends LitElement {
                     const isExpanded = this.expandedAlertId === alert.alertId;
                     const plan: UpgradePlan = alert.upgradePlan ?? {};
                     const severityClass = `severity-${alert.severity || 'medium'}`;
+                    const command = plan.command?.trim();
 
                     return html`
                       <div class="alert-card ${isExpanded ? 'expanded' : ''}">
@@ -294,20 +305,16 @@ export class SecurityHub extends LitElement {
                                       <div class="plan-section">
                                         <h6>Shell Upgrade Directive</h6>
                                         <div class="command-box">
-                                          <code>${plan.command}</code>
-                                          <button 
-                                            class="copy-command-btn"
-                                            title="Copy shell command"
-                                            @click=${(e: Event) => {
-                                              e.stopPropagation();
-                                              if (plan.command) {
-                                                navigator.clipboard.writeText(plan.command);
-                                              }
-                                              this.dispatchEvent(new CustomEvent('command-copied', { bubbles: true, composed: true }));
-                                            }}
-                                          >
-                                            <span class="material-icons-round">content_copy</span>
-                                          </button>
+                                          <code>${command || "No command available."}</code>
+                                          ${command ? html`
+                                            <button
+                                              class="copy-command-btn"
+                                              title="Copy shell command"
+                                              @click=${(event: Event) => void this.copyCommand(command, event)}
+                                            >
+                                              <span class="material-icons-round">content_copy</span>
+                                            </button>
+                                          ` : nothing}
                                         </div>
                                       </div>
                                     </div>

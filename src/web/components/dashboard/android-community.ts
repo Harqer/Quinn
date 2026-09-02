@@ -25,10 +25,12 @@ export class AndroidCommunity extends LitElement {
   static styles = AndroidCommunityStyles;
 
   @property() isHapticsEnabled: any;
-  @property({ type: Object }) liveStreamStats: LiveStreamStats = { listeners: 0, likes: 0 };
-  @property({ type: Array }) communityComments: CommunityComment[] = [];
+  @property({ type: Object }) liveStreamStats?: LiveStreamStats;
+  @property({ type: Array }) communityComments?: CommunityComment[];
 
   render() {
+    const liveStreamStats = this.liveStreamStats;
+    const communityComments = this.communityComments;
       
     return html`
       <link rel="stylesheet" href="/src/styles/interaction-design.css">
@@ -43,11 +45,11 @@ export class AndroidCommunity extends LitElement {
 
         <div class="live-metrics-bento">
           <div class="metric-mini-card">
-            <span class="metric-mini-val">${this.liveStreamStats.listeners}</span>
+            <span class="metric-mini-val">${liveStreamStats ? liveStreamStats.listeners : "Unavailable"}</span>
             <span class="metric-mini-lbl">Live Listeners</span>
           </div>
           <div class="metric-mini-card">
-            <span class="metric-mini-val">${this.liveStreamStats.likes}</span>
+            <span class="metric-mini-val">${liveStreamStats ? liveStreamStats.likes : "Unavailable"}</span>
             <span class="metric-mini-lbl">Fan Cheers</span>
           </div>
         </div>
@@ -61,11 +63,11 @@ export class AndroidCommunity extends LitElement {
           </div>
 
           <div class="chat-bubbles-scroll">
-            ${!this.communityComments || this.communityComments.length === 0 ? html`
-              <div class="chat-bubble-card skeleton-loader" style="height: 80px; margin-bottom: 12px; border-radius: 8px;"></div>
-              <div class="chat-bubble-card skeleton-loader" style="height: 80px; margin-bottom: 12px; border-radius: 8px;"></div>
-              <div class="chat-bubble-card skeleton-loader" style="height: 80px; margin-bottom: 12px; border-radius: 8px;"></div>
-            ` : this.communityComments.map(comment => html`
+            ${communityComments === undefined ? html`
+              <div class="chat-bubble-card">Live chat unavailable.</div>
+            ` : communityComments.length === 0 ? html`
+              <div class="chat-bubble-card">No fan requests yet.</div>
+            ` : communityComments.map(comment => html`
               <div class="chat-bubble-card" @click=${() => {
                 this.dispatchEvent(new CustomEvent("play-song", { detail: [comment.user + "'s Choice", "Live Request", comment.coverUrl || "", comment.vibe || ""], bubbles: true, composed: true }));
                 this.dispatchEvent(new CustomEvent('play-request', { detail: { user: comment.user }, bubbles: true, composed: true }));
