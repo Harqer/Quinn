@@ -79,7 +79,6 @@ jobs:
   validate_go_contract:
     name: Validate Go Connect Backend
     runs-on: ubuntu-latest
-    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
 
     steps:
       - name: Checkout Code
