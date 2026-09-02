@@ -64,9 +64,15 @@ class PlayerViewModel @Inject constructor(private val episodePlayer: EpisodePlay
         episodePlayer.rewindBy(Duration.ofSeconds(10))
     }
 
+    fun onNext() = episodePlayer.next()
+
+    fun onPrevious() = episodePlayer.previous()
+
     fun onPlaybackSpeedChange() {
-        // Not implemented in EpisodePlayer
-        // Intentionally empty
+        when (episodePlayer.playerSpeed) {
+            Duration.ofSeconds(2) -> episodePlayer.playerSpeed = Duration.ofSeconds(1)
+            else -> episodePlayer.increaseSpeed(Duration.ofMillis(500))
+        }
     }
 }
 

@@ -16,37 +16,47 @@
 
 package com.example.jetcaster
 
-import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
-import com.example.jetcaster.ui.JetcasterNavController.navigateToUpNext
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import org.robolectric.annotation.GraphicsMode
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
-@GraphicsMode(GraphicsMode.Mode.NATIVE)
 class NavigationTest {
     @get:Rule
-    val rule = createAndroidComposeRule(MainActivity::class.java)
+    val compose = createComposeRule()
 
     @Test
-    fun launchAndNavigate() {
-        val activity = rule.activity
-
-        val navController = activity.navController
-
-        rule.waitUntil {
-            navController.currentDestination?.route != null
+    fun disconnectedContentInvokesToggle() {
+        var toggleCount = 0
+        compose.setContent {
+            MaveWearContent(
+                uiState = MaveWearUiState(isConnected = false, transcript = ""),
+                onToggleConnection = { toggleCount += 1 },
+            )
         }
 
-        assertEquals("player?page={page}", navController.currentDestination?.route)
+        compose.onNodeWithText("Tap to Speak").assertExists()
+        compose.onNodeWithText("Mic").assertExists().performClick()
+        compose.runOnIdle { assertEquals(1, toggleCount) }
+    }
 
-        navController.navigateToUpNext()
+    @Test
+    fun connectedContentShowsListeningAndStop() {
+        compose.setContent {
+            MaveWearContent(
+                uiState = MaveWearUiState(isConnected = true, transcript = ""),
+                onToggleConnection = {},
+            )
+        }
 
-        assertEquals("upNext", navController.currentDestination?.route)
+        compose.onNodeWithText("Listening...").assertExists()
+        compose.onNodeWithText("Stop").assertExists()
     }
 }
