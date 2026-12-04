@@ -5,7 +5,7 @@
 
 import { LitElement, html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { bottomNavStyles } from './bottom-nav.styles.styles';
+import { bottomNavStyles } from './bottom-nav.styles';
 
 @customElement('bottom-nav')
 export class BottomNav extends LitElement {

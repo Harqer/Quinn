@@ -5,7 +5,7 @@
 
 import { LitElement, html, nothing } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { AndroidOptionsMenuStyles } from './android-options-menu.styles.styles';
+import { AndroidOptionsMenuStyles } from './android-options-menu.styles';
 
 @customElement('android-options-menu')
 export class AndroidOptionsMenu extends LitElement {

@@ -70,11 +70,14 @@ export class ToastMessage extends LitElement {
   private touchStartX = 0;
 
   private handleTouchStart(e: TouchEvent) {
-    this.touchStartX = e.touches[0].clientX;
+    const touch = e.touches.item(0);
+    if (touch) this.touchStartX = touch.clientX;
   }
 
   private handleTouchEnd(e: TouchEvent) {
-    const touchEndX = e.changedTouches[0].clientX;
+    const touch = e.changedTouches.item(0);
+    if (!touch) return;
+    const touchEndX = touch.clientX;
     if (Math.abs(this.touchStartX - touchEndX) > 50) {
       this.hide();
     }

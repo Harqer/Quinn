@@ -5,7 +5,7 @@
 
 import { LitElement, html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { renderAndroidExpandedPlayerStyles } from './renderAndroidExpandedPlayer.styles.styles';
+import { renderAndroidExpandedPlayerStyles } from './renderAndroidExpandedPlayer.styles';
 
 @customElement('android-expanded-player')
 export class AndroidExpandedPlayer extends LitElement {

@@ -5,7 +5,7 @@
 
 import { LitElement, html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { androidOnboardingFlowStyles } from './android-onboarding-flow.styles.styles';
+import { androidOnboardingFlowStyles } from './android-onboarding-flow.styles';
 
 @customElement('android-onboarding-flow')
 export class AndroidOnboardingFlow extends LitElement {

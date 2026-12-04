@@ -31,14 +31,20 @@ jobs:
       - name: Install Root Dependencies
         run: npm ci
 
+      - name: Typecheck Web and Firebase Functions
+        run: npm run typecheck
+
+      - name: Test verification tooling
+        run: npm run test:tooling
+
       - name: Build Web Applet Production Assets
         run: npm run build
 
       - name: Run Web Tests
         run: npm run test:web -- --run
 
-  validate_cloud_functions:
-    name: Build & Audit Firebase Cloud Functions
+  validate_supabase_functions:
+    name: Validate Supabase Functions
     runs-on: ubuntu-latest
 
     steps:
@@ -51,16 +57,58 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Build Firebase Cloud Functions
-        run: |
-          cd functions
-          npm ci
-          npm run build
+      - name: Install Root Dependencies
+        run: npm ci
 
-      - name: Run Cloud Functions Tests
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.9.5
+
+      - name: Typecheck Supabase Functions
+        run: npm run typecheck:supabase
+
+      - name: Test Supabase Functions
+        run: npm run test:functions
+
+      - name: Validate Supabase configuration
+        run: npx -y supabase@latest functions list --project-ref "$SUPABASE_PROJECT_REF"
+        env:
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+
+  validate_go_contract:
+    name: Validate Go Connect Backend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Go 1.25
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.0'
+          cache-dependency-path: backend/go.sum
+
+      - name: Set up Buf
+        uses: bufbuild/buf-setup-action@v1
+        with:
+          version: '1.57.2'
+
+      - name: Validate protobuf contract
         run: |
-          cd functions
-          npm test -- --runInBand
+          buf lint
+          buf format --exit-code --diff
+          buf generate
+          git diff --exit-code backend/gen shared/src/androidMain
+
+      - name: Test and vet Go backend
+        working-directory: backend
+        run: |
+          go test ./...
+          go test -race ./...
+          go build ./...
+          go vet ./...
 
   validate_android_companion:
     name: Build & Test Android Multi-Module Companion
@@ -79,15 +127,15 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Configure WDAT Secrets & Manifest Placeholders
+      - name: Configure WDAT Secrets
         env:
-          MOCK_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.META_WDAT_READ_TOKEN || secrets.GITHUB_TOKEN }}
+          MWDAT_APPLICATION_ID: ${{ secrets.MWDAT_APPLICATION_ID }}
+          MWDAT_CLIENT_TOKEN: ${{ secrets.MWDAT_CLIENT_TOKEN }}
         run: |
-          mkdir -p ~/.gradle
-          echo "github_token=${{ secrets.META_WDAT_READ_TOKEN || secrets.GITHUB_TOKEN }}" > local.properties
-          if [ ! -f "MWDAT.plist" ]; then
-            echo "<plist version=\"1.0\"><dict><key>CLIENT_TOKEN</key><string>0</string></dict></plist>" > MWDAT.plist
-          fi
+          test -n "$GITHUB_TOKEN"
+          test -n "$MWDAT_APPLICATION_ID"
+          test -n "$MWDAT_CLIENT_TOKEN"
 
       - name: Compile Kotlin Companion Classes Across Modules
         run: ./gradlew :shared:compileDebugKotlinAndroid :tv:compileDebugKotlinAndroid :wear:compileDebugKotlinAndroid --no-daemon

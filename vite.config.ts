@@ -1,4 +1,4 @@
-import path from 'path';
+import path from 'node:path';
 import { defineConfig } from 'vite';
 
 
@@ -12,7 +12,7 @@ export default defineConfig(() => {
       preview: {
         port: 3000,
         host: '0.0.0.0',
-        allowedHosts: true,
+        allowedHosts: ['localhost', '127.0.0.1'],
       },
       resolve: {
         alias: {

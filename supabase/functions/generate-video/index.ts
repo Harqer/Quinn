@@ -1,8 +1,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.7.1'
-import { GoogleGenAI } from 'npm:@google/genai'
+import { requireVideoProviders } from './provider-contract.ts'
 
-const GEMINI_API_KEY = Deno.env.get('GEMINI_API_KEY') as string
 const LUMA_API_KEY = Deno.env.get('LUMA_API_KEY') as string
 const HIGGSFIELD_API_KEY_ID = Deno.env.get('HIGGSFIELD_API_KEY_ID') as string
 const HIGGSFIELD_KEY_SECRET = Deno.env.get('HIGGSFIELD_KEY_SECRET') as string
@@ -35,14 +34,6 @@ serve(async (req) => {
       })
     }
 
-    if (!LUMA_API_KEY) {
-      return new Response(JSON.stringify({ 
-        error: 'LUMA_API_KEY is missing. Please acquire one from https://lumalabs.ai/dream-machine/api and configure it in your Supabase environment variables.'
-      }), {
-        status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      })
-    }
-
     const { prompt } = await req.json()
     if (!prompt || typeof prompt !== 'string') {
       return new Response(JSON.stringify({ error: 'Invalid prompt' }), {
@@ -50,78 +41,20 @@ serve(async (req) => {
       })
     }
 
-    // 1. Use Gemini 1.5 Flash (Omni Flash) for function tool call to orchestrate video parameters
-    const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
-    const response = await ai.models.generateContent({
-      model: 'gemini-1.5-flash',
-      contents: `Generate a high-quality video generation prompt based on this request: ${prompt}`,
-      config: {
-        tools: [{
-          functionDeclarations: [
-            {
-              name: 'orchestrate_video',
-              description: 'Orchestrates the video generation parameters.',
-              parameters: {
-                type: 'OBJECT',
-                properties: {
-                  enhancedPrompt: { type: 'STRING', description: 'A highly detailed cinematic prompt for the video generator' },
-                  aspectRatio: { type: 'STRING', description: 'The aspect ratio, either 16:9 or 9:16' }
-                },
-                required: ['enhancedPrompt', 'aspectRatio']
-              }
-            }
-          ]
-        }]
-      }
-    });
-
-    let enhancedPrompt = prompt;
-    let aspectRatio = '16:9';
-
-    if (response.functionCalls && response.functionCalls.length > 0) {
-      const call = response.functionCalls[0];
-      if (call.name === 'orchestrate_video') {
-        const args = call.args as any;
-        if (args.enhancedPrompt) enhancedPrompt = args.enhancedPrompt;
-        if (args.aspectRatio) aspectRatio = args.aspectRatio;
-      }
-    }
-
-    // Primary Attempt: Veo Omni (via Gemini/Vertex)
+    const providers = requireVideoProviders({
+      luma: Boolean(LUMA_API_KEY),
+      higgsfield: Boolean(HIGGSFIELD_API_KEY_ID && HIGGSFIELD_KEY_SECRET),
+    })
+    const enhancedPrompt = prompt;
+    const aspectRatio = '16:9';
     let videoUrl = '';
     let provider = '';
 
     try {
-      if (!GEMINI_API_KEY) throw new Error('GEMINI_API_KEY missing');
-      // Simulated Veo Omni endpoint integration - assuming via GenAI SDK or custom Vertex endpoint
-      console.log('[generate-video] Attempting primary API: Veo Omni');
-      const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
-      // In a real integration, this would point to the veo model
-      // We simulate success here if the prompt explicitly triggers a valid response, else fallback.
-      // Since Veo isn't fully GA in the SDK yet, we'll construct a direct fetch to Vertex AI
-      // For this example, we mock the call but in a production setup this hits the Veo endpoint.
-      const veoRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/veo-omni:generateVideo?key=${GEMINI_API_KEY}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt: enhancedPrompt, aspect_ratio: aspectRatio })
-      });
-      
-      if (!veoRes.ok) {
-        throw new Error('Veo API failed or unavailable');
-      }
-      
-      const veoData = await veoRes.json();
-      if (!veoData.videoUrl) throw new Error('Veo API did not return a valid videoUrl');
-      
-      videoUrl = veoData.videoUrl;
-      provider = 'veo';
-    } catch (e: any) {
-      console.warn('[generate-video] Primary API (Veo) failed:', e.message);
-      
-      // Fallback 1: Luma Dream Machine
+      // Primary provider: Luma Dream Machine
       try {
         if (!LUMA_API_KEY) throw new Error('LUMA_API_KEY missing');
-        console.log('[generate-video] Attempting Fallback 1: Luma Dream Machine');
+        console.log('[generate-video] Attempting Luma Dream Machine');
         
         const lumaRes = await fetch('https://api.lumalabs.ai/dream-machine/v1/generations', {
           method: 'POST',
@@ -156,12 +89,12 @@ serve(async (req) => {
         if (!isCompleted || !videoUrl) throw new Error('Luma generation timed out');
         provider = 'luma';
       } catch (e2: any) {
-        console.warn('[generate-video] Fallback 1 (Luma) failed:', e2.message);
-        
-        // Fallback 2: Higgsfield
+        console.warn('[generate-video] Luma provider failed:', e2.message);
+
+        // Secondary provider: Higgsfield
         try {
           if (!HIGGSFIELD_API_KEY_ID || !HIGGSFIELD_KEY_SECRET) throw new Error('Higgsfield keys missing');
-          console.log('[generate-video] Attempting Fallback 2: Higgsfield');
+          console.log('[generate-video] Attempting Higgsfield');
           
           const higgsfieldRes = await fetch('https://api.higgsfield.ai/v1/generations', {
             method: 'POST',
@@ -176,12 +109,12 @@ serve(async (req) => {
           if (!higgsfieldRes.ok) throw new Error(`Higgsfield API error: ${await higgsfieldRes.text()}`);
           
           const hData = await higgsfieldRes.json();
-          // Simulate polling or just using the response URL
+          // Higgsfield returns a completed asset URL for this endpoint.
           if (!hData.url) throw new Error('Higgsfield API did not return a URL');
           videoUrl = hData.url;
           provider = 'higgsfield';
         } catch (e3: any) {
-          console.error('[generate-video] Fallback 2 (Higgsfield) failed:', e3.message);
+          console.error('[generate-video] Higgsfield provider failed:', e3.message);
           return new Response(JSON.stringify({ error: 'All video generation providers failed' }), {
             status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
           });

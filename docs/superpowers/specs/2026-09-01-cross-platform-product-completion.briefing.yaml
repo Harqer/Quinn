@@ -1,0 +1,340 @@
+schema_version: "1.0"
+briefing_id: "musically-cross-platform-completion-2026-09-01"
+title: "Musically Studio cross-platform product completion"
+revision: 1
+status: "approved_for_implementation"
+
+intent:
+  goal: >-
+    Deliver one fully functional Musically Studio product across Android phone,
+    web, Android TV, and Wear OS with one durable application account and
+    synchronized product state.
+  execution_order: "creation-first"
+  final_scope: "complete intended product"
+  excluded_feature_work:
+    - "New Meta DAT and glasses capabilities"
+  permitted_dat_changes:
+    - "Remove dependency, permission, manifest, and lifecycle coupling that blocks another platform"
+    - "Route existing optional DAT behavior through the shared account and product contracts"
+
+approvals:
+  product_contract:
+    state: "approved"
+    date: "2026-09-01"
+    decision: "Creation-first execution with complete final product scope"
+  unified_identity:
+    state: "approved"
+    date: "2026-09-01"
+    decision: "One account and synchronized data on every platform"
+  component_boundaries:
+    state: "approved"
+    date: "2026-09-01"
+  platform_scope:
+    state: "approved"
+    date: "2026-09-01"
+  reliability_model:
+    state: "approved"
+    date: "2026-09-01"
+  verification_model:
+    state: "approved"
+    date: "2026-09-01"
+  written_spec_review:
+    state: "approved_by_explicit_continuation_direction"
+    date: "2026-09-01"
+    decision: "Begin implementation after the control documents are created and validated"
+
+preconditions:
+  - id: "PRE-001"
+    requirement: "Preserve all unrelated and pre-existing worktree changes."
+    evidence: "Path-scoped status and diffs before every commit."
+  - id: "PRE-002"
+    requirement: "Inventory deployed readers, writers, authentication issuers, schemas, storage, and traffic per capability."
+    evidence: "Versioned authority registry with source links and observed traffic."
+  - id: "PRE-003"
+    requirement: "Use one protobuf and Buf contract for Go, Kotlin, and TypeScript Connect clients."
+    evidence: "Buf configuration, generated outputs, and consumer compilation."
+  - id: "PRE-004"
+    requirement: "Make the complete Go toolchain and platform test toolchains available before claiming verification."
+    evidence: "Tool versions and successful compiler probes."
+  - id: "PRE-005"
+    requirement: "Use controlled staging projects and physical target devices for final integration and performance evidence."
+    evidence: "Redacted environment identifiers, device matrix, and captured execution logs."
+
+postconditions:
+  - id: "POST-001"
+    requirement: "One application account ID resolves from every supported platform identity."
+  - id: "POST-002"
+    requirement: "All named user state synchronizes across web, Android, TV, and Wear."
+  - id: "POST-003"
+    requirement: "Every intended surface has a real authenticated backend path and explicit failure behavior."
+  - id: "POST-004"
+    requirement: "All clients consume generated Connect contracts for shared services."
+  - id: "POST-005"
+    requirement: "Provider retirement occurs only after traffic, integrity, parity, and rollback verification."
+  - id: "POST-006"
+    requirement: "All workstream and aggregate merge-readiness packs are complete."
+
+safety_invariants:
+  - id: "SAFE-001"
+    rule: "Never merge accounts using email text alone; require reauthentication or a signed provider assertion."
+  - id: "SAFE-002"
+    rule: "Never expose provider secrets, long-lived model credentials, payment data, or bearer tokens to clients or logs."
+  - id: "SAFE-003"
+    rule: "Never replace a user-scoped authorization path with unrestricted administrative access without equivalent explicit authorization."
+  - id: "SAFE-004"
+    rule: "Never allow clients to choose data providers or dual-write authoritative state."
+  - id: "SAFE-005"
+    rule: "Never report distributed success until every required saga step commits."
+  - id: "SAFE-006"
+    rule: "Never treat catalog size as generation completion; use the authoritative generation job."
+  - id: "SAFE-007"
+    rule: "Never introduce reachable mocks, stubs, placeholders, no-op actions, hardcoded success, or silent failure-to-empty conversion."
+  - id: "SAFE-008"
+    rule: "Never delete a provider, schema, function, route, or stored object until deployed ownership and traffic are verified."
+  - id: "SAFE-009"
+    rule: "Never let optional Meta DAT dependencies or permissions leak into a platform that does not ship the capability."
+  - id: "SAFE-010"
+    rule: "Never overwrite or revert unrelated user changes in the dirty worktree."
+
+concepts:
+  - "identity"
+  - "profile"
+  - "catalog"
+  - "library"
+  - "generation"
+  - "interaction"
+  - "jam"
+  - "playback"
+  - "billing"
+  - "preferences"
+
+sync_contracts:
+  - id: "SYNC-IDENTITY-PROFILE"
+    when: "Identity.AccountActivated"
+    where: "No Profile reference exists for the account UUID"
+    then: "Issue Profile.Create with the polymorphic account UUID"
+  - id: "SYNC-GENERATION-CATALOG"
+    when: "Generation.JobCompleted"
+    where: "The generation result has a durable media UUID and verified storage object"
+    then: "Issue Catalog.PublishGeneratedMedia exactly once"
+  - id: "SYNC-BILLING-ENTITLEMENT"
+    when: "Billing.ProviderEventVerified"
+    where: "The event is newer than the recorded provider revision"
+    then: "Issue Billing.ApplyEntitlementFact and publish an account invalidation"
+  - id: "SYNC-PLAYBACK-HANDOFF"
+    when: "Playback.ProgressCommitted"
+    where: "The committed revision exceeds the consuming device revision"
+    then: "Publish a playback invalidation for the account UUID"
+  - id: "SYNC-ACCOUNT-DELETION"
+    when: "Identity.DeletionRequested"
+    where: "Recent authentication is valid and no deletion saga is active"
+    then: "Start independent concept deletion commands and aggregate terminal evidence"
+
+mlr_graph:
+  level_1:
+    - id: "L1-FOUNDATION"
+      task_purpose: "Create the trusted account, contract, migration, and verification foundation."
+      decision_rationale: "Every product flow depends on identity, authorization, provider ownership, and executable tests."
+      execution_strategy: "Repair gates, record authority, extend contracts, implement identity, and prove cross-platform account resolution."
+      children:
+        - "L2-VERIFICATION"
+        - "L2-AUTHORITY"
+        - "L2-CONTRACTS"
+        - "L2-IDENTITY"
+    - id: "L1-PRODUCT"
+      task_purpose: "Deliver every product domain through real end-to-end paths."
+      decision_rationale: "The user requires complete functionality rather than hidden or reduced surfaces."
+      execution_strategy: "Implement domain state machines in dependency order and connect them only through declarative synchronizations."
+      children:
+        - "L2-MUSIC"
+        - "L2-NARRATIVE"
+        - "L2-INTERACTION"
+        - "L2-JAMS"
+        - "L2-CONCERTS"
+        - "L2-COMMERCIAL"
+    - id: "L1-PLATFORMS"
+      task_purpose: "Expose consistent behavior through complete web, Android, TV, and Wear experiences."
+      decision_rationale: "Shared cloud state is valuable only when every client can authenticate, synchronize, recover, and render it correctly."
+      execution_strategy: "Migrate clients to generated gateways, complete platform navigation and playback, and verify physical-device journeys."
+      children:
+        - "L2-WEB"
+        - "L2-ANDROID"
+        - "L2-TV"
+        - "L2-WEAR"
+    - id: "L1-READINESS"
+      task_purpose: "Prove the aggregate product is safe, correct, performant, and traceable."
+      decision_rationale: "Local passing tests cannot prove cross-platform or distributed completion."
+      execution_strategy: "Run the full matrix, reconcile requirement evidence, retire only verified legacy paths, and assemble the aggregate MRP."
+      children:
+        - "L2-SECURITY"
+        - "L2-PERFORMANCE"
+        - "L2-COMPLETION-AUDIT"
+
+  level_2:
+    - id: "L2-VERIFICATION"
+      task_purpose: "Make every required compiler, test, lint, and analysis gate executable."
+      decision_rationale: "Broken or missing gates hide regressions and invalidate completion claims."
+      execution_strategy: "Separate TypeScript scopes, restore Wear tests, add TV tests, install Go, and pin reproducible commands."
+      children: ["L3-TS-SCOPES", "L3-GO-TOOLCHAIN", "L3-PLATFORM-TESTS"]
+    - id: "L2-AUTHORITY"
+      task_purpose: "Determine one writer and measured migration state per capability."
+      decision_rationale: "Current documentation conflicts and deployed ownership cannot be inferred from names."
+      execution_strategy: "Trace clients, inspect deployed traffic, record schemas and callers, and establish cutover evidence."
+      children: ["L3-TRACE-CALLERS", "L3-AUTHORITY-REGISTRY", "L3-CUTOVER-GATES"]
+    - id: "L2-CONTRACTS"
+      task_purpose: "Provide one generated API surface to all platforms."
+      decision_rationale: "Parallel REST, callable, and provider-specific clients cause contract drift."
+      execution_strategy: "Extend protobuf services, enforce Buf compatibility, regenerate clients, and migrate callers."
+      children: ["L3-PROTO-DOMAINS", "L3-CODEGEN", "L3-CALLER-MIGRATION"]
+    - id: "L2-IDENTITY"
+      task_purpose: "Resolve all supported identities and devices to one secure account."
+      decision_rationale: "Cross-platform consistency is impossible while Firebase and Supabase subjects are independent user keys."
+      execution_strategy: "Create account/link state, verify Firebase tokens, link legacy sessions, implement MFA and device grants, and migrate ownership."
+      children: ["L3-ACCOUNT-SCHEMA", "L3-TOKEN-VERIFICATION", "L3-LINK-MIGRATION", "L3-DEVICE-GRANTS"]
+    - id: "L2-MUSIC"
+      task_purpose: "Complete music and visual media generation through durable playback-ready records."
+      decision_rationale: "Existing contracts and job workers cover only part of the visible creation journey."
+      execution_strategy: "Implement every generation RPC, preserve job authority, validate storage results, publish catalog media, and synchronize libraries."
+      children: ["L3-MUSIC-JOBS", "L3-LYRICS-FULL-TRACK", "L3-COVER-VIDEO", "L3-MEDIA-PUBLISH"]
+    - id: "L2-NARRATIVE"
+      task_purpose: "Complete podcast and audiobook creation, catalog, and playback."
+      decision_rationale: "Current routes and agents do not form a durable end-to-end product."
+      execution_strategy: "Implement narrative handlers, synthesize episodes, persist series, migrate UI routing, and synchronize progress."
+      children: ["L3-NARRATIVE-GENERATION", "L3-NARRATIVE-PERSISTENCE", "L3-NARRATIVE-PLAYBACK"]
+    - id: "L2-INTERACTION"
+      task_purpose: "Deliver secure live Mave and realtime music sessions."
+      decision_rationale: "Clients currently depend on mismatched endpoints and unsafe long-lived provider credentials."
+      execution_strategy: "Implement streaming Connect handlers, issue short-lived tickets, proxy providers, persist allowed history, and support reconnect."
+      children: ["L3-LIVE-TICKET", "L3-LIVE-STREAM", "L3-TOOLS-HISTORY"]
+    - id: "L2-JAMS"
+      task_purpose: "Deliver authorized durable collaborative sessions."
+      decision_rationale: "Presence and collaboration need ordered operations and role enforcement, not local-only state."
+      execution_strategy: "Implement rooms, membership, invitations, leases, event ordering, moderation, and durable output."
+      children: ["L3-JAM-MEMBERSHIP", "L3-JAM-PRESENCE", "L3-JAM-OPERATIONS"]
+    - id: "L2-CONCERTS"
+      task_purpose: "Deliver truthful location-based concert discovery and saved events."
+      decision_rationale: "The existing client fabricates empty results and bypasses disclosure."
+      execution_strategy: "Implement consent, provider search, normalization, caching, pagination, saving, and error recovery."
+      children: ["L3-LOCATION-CONSENT", "L3-CONCERT-PROVIDER", "L3-SAVED-CONCERTS"]
+    - id: "L2-COMMERCIAL"
+      task_purpose: "Deliver profile, preferences, billing, MFA, and deletion safely."
+      decision_rationale: "These flows control access, money, and irreversible account state."
+      execution_strategy: "Use verified events, versioned state, recent authentication, and durable deletion orchestration."
+      children: ["L3-PROFILE-PREFERENCES", "L3-BILLING", "L3-MFA", "L3-DELETION"]
+    - id: "L2-WEB"
+      task_purpose: "Make web a complete URL-addressable creation and playback client."
+      decision_rationale: "Local route state and mixed provider clients break refresh, deep links, and authenticated features."
+      execution_strategy: "Install authoritative routing, generated gateways, one player, complete states, and production hosting rules."
+      children: ["L3-WEB-ROUTING", "L3-WEB-GATEWAYS", "L3-WEB-PLAYER", "L3-WEB-E2E"]
+    - id: "L2-ANDROID"
+      task_purpose: "Make Android the complete adaptive mobile creation experience."
+      decision_rationale: "Hardcoded endpoints, false-empty repositories, and incomplete navigation lifecycle block production use."
+      execution_strategy: "Migrate auth and gateways, repair Navigation 3 state, complete data flows, secure entries, and validate lifecycle."
+      children: ["L3-ANDROID-AUTH", "L3-ANDROID-NAV", "L3-ANDROID-DATA", "L3-ANDROID-E2E"]
+    - id: "L2-TV"
+      task_purpose: "Make TV a signed-in browse, library, queue, playback, and handoff client."
+      decision_rationale: "The active sample-derived entry path leaves product features unreachable and untested."
+      execution_strategy: "Implement device grants, scoped navigation, focus behavior, player authority, synchronization, and TV tests."
+      children: ["L3-TV-AUTH", "L3-TV-NAV", "L3-TV-PLAYER", "L3-TV-E2E"]
+    - id: "L2-WEAR"
+      task_purpose: "Make Wear a signed-in recent-media, now-playing, queue, and handoff client."
+      decision_rationale: "The current single screen bypasses the media app and its tests do not compile."
+      execution_strategy: "Use official Wear Material 3 patterns, one graph, device grants, synchronized playback, minimal permissions, and Wear tests."
+      children: ["L3-WEAR-AUTH", "L3-WEAR-NAV", "L3-WEAR-PLAYER", "L3-WEAR-E2E"]
+    - id: "L2-SECURITY"
+      task_purpose: "Prove account isolation, secret safety, and abuse resistance."
+      decision_rationale: "Unified identity and paid generative services create high-value authorization boundaries."
+      execution_strategy: "Test tokens, ownership, RLS, signatures, replay, input boundaries, deletion, and secret absence."
+      children: ["L3-AUTHZ-ABUSE", "L3-SECRET-SCAN", "L3-PAYMENT-SECURITY"]
+    - id: "L2-PERFORMANCE"
+      task_purpose: "Prove responsive media behavior on target hardware."
+      decision_rationale: "Compilation does not measure streaming, startup, memory, cache, or power behavior."
+      execution_strategy: "Capture browser and physical-device traces against explicit budgets and inspect full raw failures."
+      children: ["L3-WEB-PERF", "L3-ANDROID-PERF", "L3-TV-WEAR-PERF"]
+    - id: "L2-COMPLETION-AUDIT"
+      task_purpose: "Reconcile every requirement with authoritative evidence."
+      decision_rationale: "A plausible implementation is not proof of complete product behavior."
+      execution_strategy: "Map each requirement to logs, tests, runtime journeys, and deployed state; correct every unsupported claim."
+      children: ["L3-REQUIREMENT-MATRIX", "L3-LEGACY-RETIREMENT", "L3-AGGREGATE-MRP"]
+
+  level_3:
+    - {id: "L3-TS-SCOPES", task_purpose: "Create strict independently typed web, Functions, and Edge Function scopes.", decision_rationale: "One ambient type universe currently creates unrelated false and real failures.", execution_strategy: "Define scoped configs, run full raw checks, and correct every error."}
+    - {id: "L3-GO-TOOLCHAIN", task_purpose: "Make Go compilation and analysis executable.", decision_rationale: "Unrun Go tests leave the API unverified.", execution_strategy: "Install the pinned toolchain, record its version, and run tests, race detection, vet, and static analysis."}
+    - {id: "L3-PLATFORM-TESTS", task_purpose: "Make Android, TV, and Wear suites compile and execute.", decision_rationale: "Missing or broken tests conceal platform failures.", execution_strategy: "Correct dependencies and fixtures, add real behavior coverage, and run suites serially when resources require it."}
+    - {id: "L3-TRACE-CALLERS", task_purpose: "Identify every deployed caller and data path.", decision_rationale: "Repository names and documents conflict with observed implementations.", execution_strategy: "Trace source, configurations, deployment inventories, and request metrics per capability."}
+    - {id: "L3-AUTHORITY-REGISTRY", task_purpose: "Record one current and target writer per capability.", decision_rationale: "Explicit ownership prevents client dual writes and accidental deletion.", execution_strategy: "Version provider, schema, caller, traffic, migration, and rollback fields."}
+    - {id: "L3-CUTOVER-GATES", task_purpose: "Make migrations measurable and reversible.", decision_rationale: "A clean target is unsafe without parity and rollback evidence.", execution_strategy: "Backfill, shadow-read, compare, cut over one writer, observe, and retire only after the evidence window."}
+    - {id: "L3-PROTO-DOMAINS", task_purpose: "Describe every shared service in protobuf.", decision_rationale: "Generated contracts prevent platform drift.", execution_strategy: "Add identity, sync, catalog, library, playback, billing, jam, and concert services with typed errors."}
+    - {id: "L3-CODEGEN", task_purpose: "Generate all client and server bindings reproducibly.", decision_rationale: "Handwritten wire models diverge.", execution_strategy: "Pin plugins, run Buf, and compile generated Go, Kotlin, and TypeScript outputs."}
+    - {id: "L3-CALLER-MIGRATION", task_purpose: "Move every client from provider-specific calls to concept gateways.", decision_rationale: "The server cannot enforce consistency while UI selects providers.", execution_strategy: "Migrate one vertical slice, prove parity, then delete the verified legacy caller."}
+    - {id: "L3-ACCOUNT-SCHEMA", task_purpose: "Persist permanent accounts and identity links.", decision_rationale: "Provider subjects cannot serve as portable account IDs.", execution_strategy: "Create UUID accounts, unique issuer-subject links, revisions, audits, and deletion state."}
+    - {id: "L3-TOKEN-VERIFICATION", task_purpose: "Authenticate Firebase and device principals at one boundary.", decision_rationale: "Current Go verification accepts only Supabase HS256 tokens.", execution_strategy: "Verify issuer, audience, signature, expiry, revocation, and proof-of-possession before resolving account ID."}
+    - {id: "L3-LINK-MIGRATION", task_purpose: "Preserve existing Supabase users and ownership.", decision_rationale: "A provider switch without linking would split or orphan accounts.", execution_strategy: "Require both valid sessions, create a unique link, backfill ownership, verify counts and hashes, and retain rollback evidence."}
+    - {id: "L3-DEVICE-GRANTS", task_purpose: "Authenticate TV and Wear without copying credentials.", decision_rationale: "Companion input constraints require a safe linking protocol.", execution_strategy: "Issue expiring codes, bind a device key, confirm from an authenticated client, rotate grants, and support revocation."}
+    - {id: "L3-MUSIC-JOBS", task_purpose: "Complete prompt and photo generation jobs.", decision_rationale: "Catalog growth is not a completion signal.", execution_strategy: "Create, poll or stream, cancel, timeout, and validate transitions from the authoritative job ledger."}
+    - {id: "L3-LYRICS-FULL-TRACK", task_purpose: "Implement declared lyrics and full-track RPCs.", decision_rationale: "Declared but unregistered methods are false capability.", execution_strategy: "Validate ownership and input, invoke real providers, persist results, and return durable media references."}
+    - {id: "L3-COVER-VIDEO", task_purpose: "Implement cover and video generation.", decision_rationale: "Visual media contracts need real handlers and storage guarantees.", execution_strategy: "Invoke server-side providers, validate output, store it, and issue bounded delivery URLs."}
+    - {id: "L3-MEDIA-PUBLISH", task_purpose: "Turn completed generation into catalog and optional library state.", decision_rationale: "A provider URL alone is not durable product media.", execution_strategy: "Verify storage, create media UUIDs, emit completion, and synchronize catalog publication exactly once."}
+    - {id: "L3-NARRATIVE-GENERATION", task_purpose: "Generate complete podcast and audiobook audio.", decision_rationale: "Metadata-only episodes do not satisfy playback journeys.", execution_strategy: "Classify, outline, script, synthesize, validate audio, and preserve typed failures."}
+    - {id: "L3-NARRATIVE-PERSISTENCE", task_purpose: "Persist series, episodes, speakers, and subscriptions.", decision_rationale: "Generated output must survive devices and sessions.", execution_strategy: "Write versioned catalog records and account-scoped follow state through separate concepts."}
+    - {id: "L3-NARRATIVE-PLAYBACK", task_purpose: "Play and resume narrative media everywhere.", decision_rationale: "Creation is incomplete without queue, player, and progress integration.", execution_strategy: "Use the playback concept, synchronize progress, and verify process-death and device handoff."}
+    - {id: "L3-LIVE-TICKET", task_purpose: "Issue safe Mave session credentials.", decision_rationale: "Long-lived Gemini keys in clients expose quota and data.", execution_strategy: "Create short-lived, audience-bound, account-bound, rate-limited tickets."}
+    - {id: "L3-LIVE-STREAM", task_purpose: "Proxy realtime audio, text, and music steering.", decision_rationale: "Clients need one authenticated recoverable protocol.", execution_strategy: "Implement streaming handlers, provider lifecycle, backpressure, cancellation, reconnect, and typed terminal events."}
+    - {id: "L3-TOOLS-HISTORY", task_purpose: "Authorize tools and persist allowed conversation state.", decision_rationale: "Tool side effects and private history require explicit policy.", execution_strategy: "Validate each tool command, execute idempotently, redact logs, persist permitted messages, and expose pure history queries."}
+    - {id: "L3-JAM-MEMBERSHIP", task_purpose: "Control room roles and invitations.", decision_rationale: "Collaboration cannot rely on client assertions.", execution_strategy: "Persist owners, members, invites, role transitions, and authorization audits."}
+    - {id: "L3-JAM-PRESENCE", task_purpose: "Represent online participation without corrupting membership.", decision_rationale: "Presence is ephemeral while membership is durable.", execution_strategy: "Use expiring leases, heartbeat revisions, and independent membership records."}
+    - {id: "L3-JAM-OPERATIONS", task_purpose: "Order collaborative changes and produce durable results.", decision_rationale: "Concurrent edits need deterministic replay and conflict behavior.", execution_strategy: "Validate revision preconditions, append idempotent operations, broadcast order, and commit final media or playlists."}
+    - {id: "L3-LOCATION-CONSENT", task_purpose: "Obtain truthful location permission.", decision_rationale: "Automatic disclosure acknowledgement violates user intent.", execution_strategy: "Show disclosure, record choice, request platform permission, and preserve denial or approximate-location state."}
+    - {id: "L3-CONCERT-PROVIDER", task_purpose: "Return normalized real concert results.", decision_rationale: "A hardcoded null response makes the visible feature nonfunctional.", execution_strategy: "Call the server provider, validate and normalize results, paginate, cache, and surface provider failures."}
+    - {id: "L3-SAVED-CONCERTS", task_purpose: "Synchronize saved events and safe outbound actions.", decision_rationale: "Discovery state must persist across devices.", execution_strategy: "Store account-scoped references, validate URLs, synchronize revisions, and handle removed events."}
+    - {id: "L3-PROFILE-PREFERENCES", task_purpose: "Synchronize profile and independently versioned preferences.", decision_rationale: "Current settings are split across provider paths.", execution_strategy: "Migrate through concept gateways, reconcile revisions, and display conflicts explicitly."}
+    - {id: "L3-BILLING", task_purpose: "Deliver verified checkout, portal, Play, and entitlement state.", decision_rationale: "Client tokens and server verifiers currently disagree.", execution_strategy: "Authenticate one principal, verify signed provider events, deduplicate webhooks, and publish entitlement facts."}
+    - {id: "L3-MFA", task_purpose: "Deliver real enrollment, challenge, recovery, and removal.", decision_rationale: "Visible unsupported MFA routes provide false security.", execution_strategy: "Use Firebase multi-factor APIs, recent authentication, typed challenge state, recovery policy, and security tests."}
+    - {id: "L3-DELETION", task_purpose: "Delete or anonymize the entire account safely.", decision_rationale: "Current clients claim success after backend failure.", execution_strategy: "Reauthenticate, start a durable saga, revoke access, execute concept deletions, verify evidence, then delete provider identity."}
+    - {id: "L3-WEB-ROUTING", task_purpose: "Make browser URLs authoritative.", decision_rationale: "Local route strings break history, refresh, and deep links.", execution_strategy: "Define typed routes, loaders, guards, error boundaries, and hosting fallback behavior."}
+    - {id: "L3-WEB-GATEWAYS", task_purpose: "Remove mixed provider access from web UI.", decision_rationale: "Firebase users currently call Supabase-session features.", execution_strategy: "Generate Connect clients, attach Firebase tokens, map typed states, and remove verified legacy calls."}
+    - {id: "L3-WEB-PLAYER", task_purpose: "Own one web playback queue and media session.", decision_rationale: "Duplicated contexts and ignored seek arguments produce divergent UI.", execution_strategy: "Centralize player state, implement seek and queue operations, persist progress, and integrate generated narrative media."}
+    - {id: "L3-WEB-E2E", task_purpose: "Prove complete browser journeys.", decision_rationale: "Four unit tests cannot prove the product.", execution_strategy: "Run real auth, creation, playback, library, billing, collaboration, deletion, deep-link, offline, and accessibility journeys."}
+    - {id: "L3-ANDROID-AUTH", task_purpose: "Migrate Android to the canonical account.", decision_rationale: "Supabase-only Android sessions split users from web.", execution_strategy: "Implement Firebase sign-in, secure legacy linking, token refresh, MFA, and account restore."}
+    - {id: "L3-ANDROID-NAV", task_purpose: "Preserve typed Android routes and entry lifecycle.", decision_rationale: "Current Navigation 3 decorators and route payloads are incomplete.", execution_strategy: "Use saveable, view-model, and scene decorators; validate external entries; preserve typed arguments through recreation."}
+    - {id: "L3-ANDROID-DATA", task_purpose: "Replace hardcoded endpoints and false-empty repositories.", decision_rationale: "The current UI cannot distinguish no data from failure.", execution_strategy: "Use environment config and generated gateways, map typed errors, and implement every visible query and command."}
+    - {id: "L3-ANDROID-E2E", task_purpose: "Prove adaptive mobile journeys.", decision_rationale: "Compilation alone does not verify lifecycle, media, permissions, or process death.", execution_strategy: "Run phone/tablet instrumentation and physical-device creation, playback, sync, offline, and recovery journeys."}
+    - {id: "L3-TV-AUTH", task_purpose: "Link TV to the same account.", decision_rationale: "TV has no complete authenticated product entry.", execution_strategy: "Implement expiring device code, confirmation, bound grant storage, refresh, and revocation."}
+    - {id: "L3-TV-NAV", task_purpose: "Make all intended TV screens reachable and correctly scoped.", decision_rationale: "Current entry data is not reliably transferred to view models.", execution_strategy: "Use typed entries, scoped models, focus restoration, deep links, and explicit loading and failure states."}
+    - {id: "L3-TV-PLAYER", task_purpose: "Use one synchronized TV playback authority.", decision_rationale: "Multiple player instances can diverge.", execution_strategy: "Bind one media session, queue, progress, transport controls, and handoff state."}
+    - {id: "L3-TV-E2E", task_purpose: "Prove TV browse and playback journeys.", decision_rationale: "The TV module currently has no tests.", execution_strategy: "Add unit and instrumentation coverage and run focus, details, queue, playback, progress, and handoff on hardware."}
+    - {id: "L3-WEAR-AUTH", task_purpose: "Link Wear to the same account.", decision_rationale: "The active Wear app has no complete account lifecycle.", execution_strategy: "Bind through an approved device flow, store a device-bound grant, refresh safely, and revoke remotely."}
+    - {id: "L3-WEAR-NAV", task_purpose: "Expose one complete Wear Material 3 graph.", decision_rationale: "The current entry ignores its controller and leaves media screens unreachable.", execution_strategy: "Extract pinned official samples, implement one graph and scaffolds, restore state, and remove obsolete composable dependencies."}
+    - {id: "L3-WEAR-PLAYER", task_purpose: "Synchronize recent media, queue, controls, and handoff.", decision_rationale: "Current production actions and tests contain no-op or stale player contracts.", execution_strategy: "Bind generated gateways and one player state, implement all controls, and reconcile revisions."}
+    - {id: "L3-WEAR-E2E", task_purpose: "Prove Wear journeys and permissions.", decision_rationale: "Tests do not compile and the manifest lacks required active permissions.", execution_strategy: "Repair the suite and run authentication, library, controls, offline, and handoff on Wear hardware."}
+    - {id: "L3-AUTHZ-ABUSE", task_purpose: "Prove one account cannot access another.", decision_rationale: "Cross-provider migration increases identity-confusion risk.", execution_strategy: "Exercise forged, expired, replayed, wrong-audience, revoked, and cross-account requests against every concept."}
+    - {id: "L3-SECRET-SCAN", task_purpose: "Prove client and repository outputs contain no secrets.", decision_rationale: "Existing live-token behavior exposes a long-lived key.", execution_strategy: "Scan source and built artifacts, inspect responses and logs, and rotate any exposed credential."}
+    - {id: "L3-PAYMENT-SECURITY", task_purpose: "Prove billing authenticity and idempotency.", decision_rationale: "Entitlement controls paid resources.", execution_strategy: "Test signatures, replay, event ordering, account mapping, refunds, cancellations, and duplicate delivery."}
+    - {id: "L3-WEB-PERF", task_purpose: "Meet web startup and interaction budgets.", decision_rationale: "The current main bundle is large and only build warnings expose it.", execution_strategy: "Trace real routes, split by capability, measure core vitals, streaming, memory, and network on target browsers."}
+    - {id: "L3-ANDROID-PERF", task_purpose: "Meet phone and tablet runtime budgets.", decision_rationale: "Media and adaptive UI can regress frames, memory, and battery.", execution_strategy: "Capture Macrobenchmark, Perfetto, and simpleperf traces for startup, scroll, generation, and playback."}
+    - {id: "L3-TV-WEAR-PERF", task_purpose: "Meet constrained-device playback and navigation budgets.", decision_rationale: "TV focus and Wear power behavior require physical evidence.", execution_strategy: "Trace focus moves, startup, playback, network, memory, CPU, cache, and battery-sensitive work on target hardware."}
+    - {id: "L3-REQUIREMENT-MATRIX", task_purpose: "Map every requirement to direct evidence.", decision_rationale: "Absence of observed defects is not completion proof.", execution_strategy: "Record proven, contradicted, weak, or missing evidence and continue until every requirement is proven."}
+    - {id: "L3-LEGACY-RETIREMENT", task_purpose: "Remove only obsolete verified paths.", decision_rationale: "Premature deletion can break deployed clients or orphan data.", execution_strategy: "Confirm no traffic, preserve rollback artifacts, remove callers first, then delete providers and schemas."}
+    - {id: "L3-AGGREGATE-MRP", task_purpose: "Deliver the final auditable evidence pack.", decision_rationale: "The product spans many contracts, stores, and devices.", execution_strategy: "Link requirements, commits, contract versions, logs, static analysis, performance traces, and physical journeys."}
+
+definition_of_done:
+  - id: "DOD-001"
+    proof: "The same test person signs in or links on web, Android, TV, and Wear and resolves to one account UUID."
+  - id: "DOD-002"
+    proof: "Cross-platform journeys prove synchronized profile, entitlement, preferences, library, media, narratives, jams, concerts, queue, and progress."
+  - id: "DOD-003"
+    proof: "Music, media, narrative, interaction, jam, concert, commercial, and deletion services each pass real end-to-end tests."
+  - id: "DOD-004"
+    proof: "A static and semantic audit finds no reachable no-op, placeholder, fake success, or failure-to-empty conversion."
+  - id: "DOD-005"
+    proof: "Buf lint and breaking checks pass; generated Go, Kotlin, and TypeScript clients compile and run."
+  - id: "DOD-006"
+    proof: "Provider authority and any retirement have traffic, parity, integrity, rollback, and caller evidence."
+  - id: "DOD-007"
+    proof: "Identity, MFA, device grants, authorization, RLS, billing, deletion, input, replay, and secret tests pass."
+  - id: "DOD-008"
+    proof: "Web, Android, TV, and Wear pass all specified compile, lint, test, accessibility, runtime, and physical performance gates."
+  - id: "DOD-009"
+    proof: "Every workstream MRP and the aggregate MRP trace to this briefing revision, the LoopScript revision, contract versions, and repository rules."
+  - id: "DOD-010"
+    proof: "Meta DAT feature work is absent from the program and optional DAT code cannot block or over-permission other platforms."

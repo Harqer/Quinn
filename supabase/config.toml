@@ -446,6 +446,25 @@ entrypoint = "./functions/usage-counters/index.ts"
 # For example, if you want to serve static HTML pages in your function:
 # static_files = [ "./functions/usage-counters/*.html" ]
 
+[functions.generate-music]
+enabled = true
+verify_jwt = true
+import_map = "./functions/generate-music/deno.json"
+entrypoint = "./functions/generate-music/index.ts"
+
+[functions.generation-status]
+enabled = true
+verify_jwt = true
+import_map = "./functions/generation-status/deno.json"
+entrypoint = "./functions/generation-status/index.ts"
+
+[functions.generation-worker]
+enabled = true
+# Authenticated by the WORKER_SECRET bearer token inside the function, not platform JWTs.
+verify_jwt = false
+import_map = "./functions/generation-worker/deno.json"
+entrypoint = "./functions/generation-worker/index.ts"
+
 [functions.generate-video]
 enabled = true
 verify_jwt = false

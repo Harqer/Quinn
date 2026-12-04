@@ -1,0 +1,295 @@
+schema_version: "1.0"
+loop_id: "musically-cross-platform-completion-loop-2026-09-01"
+revision: 1
+briefing: "2026-09-01-cross-platform-product-completion.briefing.yaml"
+repository_rules: "../../../.instructions.md"
+execution_policy: "sequential_verifiable_workstreams"
+
+global_constraints:
+  production_changes_require_written_spec_approval: true
+  concepts_may_import_other_concepts: false
+  client_provider_selection: false
+  client_dual_writes: false
+  mocks_stubs_placeholders: false
+  zero_warning_merge_gate: true
+  preserve_unrelated_worktree_changes: true
+  full_raw_compiler_diagnostics_on_failure: true
+  physical_target_verification_required: true
+
+worktree_protocol:
+  before_each_ticket:
+    - "Record git status for the exact files in scope."
+    - "Read current source, tests, generated contracts, and applicable platform skill guidance."
+    - "Confirm the ticket maps to an approved BriefingScript requirement and MLR node."
+    - "Confirm no overlapping user change will be overwritten."
+  after_each_ticket:
+    - "Review the exact diff for semantic completeness and unrelated changes."
+    - "Run the ticket's narrow red-to-green verification."
+    - "Run affected contract, compiler, lint, security, and integration gates."
+    - "Append immutable evidence to the workstream merge-readiness pack."
+
+phases:
+  - id: "PHASE-01-FOUNDATION"
+    purpose: "Make verification executable and establish provider authority."
+    nodes: ["L2-VERIFICATION", "L2-AUTHORITY"]
+    steps:
+      - id: "P01-S01"
+        action: "Create strict independent TypeScript projects for web, Firebase Functions, and Supabase Edge Functions."
+        evidence:
+          - "Every scoped type-check command exits zero with full output retained."
+      - id: "P01-S02"
+        action: "Repair Wear test compilation and create executable TV behavior tests."
+        evidence:
+          - "Wear and TV unit test tasks execute tests rather than reporting compilation failure or no source."
+      - id: "P01-S03"
+        action: "Install or provision the repository-pinned Go toolchain."
+        evidence:
+          - "go version, go test, go test -race, go vet, and static analysis results are retained."
+      - id: "P01-S04"
+        action: "Build the versioned authority registry from source, deployment configuration, request metrics, and schema inspection."
+        evidence:
+          - "Every capability has current reader, current writer, issuer, callers, traffic, schema, target, rollback, and cutover state."
+    gate:
+      when: "All foundation steps have direct evidence"
+      where: "No compiler or test suite is silently excluded"
+      then: "Permit contract and identity production tickets"
+
+  - id: "PHASE-02-CONTRACTS-IDENTITY"
+    purpose: "Create one generated service boundary and one application account."
+    nodes: ["L2-CONTRACTS", "L2-IDENTITY"]
+    steps:
+      - id: "P02-S01"
+        action: "Specify identity, sync, profile, catalog, library, playback, billing, jam, and concert services in protobuf with typed error details."
+      - id: "P02-S02"
+        action: "Generate and compile Go, Kotlin, and TypeScript bindings."
+      - id: "P02-S03"
+        action: "Implement account, identity-link, authenticator, device-grant, revision, audit, and outbox state."
+      - id: "P02-S04"
+        action: "Replace Supabase-only Go authentication with Firebase and device-principal verification while constraining legacy token use to migration."
+      - id: "P02-S05"
+        action: "Implement reauthenticated legacy identity linking, ownership backfill, parity checks, and rollback records."
+      - id: "P02-S06"
+        action: "Implement SyncService cursors, ordered changes, invalidations, and conflict rules."
+    verification:
+      - "Buf lint and breaking checks"
+      - "Generated consumer compilation"
+      - "Token issuer, audience, expiry, revocation, replay, and cross-account abuse tests"
+      - "Identity-link uniqueness and rollback tests"
+      - "Four-platform one-account integration journey"
+    gate:
+      when: "One test person resolves to one account UUID from every platform"
+      where: "Legacy ownership counts and content hashes match"
+      then: "Permit product-domain migrations"
+
+  - id: "PHASE-03-MUSIC-MEDIA"
+    purpose: "Complete music and visual media generation."
+    nodes: ["L2-MUSIC"]
+    ticket_cycle:
+      - "Add a failing behavior, contract, authorization, or property test."
+      - "Implement the smallest complete production behavior."
+      - "Run job state, storage, provider, catalog, library, cancellation, timeout, and retry verification."
+    deliverables:
+      - "Prompt and photo generation"
+      - "Lyrics generation"
+      - "Full-track generation"
+      - "Cover generation"
+      - "Music-video generation"
+      - "Durable storage and catalog publication"
+      - "Library save and cross-platform visibility"
+    authoritative_completion: "music_generation_jobs until its verified concept-store cutover"
+    gate:
+      when: "Every generation route reaches durable playable media or a typed terminal failure"
+      where: "No catalog-size inference, provider-key exposure, or fabricated success exists"
+      then: "Permit player and library completion"
+
+  - id: "PHASE-04-CATALOG-LIBRARY-PLAYBACK"
+    purpose: "Deliver synchronized catalog, library, queue, progress, and handoff."
+    nodes: ["L3-MEDIA-PUBLISH", "L3-WEB-PLAYER", "L3-TV-PLAYER", "L3-WEAR-PLAYER"]
+    deliverables:
+      - "Authoritative catalog queries and pagination"
+      - "Likes, bookmarks, follows, playlists, and ordered playlist items"
+      - "One playback owner per platform"
+      - "Seek, queue, repeat, shuffle, progress, resume, and handoff"
+      - "Signed media delivery and offline download authorization"
+    conflict_rules:
+      queue: "Revision-preconditioned ordered operations"
+      progress: "Highest position in a media session; explicit restart creates a new session"
+      ownership: "Server-authoritative"
+    gate:
+      when: "A saved generated item and active playback session round-trip across all platforms"
+      where: "Queue and progress revisions converge"
+      then: "Permit commercial and narrative completion"
+
+  - id: "PHASE-05-COMMERCIAL-ACCOUNT"
+    purpose: "Complete profile, preferences, billing, MFA, device grants, and deletion."
+    nodes: ["L2-COMMERCIAL"]
+    deliverables:
+      - "Versioned profile and preferences"
+      - "Stripe checkout and portal"
+      - "Play subscription verification"
+      - "Signed webhook ledger and entitlement projection"
+      - "MFA enrollment, challenge, recovery, and removal"
+      - "Device grant confirmation, rotation, and revocation"
+      - "Durable account deletion saga"
+    gate:
+      when: "Money, access, and deletion journeys pass normal, replay, duplicate, failure, and recovery cases"
+      where: "Clients cannot assert entitlement or terminal deletion"
+      then: "Permit narrative and interaction completion"
+
+  - id: "PHASE-06-NARRATIVE"
+    purpose: "Complete podcasts and audiobooks."
+    nodes: ["L2-NARRATIVE"]
+    deliverables:
+      - "Topic classification"
+      - "Outline, script, and complete audio generation"
+      - "Multi-speaker podcasts and narrated audiobooks"
+      - "Durable series and episodes"
+      - "Subscriptions, queues, playback, progress, and handoff"
+      - "Typed navigation arguments that survive recreation"
+    gate:
+      when: "A generated series is playable and resumable on every applicable platform"
+      where: "Every episode has durable validated audio"
+      then: "Permit live interaction completion"
+
+  - id: "PHASE-07-INTERACTION"
+    purpose: "Complete Mave live interaction and realtime music."
+    nodes: ["L2-INTERACTION"]
+    deliverables:
+      - "Short-lived live session tickets"
+      - "Bidirectional Connect audio and text"
+      - "Server-side Gemini and Lyria sessions"
+      - "Backpressure, cancellation, reconnect, and quota behavior"
+      - "Authorized tools and permitted conversation history"
+      - "Generated media handoff to catalog and playback"
+    gate:
+      when: "A session connects, exchanges audio and text, executes authorized tools, reconnects, and terminates safely"
+      where: "No provider key or internal model reasoning reaches clients"
+      then: "Permit collaboration and concert completion"
+
+  - id: "PHASE-08-JAMS-CONCERTS"
+    purpose: "Complete collaboration and concert discovery."
+    nodes: ["L2-JAMS", "L2-CONCERTS"]
+    deliverables:
+      - "Jam rooms, membership, invitations, roles, presence, ordered operations, moderation, and durable output"
+      - "Location disclosure, permission states, real concert search, normalization, pagination, caching, saving, and safe outbound links"
+    gate:
+      when: "Multi-account jam and concert journeys pass authorization, reconnect, denial, failure, and synchronization cases"
+      where: "Presence is independent of durable membership and location consent is explicit"
+      then: "Permit final platform completion"
+
+  - id: "PHASE-09-PLATFORMS"
+    purpose: "Complete all platform experiences against the shared services."
+    nodes: ["L2-WEB", "L2-ANDROID", "L2-TV", "L2-WEAR"]
+    deliverables:
+      web:
+        - "URL-authoritative routing and deep links"
+        - "Generated gateways and one player"
+        - "Complete responsive, accessible product surfaces"
+        - "Correct hosting and API routing"
+      android:
+        - "Firebase account migration and environment endpoints"
+        - "Complete Navigation 3 lifecycle and adaptive Material 3 UI"
+        - "Secure intents, media lifecycle, offline behavior, and process restoration"
+      tv:
+        - "Device sign-in, focus-safe browsing, details, library, queue, playback, progress, and handoff"
+        - "Only required permissions and one player authority"
+      wear:
+        - "Device sign-in, Wear Material 3 scaffolds, one navigation graph, recent media, queue, controls, progress, and handoff"
+        - "Official pinned samples, required permissions, and no migrated Horologist composables"
+    gate:
+      when: "Every intended action succeeds or displays a typed recoverable or terminal failure on its target platform"
+      where: "No unreachable product surface or platform-specific account fork remains"
+      then: "Permit legacy retirement and global readiness"
+
+  - id: "PHASE-10-RETIREMENT-READINESS"
+    purpose: "Retire verified legacy paths and prove aggregate completion."
+    nodes: ["L1-READINESS"]
+    steps:
+      - id: "P10-S01"
+        action: "Remove legacy callers before deleting their APIs, schemas, dependencies, or providers."
+      - id: "P10-S02"
+        action: "Run all contract, compile, lint, test, integration, accessibility, security, and performance gates."
+      - id: "P10-S03"
+        action: "Run physical Android phone, Android TV, and Wear OS journeys and capture Perfetto and simpleperf evidence."
+      - id: "P10-S04"
+        action: "Run the requirement-by-requirement completion audit."
+      - id: "P10-S05"
+        action: "Assemble workstream and aggregate merge-readiness packs."
+    gate:
+      when: "Every BriefingScript Definition of Done item has direct authoritative evidence"
+      where: "No evidence is weak, indirect, missing, contradicted, or based only on absence of observed failure"
+      then: "Declare the program complete"
+
+tool_orchestration:
+  contract:
+    - "buf lint"
+    - "buf breaking --against '.git#branch=main'"
+    - "buf generate"
+  web:
+    - "npm run typecheck:web"
+    - "npm run lint:web"
+    - "npm run test:web -- --run"
+    - "npm run build"
+    - "npm run test:e2e:web"
+  firebase:
+    - "npm run typecheck:functions"
+    - "npm run lint:functions"
+    - "npm run test:functions -- --run"
+    - "npm run test:integration:functions"
+  supabase:
+    - "supabase db reset --local --no-seed --yes"
+    - "supabase db lint --local --schema public --fail-on error"
+    - "supabase db advisors --local --type all --fail-on error"
+    - "npm run test:supabase"
+  go:
+    - "go test ./..."
+    - "go test -race ./..."
+    - "go vet ./..."
+    - "staticcheck ./..."
+  android:
+    - "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 ./gradlew :shared:testAndroidHostTest :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --no-daemon --console=plain"
+    - "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 ./gradlew :app:connectedDebugAndroidTest --no-daemon --console=plain"
+  tv:
+    - "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 ./gradlew :tv:testDebugUnitTest :tv:lintDebug :tv:assembleDebug :tv:connectedDebugAndroidTest --no-daemon --console=plain"
+  wear:
+    - "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 ./gradlew :wear:testDebugUnitTest :wear:lintDebug :wear:assembleDebug :wear:connectedDebugAndroidTest --no-daemon --console=plain"
+  security:
+    - "Run repository secret scanning over source and built client artifacts."
+    - "Run dependency and static security analysis for Go, TypeScript, Kotlin, SQL, and Edge Functions."
+    - "Run account-isolation, token-abuse, webhook-replay, deletion, and malicious-input suites."
+  performance:
+    - "Capture web browser performance traces for primary routes and streaming."
+    - "Capture Macrobenchmark, Perfetto, and simpleperf traces on physical Android phone hardware."
+    - "Capture Perfetto and simpleperf traces on physical Android TV hardware."
+    - "Capture Perfetto and simpleperf traces on physical Wear OS hardware."
+
+failure_protocol:
+  compile_or_type_failure:
+    - "Retain and inspect the full raw diagnostic and type-unification output."
+    - "Identify the first causal expression rather than editing from an abbreviated summary."
+    - "Add or refine a failing regression test before the production correction."
+  provider_failure:
+    - "Persist the typed provider category, correlation ID, attempt, and retry eligibility without secrets."
+    - "Apply bounded backoff or transition to a durable terminal failure."
+    - "Never substitute empty data or success."
+  distributed_partial_failure:
+    - "Persist saga progress and concept evidence."
+    - "Retry idempotently or execute the declared compensation."
+    - "Expose processing or recovery_required until every required step is terminal."
+  verification_failure:
+    - "Keep the workstream incomplete."
+    - "Correct the root cause and rerun the narrow and affected global gates."
+    - "Do not weaken tests, rules, warnings, or Definition of Done requirements."
+
+merge_readiness_pack:
+  required_sections:
+    - "BriefingScript requirement trace"
+    - "LoopScript phase and ticket trace"
+    - "Contract and generated-client versions"
+    - "Functional execution logs"
+    - "Unit, integration, property, end-to-end, and regression logs"
+    - "Static analysis, lint, dependency, and secret reports"
+    - "Security boundary evidence"
+    - "Physical hardware and performance traces"
+    - "Provider authority, traffic, parity, rollback, and retirement evidence"
+    - "Known limitations, with none allowed to contradict the approved final scope"

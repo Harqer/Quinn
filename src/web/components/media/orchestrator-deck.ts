@@ -5,7 +5,7 @@
 
 import { LitElement, html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { orchestratorDeckStyles } from './orchestrator-deck.styles.styles';
+import { orchestratorDeckStyles } from './orchestrator-deck.styles';
 
 @customElement('orchestrator-deck')
 export class OrchestratorDeck extends LitElement {
